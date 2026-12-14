@@ -12,14 +12,15 @@ import { Card } from '../Card';
 
 // #region useBoolean
 function BooleanDemo() {
-  const open = useBoolean();
+  const active = useBoolean(true);
 
   return (
-    <Card name="useBoolean" hint="Toggle a true/false value.">
-      <button onClick={open.toggle}>Toggle</button>
-      <button onClick={open.setTrue}>On</button>
-      <button onClick={open.setFalse}>Off</button>
-      <p>Value: {String(open.value)}</p>
+    <Card name="useBoolean" hint="Toggle a value between true and false.">
+      <button className="switch" role="switch" aria-label="Toggle value"
+        aria-checked={active.value} onClick={active.toggle}>
+        <span>{active.value ? 'ON' : 'OFF'}</span>
+      </button>
+      <output>value <span>=</span> <b>{String(active.value)}</b></output>
     </Card>
   );
 }
@@ -27,7 +28,7 @@ function BooleanDemo() {
 
 // #region useObjectState
 function ObjectStateDemo() {
-  const [user, updateUser, resetUser] = useObjectState({ name: '', age: 30 });
+  const [user, updateUser, resetUser] = useObjectState({ name: 'Koi', age: 30 });
 
   return (
     <Card name="useObjectState" hint="Change one field without spreading the rest.">
@@ -129,7 +130,7 @@ function GlobalStateDemo() {
 
 // #region useLocalStorage
 function LocalStorageDemo() {
-  const [visits, setVisits, forgetVisits] = useLocalStorage('demo-visits', 0);
+  const [visits, setVisits, forgetVisits] = useLocalStorage('hooklink-tour-visits', 0);
 
   return (
     <Card name="useLocalStorage" hint="Survives a reload. Open a second tab to see it stay in step.">
@@ -140,31 +141,68 @@ function LocalStorageDemo() {
 }
 // #endregion
 
+// Check once outside React. Some browsers silently discard cookie writes.
+function acceptsCookies() {
+  const probe = 'hooklink-tour-probe';
+  try {
+    document.cookie = probe + '=1; Path=/; Max-Age=10; SameSite=Lax';
+    const accepted = document.cookie.split('; ').includes(probe + '=1');
+    document.cookie = probe + '=; Path=/; Max-Age=0; SameSite=Lax';
+    return accepted;
+  } catch {
+    return false;
+  }
+}
+
+const cookiesAvailable = acceptsCookies();
+
+function LocalCookiePreview() {
+  const [saved, save, clear] = useLocalStorage('hooklink-tour-preview', {
+    language: '', expires: 0,
+  });
+  return (
+    <Card name="useCookie" hint="Set a language preference, switch it, or clear it.">
+      <LanguageControls
+        language={saved.expires > Date.now() ? saved.language : undefined}
+        choose={language => save({ language, expires: Date.now() + 86400000 })}
+        clear={clear}
+      />
+      <small>Local preview · Browser cookies unavailable</small>
+    </Card>
+  );
+}
+
 // #region useCookie
+function LanguageControls({ language, choose, clear }: {
+  language?: string;
+  choose: (language: string) => void;
+  clear: () => void;
+}) {
+  return (
+    <>
+      <button onClick={() => choose('en')}>English</button>
+      <button onClick={() => choose('fr')}>French</button>
+      <button onClick={clear}>Clear</button>
+      <p aria-live="polite">Language: {language ?? 'not set'}</p>
+    </>
+  );
+}
+
 function CookieDemo() {
-  const [language, setLanguage, removeLanguage] = useCookie('demo-language');
+  const [language, setLanguage, removeLanguage] = useCookie('hooklink-tour-language');
 
   return (
-    <Card name="useCookie" hint="Stored in a cookie for one day.">
-      <button onClick={() => setLanguage('en', { maxAge: 86400 })}>English</button>
-      <button onClick={() => setLanguage('fr', { maxAge: 86400 })}>French</button>
-      <button onClick={() => removeLanguage()}>Clear</button>
-      <p>Language: {language ?? 'not set'}</p>
+    <Card name="useCookie" hint="Set a language preference, switch it, or clear it.">
+      <LanguageControls
+        language={language}
+        choose={value => setLanguage(value, { maxAge: 86400 })}
+        clear={() => removeLanguage()}
+      />
     </Card>
   );
 }
 // #endregion
 
-export function StateDemos() {
-  return (
-    <>
-      <BooleanDemo />
-      <ObjectStateDemo />
-      <ArrayDemo />
-      <StateRefDemo />
-      <GlobalStateDemo />
-      <LocalStorageDemo />
-      <CookieDemo />
-    </>
-  );
-}
+const CookieSlide = cookiesAvailable ? CookieDemo : LocalCookiePreview;
+
+export { BooleanDemo, ObjectStateDemo, ArrayDemo, StateRefDemo, GlobalStateDemo, LocalStorageDemo, CookieSlide as CookieDemo };

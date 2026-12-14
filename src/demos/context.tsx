@@ -49,12 +49,12 @@ interface Store {
 
 const [StoreProvider, useStore] = createSelectableContext<Store>('Store');
 
-/** Writes the time into the returned element each time the component renders. */
 function useRenderStamp() {
   const ref = useRef<HTMLElement>(null);
+  const renders = useRef(0);
   useEffect(() => {
-    const time = new Date().toISOString().slice(11, 23);
-    if (ref.current) ref.current.textContent = `rendered at ${time}`;
+    renders.current++;
+    if (ref.current) ref.current.textContent = `Renders: ${renders.current}`;
   });
   return ref;
 }
@@ -101,11 +101,4 @@ function SelectableContextDemo() {
 }
 // #endregion
 
-export function ContextDemos() {
-  return (
-    <>
-      <StrictContextDemo />
-      <SelectableContextDemo />
-    </>
-  );
-}
+export { StrictContextDemo, SelectableContextDemo };

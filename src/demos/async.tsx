@@ -44,7 +44,7 @@ function AsyncDemo() {
       {loading ? (
         <p>Loading…</p>
       ) : error ? (
-        <p>Error: {(error as Error).message}</p>
+        <p className="error">Error: {(error as Error).message}</p>
       ) : (
         <p>Name: {data}</p>
       )}
@@ -74,7 +74,7 @@ function AsyncReducerDemo() {
     });
 
   return (
-    <Card name="useAsyncReducer" hint="dispatch accepts an async function; pending is true while it runs.">
+    <Card name="useAsyncReducer" hint="Dispatch an async action and track its pending state.">
       <button onClick={receive} disabled={pending}>
         {pending ? 'Fetching…' : 'Fetch message'}
       </button>
@@ -104,12 +104,4 @@ function ReducerHookDemo() {
 }
 // #endregion
 
-export function AsyncDemos() {
-  return (
-    <>
-      <AsyncDemo />
-      <AsyncReducerDemo />
-      <ReducerHookDemo />
-    </>
-  );
-}
+export { AsyncDemo, AsyncReducerDemo, ReducerHookDemo };

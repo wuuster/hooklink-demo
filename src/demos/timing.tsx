@@ -92,13 +92,4 @@ function EventCallbackDemo() {
 }
 // #endregion
 
-export function TimingDemos() {
-  return (
-    <>
-      <DebounceDemo />
-      <TimeoutDemo />
-      <IntervalDemo />
-      <EventCallbackDemo />
-    </>
-  );
-}
+export { DebounceDemo, TimeoutDemo, IntervalDemo, EventCallbackDemo };

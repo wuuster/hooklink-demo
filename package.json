@@ -1,5 +1,5 @@
 {
-  "name": "hooklink-demo",
+  "name": "hooklink-tour",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "sh scripts/deploy.sh",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy": "sh scripts/deploy.sh"
   },
   "dependencies": {
     "@koiwu/react-hooklink": "^0.1.0",

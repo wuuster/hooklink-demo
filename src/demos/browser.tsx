@@ -100,7 +100,7 @@ function ScrollDemo() {
   const inside = useScroll(panel);
 
   return (
-    <Card name="useScroll" hint="Scroll the page and the box.">
+    <Card name="useScroll" hint="Scroll inside the box to track its position.">
       <p>
         Page: {Math.round(page.y)}px. Box: {Math.round(inside.y)}px.
       </p>
@@ -128,15 +128,4 @@ function MediaQueryDemo() {
 }
 // #endregion
 
-export function BrowserDemos() {
-  return (
-    <>
-      <ElementDemo />
-      <EventListenerDemo />
-      <ClickOutsideDemo />
-      <KeyStrokeDemo />
-      <ScrollDemo />
-      <MediaQueryDemo />
-    </>
-  );
-}
+export { ElementDemo, EventListenerDemo, ClickOutsideDemo, KeyStrokeDemo, ScrollDemo, MediaQueryDemo };
