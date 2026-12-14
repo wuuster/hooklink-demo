@@ -17,6 +17,14 @@ export function App() {
     <main>
       <h1>@koiwu/react-hooklink</h1>
       <p>One working example for every hook and helper.</p>
+      <p>
+        <code>npm install @koiwu/react-hooklink</code>
+      </p>
+      <p>
+        <a href="https://www.npmjs.com/package/@koiwu/react-hooklink">npm</a> ·{' '}
+        <a href="https://github.com/wuuster/koiwu/tree/master/react-hooklink">Library source</a> ·{' '}
+        <a href="https://github.com/wuuster/hooklink-demo">Demo source</a>
+      </p>
       <nav>
         {groups.map(({ id, title }) => (
           <a key={id} href={`#${id}`}>

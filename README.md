@@ -2,6 +2,8 @@
 
 A small React app that tries out [`@koiwu/react-hooklink`](https://www.npmjs.com/package/@koiwu/react-hooklink): one working example for every hook and helper.
 
+**Live demo:** https://wuuster.github.io/hooklink-demo/
+
 ## Run it
 
 ```bash
@@ -31,3 +33,4 @@ npm install @koiwu/react-hooklink@latest
 - `npm run typecheck`: check types
 - `npm run build`: typecheck and build into `dist/`
 - `npm run preview`: serve the built app
+- `npm run deploy`: build and publish the live demo
