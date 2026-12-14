@@ -32,6 +32,8 @@ export function App(){
     <header>
       <div className="brand"><Icon id="link"/>Hooklink</div>
       <Copy label="npm i @koiwu/react-hooklink" value="npm i @koiwu/react-hooklink"/>
+      <a href="https://github.com/wuuster/koiwu/tree/master/react-hooklink">GitHub</a>
+      <a href="https://www.npmjs.com/package/@koiwu/react-hooklink">npm</a>
       {document.fullscreenEnabled&&<button title={full?'Exit fullscreen':'Fullscreen'} onClick={()=>full?document.exitFullscreen():document.documentElement.requestFullscreen()}><Icon id={full?'exit':'full'}/></button>}
     </header>
     <section key={name}>

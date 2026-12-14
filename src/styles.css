@@ -14,6 +14,8 @@ button:active{transform:scale(.96)}
 button:disabled{opacity:.65}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 header button,.toolbar button,.reset{height:40px;padding:0 11px;font-size:15px;color:#bab9cb;background:transparent;border-color:var(--line)}
+header a{display:flex;align-items:center;height:40px;padding:0 11px;font-size:15px;font-weight:550;color:#bab9cb;text-decoration:none;border:1px solid var(--line);border-radius:11px;transition:background .2s,border-color .2s}
+header a:hover{background:#302a48;border-color:#8976bc}
 .copy{font:14px var(--mono);gap:16px}
 section{position:relative;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;--stage:clamp(348px,49svh,650px);animation:enter .3s ease-out}
 @keyframes enter{from{opacity:.2;transform:translateY(6px)}}
@@ -72,11 +74,13 @@ h1{font-size:6.2vw}section:has([data-demo^=create]) h1{font-size:4.9vw}
 }
 @media(max-width:600px){
 header .copy{font-size:0;gap:0}header .copy svg{width:18px;height:18px}
+header{gap:6px;flex-wrap:wrap}header a{padding:0 8px;font-size:13px}.brand{gap:6px;font-size:21px}.brand svg{width:26px;height:26px}
 .toolbar{padding:10px 6px;gap:0}.toolbar button{font-size:13px;gap:6px;padding:0 8px}.reset{right:5px;bottom:calc(var(--stage) - 51px)}
 h1{font-size:8vw}section:has([data-demo^=useEvent]) h1,section:has([data-demo=useObjectState]) h1,section:has([data-demo=useLocalStorage]) h1,section:has([data-demo=useAsyncReducer]) h1,section:has([data-demo=useClickOutside]) h1{font-size:6.5vw}
 .hint{min-height:3em;margin-bottom:2vh}.demo{font-size:17px;gap:10px}.stage{padding:12px}
 nav>button{font-size:14px;gap:6px}.progress{font-size:12px}.category{font-size:11px}
 }
+@media(max-width:360px){header>button:not(.copy){display:none}}
 @media(max-height:740px){main{gap:14px;padding:14px 0}.hint{margin-bottom:2vh}section{--stage:clamp(315px,49svh,365px)}}
 @media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
 [data-demo=createSelectableContext] .demo p{flex:1 0 40%;background:#171624;border:1px solid #403956;border-radius:14px;padding:14px;margin:0}
