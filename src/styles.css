@@ -1,0 +1,100 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+h2 {
+  margin-top: 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.card {
+  /* Lets long code lines scroll instead of stretching the column. */
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.card h3 {
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 1rem;
+}
+
+.hint {
+  margin-top: 4px;
+  opacity: 0.7;
+  font-size: 0.875rem;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  margin: 0 6px 6px 0;
+}
+
+.pad {
+  border: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.scroller {
+  height: 90px;
+  overflow: auto;
+}
+
+.error {
+  color: light-dark(#b00020, #ff8a9b);
+}
+
+/* A card with its code open takes the whole row, so the lines fit. */
+.card:has(details[open]) {
+  grid-column: 1 / -1;
+}
+
+details {
+  margin-top: 12px;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+pre {
+  overflow: auto;
+  max-height: 360px;
+  margin: 8px 0 0;
+  padding: 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
