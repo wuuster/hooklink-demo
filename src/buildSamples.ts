@@ -1,4 +1,6 @@
 const reactNames = ['Component', 'memo', 'useEffect', 'useRef', 'useState', 'ReactNode'];
+// Types are not in the library's runtime exports, so they are listed here.
+const libraryTypes = ['StorageProvider'];
 
 /**
  * Turns the `// #region name` blocks in the demo files into code samples,
@@ -29,7 +31,7 @@ export function buildSamples(files: string[], libraryNames: string[]) {
     const fromReact = used(reactNames).map((n) => (n === 'ReactNode' ? 'type ReactNode' : n));
     const imports = [
       ...(fromReact.length ? [`import { ${fromReact.join(', ')} } from 'react';`] : []),
-      `import { ${used(libraryNames).join(', ')} } from '@koiwu/react-hooklink';`,
+      `import { ${[...used(libraryNames), ...used(libraryTypes).map((n) => `type ${n}`)].join(', ')} } from '@koiwu/react-hooklink';`,
     ];
 
     samples[name] = `${imports.join('\n')}\n\n${code}\n`;

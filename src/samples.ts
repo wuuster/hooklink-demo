@@ -4,10 +4,12 @@ import { buildSamples } from './buildSamples';
 import asyncSource from './demos/async.tsx?raw';
 import browserSource from './demos/browser.tsx?raw';
 import contextSource from './demos/context.tsx?raw';
+import savedSource from './demos/saved.tsx?raw';
+import sensorsSource from './demos/sensors.tsx?raw';
 import stateSource from './demos/state.tsx?raw';
 import timingSource from './demos/timing.tsx?raw';
 
 export const samples = buildSamples(
-  [stateSource, timingSource, browserSource, asyncSource, contextSource],
+  [stateSource, savedSource, timingSource, browserSource, sensorsSource, asyncSource, contextSource],
   Object.keys(hooklink),
 );

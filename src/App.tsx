@@ -1,56 +1,61 @@
-import {useState} from 'react';
-import {useEventListener} from '@koiwu/react-hooklink';
-import {slides} from './catalog';
+import { useEffect, useState } from 'react';
+import { useBoolean, useEventListener, useKeyStroke } from '@koiwu/react-hooklink';
+import { catalog, isHookName, names } from './catalog';
+import { Copy, Icon } from './Controls';
+import { Home } from './Home';
+import { HookPage } from './HookPage';
+import { version } from './library';
+import { Sidebar } from './Sidebar';
 
-import {Copy,Icon} from './Controls';
-const total=slides.length;
-const fromHash=()=>Math.max(0,slides.findIndex(s=>s.name===location.hash.slice(1)));
-export function App(){
-  const [index,setIndex]=useState(fromHash);
-  const [full,setFull]=useState(false);
-  const [run,restart]=useState(0);
-  const {Demo,name,group}=slides[index];
-  function go(i:number){
-    const next=(i+total)%total;
-    setIndex(next);
-    location.replace('#'+slides[next].name);
-  }
-  useEventListener('hashchange',()=>setIndex(fromHash()));
-  useEventListener('fullscreenchange',()=>setFull(!!document.fullscreenElement),document);
-  useEventListener('keydown',e=>{
-    if (e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.defaultPrevented) return;
-    if ((e.target as HTMLElement).closest('input,textarea,select,[contenteditable=true],pre')){
-      if(e.key==='Escape') (e.target as HTMLElement).blur();
+const fromHash = () => location.hash.slice(1);
+
+export function App() {
+  const [hash, setHash] = useState(fromHash);
+  const menu = useBoolean();
+  const current = isHookName(hash) ? hash : undefined;
+
+  useEffect(() => {
+    document.title = current ? `${current} · Hooklink` : 'Hooklink · React hooks';
+  }, [current]);
+  useEventListener('hashchange', () => {
+    setHash(fromHash());
+    menu.setFalse();
+    window.scrollTo(0, 0);
+  });
+  useKeyStroke('esc', menu.setFalse);
+
+  // Left and right move between hooks, unless something else wants the keys.
+  useEventListener('keydown', (e) => {
+    if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+    if ((e.target as HTMLElement).closest('input,textarea,select,[contenteditable=true],pre')) {
+      if (e.key === 'Escape') (e.target as HTMLElement).blur();
       return;
     }
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    if (current && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       e.preventDefault();
-      go(index+(e.key==='ArrowRight'?1:-1));
+      const step = e.key === 'ArrowRight' ? 1 : -1;
+      location.hash = names[(names.indexOf(current) + step + names.length) % names.length]!;
     }
   });
-  return <main>
-    <header>
-      <div className="brand"><Icon id="link"/>Hooklink</div>
-      <Copy label="npm i @koiwu/react-hooklink" value="npm i @koiwu/react-hooklink"/>
-      <a href="https://github.com/wuuster/koiwu/tree/master/react-hooklink">GitHub</a>
-      <a href="https://www.npmjs.com/package/@koiwu/react-hooklink">npm</a>
-      {document.fullscreenEnabled&&<button title={full?'Exit fullscreen':'Fullscreen'} onClick={()=>full?document.exitFullscreen():document.documentElement.requestFullscreen()}><Icon id={full?'exit':'full'}/></button>}
-    </header>
-    <section key={name}>
-      <div className="intro" aria-live="polite">
-        <div className="category">{group}</div>
-        <h1>{name}<span>()</span></h1>
+
+  return (
+    <>
+      <header>
+        <button className="menu-button" aria-expanded={menu.value} aria-controls="hooks" onClick={menu.toggle}>
+          <Icon id="menu" />
+          <span className="sr">Hooks</span>
+        </button>
+        <a className="brand" href="#"><Icon id="link" /><span>Hooklink <sup>{version}</sup></span></a>
+        <Copy label="npm i @koiwu/react-hooklink" value="npm i @koiwu/react-hooklink" />
+        <a className="link" href="https://github.com/wuuster/koiwu/tree/master/react-hooklink">GitHub</a>
+        <a className="link" href="https://www.npmjs.com/package/@koiwu/react-hooklink">npm</a>
+      </header>
+      <div className="layout">
+        <Sidebar current={current} open={menu.value} />
+        <main>
+          {current ? <HookPage key={current} name={current} group={catalog[current].group} /> : <Home />}
+        </main>
       </div>
-      <Demo key={run}/>
-      <button className="reset" title="Remount demo" aria-label="Restart demo" onClick={()=>restart(run+1)}><Icon id="reset"/></button>
-    </section>
-    <nav aria-label="Hook navigation">
-      <button title={slides[(index+total-1)%total].name} onClick={()=>go(index-1)}><Icon id="arrow"/>Previous</button>
-      <div className="progress">
-        <div className="ticks">{slides.map((s,i)=><button key={s.name} aria-label={s.name} title={s.name} aria-current={index===i?'step':undefined} onClick={()=>go(i)}/>)}</div>
-        <div><strong>{String(index+1).padStart(2,'0')}</strong> / {total}</div>
-      </div>
-      <button title={slides[(index+1)%total].name} onClick={()=>go(index+1)}>Next<Icon id="arrow"/></button>
-    </nav>
-  </main>
+    </>
+  );
 }

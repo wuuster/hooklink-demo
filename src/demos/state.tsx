@@ -1,11 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   useArray,
   useBoolean,
   useCookie,
+  useDerivedState,
   useGlobalState,
   useLocalStorage,
   useObjectState,
+  usePrevious,
+  useResettableState,
+  useStateMachine,
   useStateRef,
 } from '@koiwu/react-hooklink';
 import { Card } from '../Card';
@@ -206,3 +210,117 @@ function CookieDemo() {
 const CookieSlide = cookiesAvailable ? CookieDemo : LocalCookiePreview;
 
 export { BooleanDemo, ObjectStateDemo, ArrayDemo, StateRefDemo, GlobalStateDemo, LocalStorageDemo, CookieSlide as CookieDemo };
+
+// #region useResettableState
+function ResettableStateDemo() {
+  const [size, setSize, resetSize] = useResettableState(18);
+
+  return (
+    <Card name="useResettableState" hint="Change the value, then go back to where it started.">
+      <button onClick={() => setSize((s) => s + 2)}>Bigger</button>
+      <button onClick={() => setSize((s) => s - 2)}>Smaller</button>
+      <button onClick={resetSize}>Reset</button>
+      <p style={{ fontSize: size }}>Size: {size}px</p>
+    </Card>
+  );
+}
+// #endregion
+
+// #region usePrevious
+function PreviousDemo() {
+  const [count, setCount] = useState(0);
+  const before = usePrevious(count);
+
+  return (
+    <Card name="usePrevious" hint="Remembers what the value was before it changed.">
+      <button onClick={() => setCount(count + 1)}>Add one</button>
+      <button onClick={() => setCount(count + 10)}>Add ten</button>
+      <p>Now: {count}. Before: {before ?? 'nothing yet'}.</p>
+    </Card>
+  );
+}
+// #endregion
+
+// #region useDerivedState
+function useRenderStamp() {
+  const ref = useRef<HTMLElement>(null);
+  const renders = useRef(0);
+  useEffect(() => {
+    renders.current++;
+    if (ref.current) ref.current.textContent = `Renders: ${renders.current}`;
+  });
+  return ref;
+}
+
+function AddFruit() {
+  // Selects nothing, so changing the basket never renders this button again.
+  const [, setBasket] = useDerivedState('basket', [], (_items: string[]) => null);
+  const stamp = useRenderStamp();
+
+  return (
+    <div className="row">
+      <button onClick={() => setBasket((items) => [...items, 'fig'])}>Add a fig</button>
+      <button onClick={() => setBasket([])}>Empty</button> <small ref={stamp} />
+    </div>
+  );
+}
+
+function BasketLight() {
+  // Renders only when the basket turns empty or stops being empty.
+  const [hasItems] = useDerivedState('basket', [], (items: string[]) => items.length > 0);
+  const stamp = useRenderStamp();
+
+  return (
+    <p>
+      Basket: {hasItems ? 'has items' : 'empty'} <small ref={stamp} />
+    </p>
+  );
+}
+
+function BasketCount() {
+  const [items] = useGlobalState<string[]>('basket', []);
+  const stamp = useRenderStamp();
+
+  return (
+    <p>
+      Items: {items.length} <small ref={stamp} />
+    </p>
+  );
+}
+
+function DerivedStateDemo() {
+  return (
+    <Card name="useDerivedState" hint="Re-render only when the answer you care about changes.">
+      <AddFruit />
+      <BasketLight />
+      <BasketCount />
+    </Card>
+  );
+}
+// #endregion
+
+// #region useStateMachine
+const player = {
+  initial: 'stopped',
+  states: {
+    stopped: { play: 'playing' },
+    playing: { pause: 'paused', stop: 'stopped' },
+    paused: { play: 'playing', stop: 'stopped' },
+  },
+} as const;
+
+function StateMachineDemo() {
+  const { state, send, can } = useStateMachine(player);
+
+  return (
+    <Card name="useStateMachine" hint="Only the listed moves are possible.">
+      <button onClick={() => send('play')} disabled={!can('play')}>Play</button>
+      <button onClick={() => send('pause')} disabled={!can('pause')}>Pause</button>
+      <button onClick={() => send('stop')} disabled={!can('stop')}>Stop</button>
+      <p>State: {state}</p>
+    </Card>
+  );
+}
+// #endregion
+
+export { ResettableStateDemo, PreviousDemo, DerivedStateDemo, StateMachineDemo };

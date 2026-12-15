@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react';
-import { useBoolean, useDebounce, useEventCallback, useInterval, useTimeout } from '@koiwu/react-hooklink';
+import { useBoolean, useDebounce, useEventCallback, useInterval, useThrottle, useTimeout } from '@koiwu/react-hooklink';
 import { Card } from '../Card';
 
 // #region useDebounce
@@ -92,4 +92,24 @@ function EventCallbackDemo() {
 }
 // #endregion
 
-export { DebounceDemo, TimeoutDemo, IntervalDemo, EventCallbackDemo };
+// #region useThrottle
+function ThrottleDemo() {
+  const [value, setValue] = useState(20);
+  const slow = useThrottle(value, 500);
+
+  return (
+    <Card name="useThrottle" hint="Drag the slider: the second number follows twice a second.">
+      <input
+        type="range"
+        aria-label="value"
+        value={value}
+        onChange={(e) => setValue(Number(e.target.value))}
+      />
+      <p>Now: {value}</p>
+      <p>Throttled: {slow}</p>
+    </Card>
+  );
+}
+// #endregion
+
+export { DebounceDemo, TimeoutDemo, IntervalDemo, EventCallbackDemo, ThrottleDemo };

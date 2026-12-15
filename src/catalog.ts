@@ -1,30 +1,89 @@
-import { BooleanDemo, ObjectStateDemo, ArrayDemo, StateRefDemo, GlobalStateDemo, LocalStorageDemo, CookieDemo } from './demos/state';
-import { DebounceDemo, TimeoutDemo, IntervalDemo, EventCallbackDemo } from './demos/timing';
-import { ElementDemo, EventListenerDemo, ClickOutsideDemo, KeyStrokeDemo, ScrollDemo, MediaQueryDemo } from './demos/browser';
+import type { FC } from 'react';
+import type * as hooklink from '@koiwu/react-hooklink';
 import { AsyncDemo, AsyncReducerDemo, ReducerHookDemo } from './demos/async';
-import { StrictContextDemo, SelectableContextDemo } from './demos/context';
+import { ClickOutsideDemo, ElementDemo, EventListenerDemo, KeyStrokeDemo, MediaQueryDemo, ScrollDemo } from './demos/browser';
+import { SelectableContextDemo, StrictContextDemo } from './demos/context';
+import { PersistedStateDemo, SessionStorageDemo, URLStateDemo } from './demos/saved';
+import {
+  ClipboardDemo,
+  ElementSizeDemo,
+  IdleDemo,
+  IntersectionObserverDemo,
+  OnlineStatusDemo,
+  PageVisibilityDemo,
+  WindowSizeDemo,
+} from './demos/sensors';
+import {
+  ArrayDemo,
+  BooleanDemo,
+  CookieDemo,
+  DerivedStateDemo,
+  GlobalStateDemo,
+  LocalStorageDemo,
+  ObjectStateDemo,
+  PreviousDemo,
+  ResettableStateDemo,
+  StateMachineDemo,
+  StateRefDemo,
+} from './demos/state';
+import { DebounceDemo, EventCallbackDemo, IntervalDemo, ThrottleDemo, TimeoutDemo } from './demos/timing';
 
-export const slides = [
-  { group: 'State', name: 'useBoolean', Demo: BooleanDemo },
-  { group: 'State', name: 'useObjectState', Demo: ObjectStateDemo },
-  { group: 'State', name: 'useArray', Demo: ArrayDemo },
-  { group: 'State', name: 'useStateRef', Demo: StateRefDemo },
-  { group: 'State', name: 'useGlobalState', Demo: GlobalStateDemo },
-  { group: 'State', name: 'useLocalStorage', Demo: LocalStorageDemo },
-  { group: 'State', name: 'useCookie', Demo: CookieDemo },
-  { group: 'Timing and callbacks', name: 'useDebounce', Demo: DebounceDemo },
-  { group: 'Timing and callbacks', name: 'useTimeout', Demo: TimeoutDemo },
-  { group: 'Timing and callbacks', name: 'useInterval', Demo: IntervalDemo },
-  { group: 'Timing and callbacks', name: 'useEventCallback', Demo: EventCallbackDemo },
-  { group: 'Browser and DOM', name: 'useElement', Demo: ElementDemo },
-  { group: 'Browser and DOM', name: 'useEventListener', Demo: EventListenerDemo },
-  { group: 'Browser and DOM', name: 'useClickOutside', Demo: ClickOutsideDemo },
-  { group: 'Browser and DOM', name: 'useKeyStroke', Demo: KeyStrokeDemo },
-  { group: 'Browser and DOM', name: 'useScroll', Demo: ScrollDemo },
-  { group: 'Browser and DOM', name: 'useMediaQuery', Demo: MediaQueryDemo },
-  { group: 'Async and reducers', name: 'useAsync', Demo: AsyncDemo },
-  { group: 'Async and reducers', name: 'useAsyncReducer', Demo: AsyncReducerDemo },
-  { group: 'Async and reducers', name: 'createReducerHook', Demo: ReducerHookDemo },
-  { group: 'Context', name: 'createStrictContext', Demo: StrictContextDemo },
-  { group: 'Context', name: 'createSelectableContext', Demo: SelectableContextDemo },
-];
+/** Every export of the library that gets a page. */
+export type HookName = Exclude<keyof typeof hooklink, 'inspector'>;
+
+export const groups = [
+  'State',
+  'Saved state',
+  'Timing and callbacks',
+  'Browser and DOM',
+  'Async and reducers',
+  'Context',
+] as const;
+
+type Entry = { group: (typeof groups)[number]; Demo: FC };
+const entry = (group: Entry['group'], Demo: FC): Entry => ({ group, Demo });
+
+// Typed by HookName, so a new hook without a page fails the type check.
+export const catalog: Record<HookName, Entry> = {
+  useBoolean: entry('State', BooleanDemo),
+  useObjectState: entry('State', ObjectStateDemo),
+  useArray: entry('State', ArrayDemo),
+  useStateRef: entry('State', StateRefDemo),
+  useResettableState: entry('State', ResettableStateDemo),
+  usePrevious: entry('State', PreviousDemo),
+  useGlobalState: entry('State', GlobalStateDemo),
+  useDerivedState: entry('State', DerivedStateDemo),
+  useStateMachine: entry('State', StateMachineDemo),
+  useLocalStorage: entry('Saved state', LocalStorageDemo),
+  useSessionStorage: entry('Saved state', SessionStorageDemo),
+  usePersistedState: entry('Saved state', PersistedStateDemo),
+  useURLState: entry('Saved state', URLStateDemo),
+  useCookie: entry('Saved state', CookieDemo),
+  useDebounce: entry('Timing and callbacks', DebounceDemo),
+  useThrottle: entry('Timing and callbacks', ThrottleDemo),
+  useTimeout: entry('Timing and callbacks', TimeoutDemo),
+  useInterval: entry('Timing and callbacks', IntervalDemo),
+  useEventCallback: entry('Timing and callbacks', EventCallbackDemo),
+  useElement: entry('Browser and DOM', ElementDemo),
+  useElementSize: entry('Browser and DOM', ElementSizeDemo),
+  useWindowSize: entry('Browser and DOM', WindowSizeDemo),
+  useEventListener: entry('Browser and DOM', EventListenerDemo),
+  useClickOutside: entry('Browser and DOM', ClickOutsideDemo),
+  useKeyStroke: entry('Browser and DOM', KeyStrokeDemo),
+  useScroll: entry('Browser and DOM', ScrollDemo),
+  useIntersectionObserver: entry('Browser and DOM', IntersectionObserverDemo),
+  useMediaQuery: entry('Browser and DOM', MediaQueryDemo),
+  useClipboard: entry('Browser and DOM', ClipboardDemo),
+  useIdle: entry('Browser and DOM', IdleDemo),
+  useOnlineStatus: entry('Browser and DOM', OnlineStatusDemo),
+  usePageVisibility: entry('Browser and DOM', PageVisibilityDemo),
+  useAsync: entry('Async and reducers', AsyncDemo),
+  useAsyncReducer: entry('Async and reducers', AsyncReducerDemo),
+  createReducerHook: entry('Async and reducers', ReducerHookDemo),
+  createStrictContext: entry('Context', StrictContextDemo),
+  createSelectableContext: entry('Context', SelectableContextDemo),
+};
+
+export const names = Object.keys(catalog) as HookName[];
+
+export const isHookName = (value: string): value is HookName => Object.hasOwn(catalog, value);

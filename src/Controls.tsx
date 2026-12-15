@@ -1,9 +1,8 @@
 import {useState} from 'react';
 import {useTimeout} from '@koiwu/react-hooklink';
 const paths = {
+  menu:'M4 6h16M4 12h16M4 18h16',
   link:'M9 15l6-6 M10 6l2-2a5.66 5.66 0 0 1 8 8l-3 3 M14 18l-2 2a5.66 5.66 0 0 1-8-8l3-3',
-  full:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
-  exit:'M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5',
   arrow:'M4 12h16m-7-7 7 7-7 7',
   code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
   reset:'M4 5v6h6M4 11a8 8 0 1 1 2 7',

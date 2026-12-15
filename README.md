@@ -1,23 +1,23 @@
-# Hooklink tour
+# Hooklink docs
 
-**Live demo:** https://wuuster.github.io/hooklink-demo/
+The documentation site for [@koiwu/react-hooklink](https://github.com/wuuster/koiwu/tree/master/react-hooklink): a page for every hook, with a live example, its code and an API reference.
 
-Run `npm run deploy` to publish changes to it.
+**Live:** https://wuuster.github.io/hooklink-demo/
 
-Run the 22 demos from a local server for the recording, including cookie persistence.
+## Run it
+
 Use Node 22.13+ with npm.
 
     npm ci
     npm run dev
 
-Open the local URL printed by Vite. To serve a production build instead, run `npm run build` and then:
+`npm run deploy` publishes the site. To get a single file that opens without a server, run `npm run build` and then `node standalone.mjs`.
 
-    python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+## Where things come from
 
-Open http://127.0.0.1:4173/ in your browser. The fullscreen button is at the top right. Use left and right arrows to cycle through slides. Press Escape to leave a text input before navigating, or use Next and Previous. Click a progress segment to jump to a demo. The restart icon remounts the example. Global and persisted values can survive a remount.
+- **Examples:** `src/demos/`. The Code tab shows the `// #region` block that is running.
+- **Descriptions, signatures and types:** read from the installed package's README and type file.
+- **Parameters and return values:** `src/reference.ts`.
+- **Page list:** `src/catalog.ts`.
 
-To jump straight to the render comparison, append #createSelectableContext to the URL.
-The async examples simulate network latency locally. Code samples come from the demo sources.
-
-Run npm run build and then node standalone.mjs to create dist and Hooklink.html. The standalone file can be opened directly, but cookie persistence requires a web server and local storage behavior can vary for local files.
-When a cookie write fails, the language controls use a labeled local preview with a one-day expiry. The Code tab shows the real cookie example.
+The type check fails if the library exports a hook that has no page or no reference.
