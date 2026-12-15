@@ -105,7 +105,7 @@ function ScrollDemo() {
       <p>
         Page: {Math.round(page.y)}px. Box: {Math.round(inside.y)}px.
       </p>
-      <div ref={panelRef} className="pad scroller">
+      <div ref={panelRef} className="pad scroller" role="region" aria-label="Scrolling box" tabIndex={0}>
         {Array.from({ length: 20 }, (_, i) => (
           <div key={i}>Row {i + 1}</div>
         ))}

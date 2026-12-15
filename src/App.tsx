@@ -45,7 +45,7 @@ export function App({ route: onServer }: { route?: Route }) {
           <Icon id="menu" />
           <span className="sr">Hooks</span>
         </button>
-        <Link className="brand" to="" aria-label="Hooklink home"><Icon id="link" /><span>Hooklink <sup>{version}</sup></span></Link>
+        <Link className="brand" to="" aria-label={`Hooklink ${version} home`}><Icon id="link" /><span>Hooklink <sup>{version}</sup></span></Link>
         <Copy label={`npm i ${PACKAGE}`} value={`npm i ${PACKAGE}`} />
         <a className="link" href={REPOSITORY}>GitHub</a>
         <a className="link" href={NPM_URL}>npm</a>

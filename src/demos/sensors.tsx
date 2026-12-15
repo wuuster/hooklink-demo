@@ -47,7 +47,7 @@ function IntersectionObserverDemo() {
   return (
     <Card name="useIntersectionObserver" hint="Scroll until the marked row is in view.">
       <p>Marked row: {isIntersecting ? 'in view' : 'out of view'}</p>
-      <div ref={boxRef} className="pad scroller">
+      <div ref={boxRef} className="pad scroller" role="region" aria-label="Rows to scroll" tabIndex={0}>
         {Array.from({ length: 16 }, (_, i) =>
           i === 11 ? (
             <div key={i} ref={ref} className="marked">The marked row</div>
