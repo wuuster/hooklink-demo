@@ -2,7 +2,6 @@ import { useSyncExternalStore } from 'react';
 import { catalog, groups, names } from './catalog';
 import { Code } from './Code';
 import { Copy, Icon } from './Controls';
-import linkling from './assets/linkling.webp';
 import { Inline } from './Inline';
 import { descriptionOf, introOf } from './library';
 import { Link } from './router';
@@ -10,11 +9,7 @@ import { PACKAGE, REPOSITORY } from './seo';
 
 const firstSentence = (text = '') => text.split(/(?<=\.) /)[0]!;
 
-const taste = `import {
-  useBoolean,
-  useDebounce,
-  useLocalStorage,
-} from '${PACKAGE}';
+const taste = `import { useBoolean, useDebounce, useLocalStorage } from '${PACKAGE}';
 
 // True/false state, with a toggle
 const { value: open, toggle } = useBoolean();
@@ -50,12 +45,8 @@ function Hero() {
       <ul className="facts">
         {facts.map((fact) => <li key={fact}>{fact}</li>)}
       </ul>
-      <div className="sample">
-        <div className="taste" aria-label="Example">
-          <Code code={taste} />
-        </div>
-        {/* The mascot is decoration, so it has no text alternative. */}
-        <img className="linkling" src={linkling} alt="" width={440} height={635} decoding="async" />
+      <div className="taste" aria-label="Example">
+        <Code code={taste} />
       </div>
     </section>
   );

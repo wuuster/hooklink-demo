@@ -20,7 +20,6 @@ Use Node 22.13+ with npm.
 - **Parameters and return values:** `src/reference.ts`.
 - **Page list:** `src/catalog.ts`.
 - **Group notes:** a group's intro and closing note are read from the README too. The Accessibility pages show its "use a native `<dialog>` first" advice and its WCAG caveat, so they say what the package says.
-- **Mascot:** `src/assets/linkling.webp`, shown on the home page beside the code sample. It is decoration (empty `alt`). The picture was cut out against a light background, so its edge was cleaned (alpha 200 to 245 stretched to 0 to 255), cropped and shrunk to 440 px wide.
 
 The type check fails if the library exports a hook that has no page or no reference.
 
