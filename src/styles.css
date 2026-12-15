@@ -30,7 +30,7 @@ aside a{display:block;padding:5px 10px;border-radius:8px;color:#bab9cb;text-deco
 aside a:hover{background:#1d1b2b;color:white}
 aside a[aria-current]{background:#302a48;color:white}
 aside p{margin:20px 10px;color:#9290a5}
-main{--end:80px;width:100%;max-width:880px;margin:auto;padding:clamp(24px,4vw,48px) clamp(14px,4vw,48px) var(--end);align-self:start}
+main{width:100%;max-width:880px;margin:auto;padding:clamp(24px,4vw,48px) clamp(14px,4vw,48px) 80px;align-self:start}
 .page{text-align:center;animation:enter .3s ease-out}
 @keyframes enter{from{opacity:.2;transform:translateY(6px)}}
 .category{justify-content:center;gap:14px;text-transform:uppercase;color:var(--violet);font-size:13px;font-weight:700;letter-spacing:.18em}
@@ -164,8 +164,3 @@ header{gap:6px}header .copy{font-size:0;gap:0}header .copy svg{width:18px;height
 .modal .row{justify-content:flex-end}
 .demo .modal .danger{color:#ffc4cd;border-color:#ff9eae}
 .hero .linkling{position:absolute;top:-20px;right:12px;width:clamp(88px,28.5%,206px);height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 12px 22px #8052ef40)}
-/* The footer runs to the very bottom of the page (it cancels main's bottom padding), and the sleeping character lies on that edge. */
-.about{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 28px;margin-bottom:calc(var(--end) * -1)}
-.about .who{flex:1 1 250px;padding-bottom:26px}
-.about .sleeper{display:block;flex:0 1 460px;width:460px;max-width:100%;height:auto;margin-left:auto;pointer-events:none;user-select:none}
-@media(max-width:640px){.about{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0}.about .who{flex:none;padding-bottom:0}.about .sleeper{flex:none;align-self:center;width:min(100%,460px);margin:20px 0 0}}

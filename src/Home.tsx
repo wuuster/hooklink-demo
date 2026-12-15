@@ -3,7 +3,6 @@ import { catalog, groups, names } from './catalog';
 import { Code } from './Code';
 import { Copy, Icon } from './Controls';
 import linkling from './assets/linkling.webp';
-import sleeping from './assets/linkling-sleeping.webp';
 import { Inline } from './Inline';
 import { descriptionOf, introOf } from './library';
 import { Link } from './router';
@@ -102,21 +101,17 @@ function Contact() {
 function About() {
   return (
     <footer className="about" id="about">
-      <div className="who">
-        <h2>About the developer</h2>
-        <p>
-          <strong>Koiwu Beyan</strong>
-          Senior Front-End / Full-Stack Engineer
-        </p>
-        <p className="links">
-          <a href="https://koiwu.com">koiwu.com</a>
-          <a href="https://github.com/wuuster">GitHub</a>
-          <a href="https://www.linkedin.com/in/koiwubeyan">LinkedIn</a>
-          <Contact />
-        </p>
-      </div>
-      {/* Decoration: the pencil rests on the bottom edge of the page. */}
-      <img className="sleeper" src={sleeping} alt="" width={920} height={297} loading="lazy" decoding="async" />
+      <h2>About the developer</h2>
+      <p>
+        <strong>Koiwu Beyan</strong>
+        Senior Front-End / Full-Stack Engineer
+      </p>
+      <p className="links">
+        <a href="https://koiwu.com">koiwu.com</a>
+        <a href="https://github.com/wuuster">GitHub</a>
+        <a href="https://www.linkedin.com/in/koiwubeyan">LinkedIn</a>
+        <Contact />
+      </p>
     </footer>
   );
 }
