@@ -33,6 +33,14 @@
   <url><loc>https://wuuster.github.io/hooklink-demo/useIdle/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useOnlineStatus/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/usePageVisibility/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useReducedMotion/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useScrollLock/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useRestoreFocus/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useFocusTrap/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useInert/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useAnnouncer/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useRovingTabIndex/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useFocusVisible/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useAsync/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useAsyncReducer/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/createReducerHook/</loc></url>

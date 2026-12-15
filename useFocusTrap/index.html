@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>useFocusTrap React hook: keep Tab inside a dialog | Hooklink</title>
+<link rel="icon" href="/hooklink-demo/favicon.ico" sizes="48x48">
+<link rel="icon" href="/hooklink-demo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/hooklink-demo/apple-touch-icon.png">
+<meta name="description" content="useFocusTrap keeps Tab and Shift+Tab inside a React element, such as a custom modal, and returns focus when it closes. Typed, with a live demo.">
+<meta name="author" content="Koiwu Beyan">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://wuuster.github.io/hooklink-demo/useFocusTrap/">
+<meta property="og:site_name" content="Hooklink">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="useFocusTrap React hook: keep Tab inside a dialog | Hooklink">
+<meta property="og:description" content="useFocusTrap keeps Tab and Shift+Tab inside a React element, such as a custom modal, and returns focus when it closes. Typed, with a live demo.">
+<meta property="og:url" content="https://wuuster.github.io/hooklink-demo/useFocusTrap/">
+<meta property="og:image" content="https://wuuster.github.io/hooklink-demo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hooklink: small, typed React hooks for state, storage, timers, the browser and accessibility">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="useFocusTrap React hook: keep Tab inside a dialog | Hooklink">
+<meta name="twitter:description" content="useFocusTrap keeps Tab and Shift+Tab inside a React element, such as a custom modal, and returns focus when it closes. Typed, with a live demo.">
+<meta name="twitter:image" content="https://wuuster.github.io/hooklink-demo/og.png">
+<meta name="twitter:image:alt" content="Hooklink: small, typed React hooks for state, storage, timers, the browser and accessibility">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"useFocusTrap React hook: keep Tab inside a dialog | Hooklink","description":"useFocusTrap keeps Tab and Shift+Tab inside a React element, such as a custom modal, and returns focus when it closes. Typed, with a live demo.","url":"https://wuuster.github.io/hooklink-demo/useFocusTrap/","mainEntityOfPage":"https://wuuster.github.io/hooklink-demo/useFocusTrap/","image":"https://wuuster.github.io/hooklink-demo/og.png","inLanguage":"en","about":{"@id":"https://wuuster.github.io/hooklink-demo/#library"},"isPartOf":{"@type":"WebSite","name":"Hooklink","url":"https://wuuster.github.io/hooklink-demo/"},"author":{"@type":"Person","name":"Koiwu Beyan","jobTitle":"Senior Front-End / Full-Stack Engineer","url":"https://koiwu.com","sameAs":["https://github.com/wuuster","https://www.linkedin.com/in/koiwubeyan"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hooklink","item":"https://wuuster.github.io/hooklink-demo/"},{"@type":"ListItem","position":2,"name":"useFocusTrap","item":"https://wuuster.github.io/hooklink-demo/useFocusTrap/"}]}</script>
+  <script type="module" crossorigin src="/hooklink-demo/assets/index-G_inaGSd.js"></script>
+  <link rel="stylesheet" crossorigin href="/hooklink-demo/assets/index-CMy1rgD9.css">
+</head>
+<body style="margin:0;background:#090b10"><div id="root"><header><button class="menu-button" aria-expanded="false" aria-controls="hooks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="sr">Hooks</span></button><a class="brand" aria-label="Hooklink 1.1.0 home" href="/hooklink-demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6 M10 6l2-2a5.66 5.66 0 0 1 8 8l-3 3 M14 18l-2 2a5.66 5.66 0 0 1-8-8l3-3"></path></svg><span>Hooklink <sup>1.1.0</sup></span></a><button class="copy" title="Copy to clipboard">npm i @koiwu/react-hooklink<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"></path></svg></button><a class="link" href="https://github.com/wuuster/koiwu/tree/master/react-hooklink">GitHub</a><a class="link" href="https://www.npmjs.com/package/@koiwu/react-hooklink">npm</a></header><div class="layout"><aside id="hooks"><input type="search" aria-label="Find a hook" placeholder="Find a hook  /" value=""/><nav aria-label="Hooks"><div><h2>State</h2><a href="/hooklink-demo/useBoolean/">useBoolean</a><a href="/hooklink-demo/useObjectState/">useObjectState</a><a href="/hooklink-demo/useArray/">useArray</a><a href="/hooklink-demo/useStateRef/">useStateRef</a><a href="/hooklink-demo/useResettableState/">useResettableState</a><a href="/hooklink-demo/usePrevious/">usePrevious</a><a href="/hooklink-demo/useGlobalState/">useGlobalState</a><a href="/hooklink-demo/useDerivedState/">useDerivedState</a><a href="/hooklink-demo/useStateMachine/">useStateMachine</a></div><div><h2>Saved state</h2><a href="/hooklink-demo/useLocalStorage/">useLocalStorage</a><a href="/hooklink-demo/useSessionStorage/">useSessionStorage</a><a href="/hooklink-demo/usePersistedState/">usePersistedState</a><a href="/hooklink-demo/useURLState/">useURLState</a><a href="/hooklink-demo/useCookie/">useCookie</a></div><div><h2>Timing and callbacks</h2><a href="/hooklink-demo/useDebounce/">useDebounce</a><a href="/hooklink-demo/useThrottle/">useThrottle</a><a href="/hooklink-demo/useTimeout/">useTimeout</a><a href="/hooklink-demo/useInterval/">useInterval</a><a href="/hooklink-demo/useEventCallback/">useEventCallback</a></div><div><h2>Browser and DOM</h2><a href="/hooklink-demo/useElement/">useElement</a><a href="/hooklink-demo/useElementSize/">useElementSize</a><a href="/hooklink-demo/useWindowSize/">useWindowSize</a><a href="/hooklink-demo/useEventListener/">useEventListener</a><a href="/hooklink-demo/useClickOutside/">useClickOutside</a><a href="/hooklink-demo/useKeyStroke/">useKeyStroke</a><a href="/hooklink-demo/useScroll/">useScroll</a><a href="/hooklink-demo/useIntersectionObserver/">useIntersectionObserver</a><a href="/hooklink-demo/useMediaQuery/">useMediaQuery</a><a href="/hooklink-demo/useClipboard/">useClipboard</a><a href="/hooklink-demo/useIdle/">useIdle</a><a href="/hooklink-demo/useOnlineStatus/">useOnlineStatus</a><a href="/hooklink-demo/usePageVisibility/">usePageVisibility</a></div><div><h2>Accessibility</h2><a href="/hooklink-demo/useReducedMotion/">useReducedMotion</a><a href="/hooklink-demo/useScrollLock/">useScrollLock</a><a href="/hooklink-demo/useRestoreFocus/">useRestoreFocus</a><a aria-current="page" href="/hooklink-demo/useFocusTrap/">useFocusTrap</a><a href="/hooklink-demo/useInert/">useInert</a><a href="/hooklink-demo/useAnnouncer/">useAnnouncer</a><a href="/hooklink-demo/useRovingTabIndex/">useRovingTabIndex</a><a href="/hooklink-demo/useFocusVisible/">useFocusVisible</a></div><div><h2>Async and reducers</h2><a href="/hooklink-demo/useAsync/">useAsync</a><a href="/hooklink-demo/useAsyncReducer/">useAsyncReducer</a><a href="/hooklink-demo/createReducerHook/">createReducerHook</a></div><div><h2>Context</h2><a href="/hooklink-demo/createStrictContext/">createStrictContext</a><a href="/hooklink-demo/createSelectableContext/">createSelectableContext</a></div></nav></aside><main><div class="page"><div class="category">Accessibility</div><h1>useFocusTrap<span>()</span></h1><p class="hint">Open the dialog and press Tab: focus stays inside. Escape closes it.</p><article data-demo="useFocusTrap"><div class="toolbar"><button aria-pressed="true"><i></i>Live demo</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"></path></svg>Code</button><button class="reset" title="Remount demo" aria-label="Restart demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"></path></svg></button></div><div class="stage"><div class="demo"><button>Delete file</button></div></div></article><section class="note"><h2>Accessibility<!-- --> hooks</h2><p><strong>For a modal, use a native </strong><strong><code>&lt;dialog&gt;</code></strong><strong> opened with </strong><strong><code>showModal()</code></strong><strong> first.</strong> The browser traps focus, makes the rest of the page inert, closes on Escape and returns focus. These hooks are for what it does not cover: custom menus, popovers and drawers, code that cannot move to <code>&lt;dialog&gt;</code> yet, and the pieces around a dialog, such as announcements and arrow-key navigation.</p><p>These hooks are designed toward WCAG 2.2 AA, and are not certified against it. Their tests run in jsdom on React 18 and 19, and in Chromium, Firefox and WebKit, where each test page is also scanned with axe-core. Automated checks find only some problems, so test your own pages with a keyboard and a screen reader.</p></section><section class="reference"><h2>API reference</h2><p>Keeps Tab and Shift+Tab inside an element while <code>active</code> is <code>true</code>. Put the returned ref on the container. Focus moves in when it turns on, unless it is already inside (an <code>autoFocus</code> field stays focused), and goes back when it turns off. Set <code>initialFocus</code> to <code>&#x27;container&#x27;</code> or <code>false</code> to start somewhere else, <code>restoreFocus: false</code> to leave focus where it ends up, and <code>returnTo</code> to name where it goes back to.</p><p>It copes with radio groups (only buttons with the same, non-empty <code>name</code> are a group), with the focused element being removed or disabled (focus moves to its neighbour), and with traps inside traps: only the newest one acts. Content that a modal opens into another part of the page, such as a select menu, counts as outside unless you mark it <code>data-hooklink-keep</code> or name it with <code>keep</code>. It does not enter shadow DOM or cross-origin frames, and it treats a positive <code>tabindex</code> as <code>0</code>. It does not close anything on Escape: use <code>useKeyStroke</code>.</p><h3>Example</h3><pre tabindex="0"><code><span class="keyword">import</span> { <span class="fn">useBoolean</span>, <span class="fn">useFocusTrap</span>, <span class="fn">useKeyStroke</span> } <span class="keyword">from</span> <span class="str">&#x27;@koiwu/react-hooklink&#x27;</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> Invite() {
+  <span class="keyword">const</span> open = <span class="fn">useBoolean</span>();
+  <span class="keyword">const</span> ref = <span class="fn">useFocusTrap</span>&lt;HTMLDivElement&gt;(open.value);
+  <span class="fn">useKeyStroke</span>(<span class="str">&#x27;esc&#x27;</span>, open.setFalse);
+
+  <span class="keyword">return</span> (
+    &lt;&gt;
+      &lt;button onClick={open.setTrue}&gt;Invite&lt;/button&gt;
+      {open.value &amp;&amp; (
+        &lt;div ref={ref} role=&quot;dialog&quot; aria-modal=&quot;<span class="keyword">true</span>&quot; aria-label=&quot;Invite&quot;&gt;
+          &lt;input aria-label=&quot;Email&quot; /&gt;
+          &lt;button onClick={open.setFalse}&gt;Send&lt;/button&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre><h3>Signature</h3><pre tabindex="0"><code><span class="keyword">function</span> <span class="fn">useFocusTrap</span>&lt;T <span class="keyword">extends</span> HTMLElement = HTMLElement&gt;(active?: boolean, { initialFocus, restoreFocus, returnTo, keep }?: FocusTrapOptions): (node: T | null) =&gt; void;</code></pre><h3>Parameters</h3><dl><div><dt><code>active</code></dt><dd>Whether the trap is on. <code>true</code> by default.</dd></div><div><dt><code>initialFocus</code></dt><dd>Option. Where focus goes first: <code>&quot;first&quot;</code> (the default), <code>&quot;container&quot;</code> or <code>false</code>.</dd></div><div><dt><code>restoreFocus</code></dt><dd>Option. Give focus back when the trap turns off. On by default.</dd></div><div><dt><code>returnTo</code></dt><dd>Option. Give focus back to this element instead.</dd></div><div><dt><code>keep</code></dt><dd>Option. A CSS selector for elements outside the container that still count as inside.</dd></div></dl><h3>Returns</h3><p>A callback ref. Put it on the container.</p><h3>Types</h3><pre tabindex="0"><code><span class="keyword">interface</span> FocusTrapOptions {
+    <span class="comment">/**
+     * Where focus goes when the trap turns on: the first element Tab stops on
+     * (the default), the container itself, or nowhere (`false`). Focus that is
+     * already inside, such as an `autoFocus` element, is left where it is.
+     */</span>
+    initialFocus?: <span class="str">&#x27;first&#x27;</span> | <span class="str">&#x27;container&#x27;</span> | <span class="keyword">false</span>;
+    <span class="comment">/** Return focus to where it was when the trap turns off. On by default. */</span>
+    restoreFocus?: boolean;
+    <span class="comment">/** Return focus here instead. See `useRestoreFocus`. */</span>
+    returnTo?: HTMLElement | null;
+    <span class="comment">/**
+     * A CSS selector for elements outside the container that still count as
+     * inside, such as a menu rendered into `body`. Anything marked
+     * `data-hooklink-keep` always does.
+     */</span>
+    keep?: string;
+}</code></pre></section><nav class="pager" aria-label="Previous and next hook"><a href="/hooklink-demo/useRestoreFocus/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg>useRestoreFocus</a><a href="/hooklink-demo/useInert/">useInert<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></nav></div></main></div></div></body>
+</html>
