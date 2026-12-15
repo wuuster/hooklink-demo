@@ -12,7 +12,7 @@
     "deploy": "sh scripts/deploy.sh"
   },
   "dependencies": {
-    "@koiwu/react-hooklink": "^1.0.0",
+    "@koiwu/react-hooklink": "^1.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
