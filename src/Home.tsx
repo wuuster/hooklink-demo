@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { catalog, groups, names } from './catalog';
 import { Code } from './Code';
 import { Copy, Icon } from './Controls';
@@ -75,9 +76,21 @@ function Catalog() {
   );
 }
 
+const noSubscription = () => () => {};
+const emailAddress = () => ['koiwu.beyan', 'gmail.com'].join('@');
+
+/**
+ * The way to reach the developer. The address is put together in the browser, so it is not
+ * in the HTML that scrapers read. Without JavaScript the link goes to koiwu.com instead.
+ */
+function Contact() {
+  const email = useSyncExternalStore(noSubscription, emailAddress, () => '');
+  return email ? <a href={'mailto:' + email}>{email}</a> : <a href="https://koiwu.com">Contact</a>;
+}
+
 function About() {
   return (
-    <footer className="about">
+    <footer className="about" id="about">
       <h2>About the developer</h2>
       <p>
         <strong>Koiwu Beyan</strong>
@@ -87,6 +100,7 @@ function About() {
         <a href="https://koiwu.com">koiwu.com</a>
         <a href="https://github.com/wuuster">GitHub</a>
         <a href="https://www.linkedin.com/in/koiwubeyan">LinkedIn</a>
+        <Contact />
       </p>
     </footer>
   );

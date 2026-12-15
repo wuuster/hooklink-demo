@@ -31,6 +31,7 @@ Every hook has its own address (`/useDebounce/`), and `npm run build` draws each
 - **Share image:** `public/og.png`, drawn from `scripts/og-image.html` at 1200 × 630.
 - **Sitemap and robots.txt:** written into the build. Search engines only read `robots.txt` at the root of a domain, so submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - **Old links:** `/#useDebounce` still works and moves to `/useDebounce/`.
+- **Credit and contact:** the About section on the home page names the developer and shows an email link. The address is put together in the browser, so it is in none of the generated pages (the build checks this). Without JavaScript the link goes to koiwu.com. The pages' search data names the developer and title, and the address is not in it.
 
 ## Analytics
 

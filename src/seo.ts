@@ -238,7 +238,13 @@ export const escapeHtml = (text: string) =>
 
 /** The data search engines read about a page, as JSON-LD. */
 function structuredData(route: Route): object[] {
-  const author = { '@type': 'Person', name: 'Koiwu Beyan', url: 'https://koiwu.com' };
+  const author = {
+    '@type': 'Person',
+    name: 'Koiwu Beyan',
+    jobTitle: 'Senior Front-End / Full-Stack Engineer',
+    url: 'https://koiwu.com',
+    sameAs: ['https://github.com/wuuster', 'https://www.linkedin.com/in/koiwubeyan'],
+  };
   const library = {
     '@type': 'SoftwareSourceCode',
     '@id': SITE_URL + '#library',
@@ -292,6 +298,7 @@ export function headTags(route: Route) {
   const url = urlFor(route);
   const tags: string[] = [
     `<meta name="description" content="${escapeHtml(description)}">`,
+    '<meta name="author" content="Koiwu Beyan">',
     route === '404' ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     ...(route === '404' ? [] : [`<link rel="canonical" href="${url}">`]),
     `<meta property="og:site_name" content="${SITE_NAME}">`,

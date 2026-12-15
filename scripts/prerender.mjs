@@ -37,6 +37,8 @@ for (const route of routes) {
     }
   }
   if (!html.includes('og:image')) problems.push(`${where}: no share image`);
+  // The developer's email address is added in the browser, so it must not be in any page.
+  if (/@gmail\.com|koiwu\.beyan/i.test(html)) problems.push(`${where}: contains the developer's email address`);
 
   const file = route === '404' ? `${dist}/404.html` : route ? `${dist}/${route}/index.html` : `${dist}/index.html`;
   fs.mkdirSync(path.dirname(file), { recursive: true });
