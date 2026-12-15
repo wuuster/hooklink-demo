@@ -1,12 +1,13 @@
 import type { HookName } from './catalog';
 import { Code } from './Code';
 import { Inline } from './Inline';
-import { descriptionOf, signatureOf, typesFor } from './library';
+import { descriptionOf, exampleOf, signatureOf, typesFor } from './library';
 import { reference } from './reference';
 
 export function ApiReference({ name }: { name: HookName }) {
   const { params, returns } = reference[name];
   const types = typesFor(name);
+  const example = exampleOf(name);
 
   return (
     <section className="reference">
@@ -14,6 +15,13 @@ export function ApiReference({ name }: { name: HookName }) {
       {descriptionOf(name).map((paragraph) => (
         <p key={paragraph}><Inline text={paragraph} /></p>
       ))}
+
+      {example && (
+        <>
+          <h3>Example</h3>
+          <Code code={example} />
+        </>
+      )}
 
       <h3>Signature</h3>
       <Code code={signatureOf(name)} />

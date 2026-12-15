@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   useArray,
   useBoolean,
@@ -158,7 +158,9 @@ function acceptsCookies() {
   }
 }
 
-const cookiesAvailable = acceptsCookies();
+let cookieCheck: boolean | undefined;
+const cookiesAvailable = () => (cookieCheck ??= acceptsCookies());
+const noSubscription = () => () => {};
 
 function LocalCookiePreview() {
   const [saved, save, clear] = useLocalStorage('hooklink-tour-preview', {
@@ -207,7 +209,12 @@ function CookieDemo() {
 }
 // #endregion
 
-const CookieSlide = cookiesAvailable ? CookieDemo : LocalCookiePreview;
+function CookieSlide() {
+  // Most browsers accept cookies, so that is what a server shows and the first
+  // draw in a browser matches it. A browser that refuses them switches right after.
+  const accepted = useSyncExternalStore(noSubscription, cookiesAvailable, () => true);
+  return accepted ? <CookieDemo /> : <LocalCookiePreview />;
+}
 
 export { BooleanDemo, ObjectStateDemo, ArrayDemo, StateRefDemo, GlobalStateDemo, LocalStorageDemo, CookieSlide as CookieDemo };
 

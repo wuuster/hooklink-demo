@@ -1,27 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useBoolean, useEventListener, useKeyStroke } from '@koiwu/react-hooklink';
 import { catalog, isHookName, names } from './catalog';
 import { Copy, Icon } from './Controls';
-import { Home } from './Home';
+import { Home, NotFound } from './Home';
 import { HookPage } from './HookPage';
 import { version } from './library';
+import { go, Link, openOldLink, useRoute } from './router';
+import { NPM_URL, PACKAGE, REPOSITORY, showMeta, type Route } from './seo';
 import { Sidebar } from './Sidebar';
 
-const fromHash = () => location.hash.slice(1);
-
-export function App() {
-  const [hash, setHash] = useState(fromHash);
+/** `route` is the page to draw on a server, which has no address to read it from. */
+export function App({ route: onServer }: { route?: Route }) {
+  const route = useRoute(onServer);
   const menu = useBoolean();
-  const current = isHookName(hash) ? hash : undefined;
+  const current = isHookName(route) ? route : undefined;
 
   useEffect(() => {
-    document.title = current ? `${current} · Hooklink` : 'Hooklink · React hooks';
-  }, [current]);
-  useEventListener('hashchange', () => {
-    setHash(fromHash());
+    showMeta(route);
     menu.setFalse();
-    window.scrollTo(0, 0);
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- setFalse never changes
+  }, [route]);
+  useEffect(openOldLink, []);
+  useEventListener('hashchange', openOldLink);
   useKeyStroke('esc', menu.setFalse);
 
   // Left and right move between hooks, unless something else wants the keys.
@@ -34,7 +34,7 @@ export function App() {
     if (current && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       e.preventDefault();
       const step = e.key === 'ArrowRight' ? 1 : -1;
-      location.hash = names[(names.indexOf(current) + step + names.length) % names.length]!;
+      go(names[(names.indexOf(current) + step + names.length) % names.length]!);
     }
   });
 
@@ -45,15 +45,21 @@ export function App() {
           <Icon id="menu" />
           <span className="sr">Hooks</span>
         </button>
-        <a className="brand" href="#"><Icon id="link" /><span>Hooklink <sup>{version}</sup></span></a>
-        <Copy label="npm i @koiwu/react-hooklink" value="npm i @koiwu/react-hooklink" />
-        <a className="link" href="https://github.com/wuuster/koiwu/tree/master/react-hooklink">GitHub</a>
-        <a className="link" href="https://www.npmjs.com/package/@koiwu/react-hooklink">npm</a>
+        <Link className="brand" to="" aria-label="Hooklink home"><Icon id="link" /><span>Hooklink <sup>{version}</sup></span></Link>
+        <Copy label={`npm i ${PACKAGE}`} value={`npm i ${PACKAGE}`} />
+        <a className="link" href={REPOSITORY}>GitHub</a>
+        <a className="link" href={NPM_URL}>npm</a>
       </header>
       <div className="layout">
         <Sidebar current={current} open={menu.value} />
         <main>
-          {current ? <HookPage key={current} name={current} group={catalog[current].group} /> : <Home />}
+          {current ? (
+            <HookPage key={current} name={current} group={catalog[current].group} />
+          ) : route === '404' ? (
+            <NotFound />
+          ) : (
+            <Home />
+          )}
         </main>
       </div>
     </>

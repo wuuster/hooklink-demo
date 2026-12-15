@@ -3,6 +3,7 @@ import { ApiReference } from './ApiReference';
 import { catalog, names, type HookName } from './catalog';
 import { Icon } from './Controls';
 import { RestartProvider } from './restart';
+import { Link } from './router';
 
 export function HookPage({ name, group }: { name: HookName; group: string }) {
   const [run, setRun] = useState(0);
@@ -20,8 +21,8 @@ export function HookPage({ name, group }: { name: HookName; group: string }) {
       </RestartProvider>
       <ApiReference name={name} />
       <nav className="pager" aria-label="Previous and next hook">
-        <a href={'#' + previous}><Icon id="arrow" />{previous}</a>
-        <a href={'#' + next}>{next}<Icon id="arrow" /></a>
+        <Link to={previous}><Icon id="arrow" />{previous}</Link>
+        <Link to={next}>{next}<Icon id="arrow" /></Link>
       </nav>
     </div>
   );

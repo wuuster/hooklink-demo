@@ -1,18 +1,59 @@
 import { catalog, groups, names } from './catalog';
+import { Code } from './Code';
+import { Copy, Icon } from './Controls';
 import { Inline } from './Inline';
 import { descriptionOf } from './library';
+import { Link } from './router';
+import { PACKAGE, REPOSITORY } from './seo';
 
 const firstSentence = (text = '') => text.split(/(?<=\.) /)[0]!;
 
-export function Home() {
+const taste = `import { useBoolean, useDebounce, useLocalStorage } from '${PACKAGE}';
+
+// True/false state, with a toggle
+const { value: open, toggle } = useBoolean();
+// A value that settles once typing stops
+const search = useDebounce(query, 300);
+// State saved across reloads and tabs
+const [theme, setTheme] = useLocalStorage('theme', 'dark');`;
+
+const facts = [
+  'TypeScript types included',
+  'React 18 and 19',
+  'No dependencies',
+  'Tree-shakable',
+  'Safe to render on the server',
+  'Each hook under 1 KB gzipped',
+  'MIT licensed',
+];
+
+function Hero() {
   return (
-    <div className="page home">
-      <div className="category">React hooks</div>
-      <h1>Hooklink</h1>
-      <p className="hint">
-        {names.length} small, typed hooks and helpers for state, timers, browser APIs, async work and context.
-        Each one has a live example.
+    <section className="hero">
+      <p className="eyebrow"><i />React hooks library for TypeScript</p>
+      <h1>Ship React features faster with <em>small, typed hooks</em></h1>
+      <p className="lede">
+        Hooklink is {names.length} helper hooks for state, storage, timers, browser APIs, async work and context.
+        Drop them in, skip the boilerplate, and see each one running live before you install it.
       </p>
+      <div className="actions">
+        <Copy label={`npm install ${PACKAGE}`} value={`npm install ${PACKAGE}`} />
+        <a className="cta" href="#catalog">Browse the hooks<Icon id="arrow" /></a>
+        <a className="cta ghost" href={REPOSITORY}>View on GitHub</a>
+      </div>
+      <ul className="facts">
+        {facts.map((fact) => <li key={fact}>{fact}</li>)}
+      </ul>
+      <div className="taste" aria-label="Example">
+        <Code code={taste} />
+      </div>
+    </section>
+  );
+}
+
+function Catalog() {
+  return (
+    <div className="catalog" id="catalog">
       {groups.map((group) => (
         <section key={group}>
           <h2>{group}</h2>
@@ -21,27 +62,55 @@ export function Home() {
               .filter((name) => catalog[name].group === group)
               .map((name) => (
                 <li key={name}>
-                  <a href={'#' + name}>
+                  <Link to={name}>
                     {name}
                     <span><Inline text={firstSentence(descriptionOf(name)[0])} /></span>
-                  </a>
+                  </Link>
                 </li>
               ))}
           </ul>
         </section>
       ))}
-      <footer className="about">
-        <h2>About the developer</h2>
-        <p>
-          <strong>Koiwu Beyan</strong>
-          Senior Front-End / Full-Stack Engineer
-        </p>
-        <p className="links">
-          <a href="https://koiwu.com">koiwu.com</a>
-          <a href="https://github.com/wuuster">GitHub</a>
-          <a href="https://www.linkedin.com/in/koiwubeyan">LinkedIn</a>
-        </p>
-      </footer>
+    </div>
+  );
+}
+
+function About() {
+  return (
+    <footer className="about">
+      <h2>About the developer</h2>
+      <p>
+        <strong>Koiwu Beyan</strong>
+        Senior Front-End / Full-Stack Engineer
+      </p>
+      <p className="links">
+        <a href="https://koiwu.com">koiwu.com</a>
+        <a href="https://github.com/wuuster">GitHub</a>
+        <a href="https://www.linkedin.com/in/koiwubeyan">LinkedIn</a>
+      </p>
+    </footer>
+  );
+}
+
+export function Home() {
+  return (
+    <div className="page home">
+      <Hero />
+      <Catalog />
+      <About />
+    </div>
+  );
+}
+
+/** Shown for an address that is not a page of the site. It stays out of search results. */
+export function NotFound() {
+  return (
+    <div className="page home">
+      <div className="category">404</div>
+      <h1>Page not found</h1>
+      <p className="hint">There is no page at this address. Pick a hook below, or <Link to="">start from the home page</Link>.</p>
+      <Catalog />
+      <About />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useElement, useKeyStroke } from '@koiwu/react-hooklink';
 import { catalog, groups, names, type HookName } from './catalog';
+import { Link } from './router';
 
 export function Sidebar({ current, open }: { current?: HookName; open: boolean }) {
   const [query, setQuery] = useState('');
@@ -33,9 +34,9 @@ export function Sidebar({ current, open }: { current?: HookName; open: boolean }
             <div key={group}>
               <h2>{group}</h2>
               {found.map((name) => (
-                <a key={name} href={'#' + name} aria-current={name === current ? 'page' : undefined}>
+                <Link key={name} to={name} aria-current={name === current ? 'page' : undefined}>
                   {name}
-                </a>
+                </Link>
               ))}
             </div>
           );

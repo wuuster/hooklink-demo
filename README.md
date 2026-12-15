@@ -11,7 +11,7 @@ Use Node 22.13+ with npm.
     npm ci
     npm run dev
 
-`npm run deploy` publishes the site. To get a single file that opens without a server, run `npm run build` and then `node standalone.mjs`.
+`npm run build` builds the site and checks it. `npm run preview` serves the result at the address it will have online. `npm run deploy` publishes it. `npm run standalone` makes a single file, `Hooklink.html`, that opens without a server.
 
 ## Where things come from
 
@@ -21,3 +21,17 @@ Use Node 22.13+ with npm.
 - **Page list:** `src/catalog.ts`.
 
 The type check fails if the library exports a hook that has no page or no reference.
+
+## Search and sharing
+
+Every hook has its own address (`/useDebounce/`), and `npm run build` draws each page to HTML, so search engines and link previews read the real content without running any script. The browser then takes over the page without redrawing it.
+
+- **Titles and descriptions:** `src/seo.ts`. Every hook needs a `does` and a `description`, or the type check fails. The build fails if a title is over 70 characters, a description is outside 100–160, or two pages share either.
+- **Address of the site:** `site.json`. Change it when the site moves to its own domain; the build, the sitemap, canonical links and share tags follow.
+- **Share image:** `public/og.png`, drawn from `scripts/og-image.html` at 1200 × 630.
+- **Sitemap and robots.txt:** written into the build. Search engines only read `robots.txt` at the root of a domain, so submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+- **Old links:** `/#useDebounce` still works and moves to `/useDebounce/`.
+
+## Analytics
+
+Google Analytics 4 is loaded by `src/analytics.ts`, only on the published address, so local runs and previews are not counted. It is skipped for browsers that send Do Not Track or Global Privacy Control, and Google signals and ad personalisation are off. Clear `MEASUREMENT_ID` to switch it off. Moving between hooks is counted through "Page changes based on browser history events" under Enhanced measurement, which is on by default.

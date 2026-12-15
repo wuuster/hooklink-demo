@@ -75,10 +75,17 @@ export function typesFor(name: string): string {
   return blocks.join('\n\n');
 }
 
+const sectionOf = (name: string) =>
+  new RegExp(`\\n### ${name}\\n([\\s\\S]*?)(?=\\n##|$)`).exec(readme)?.[1] ?? '';
+
+/** The example in the README section for an export. */
+export function exampleOf(name: string): string {
+  return /```\w*\n([\s\S]*?)```/.exec(sectionOf(name))?.[1]?.trim() ?? '';
+}
+
 /** The paragraphs of the README section for an export, without its example. */
 export function descriptionOf(name: string): string[] {
-  const section = new RegExp(`\\n### ${name}\\n([\\s\\S]*?)(?=\\n##|$)`).exec(readme)?.[1] ?? '';
-  return section
+  return sectionOf(name)
     .replace(/```[\s\S]*?```/g, '')
     .split('\n\n')
     .map((paragraph) => paragraph.trim())

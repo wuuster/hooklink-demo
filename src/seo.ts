@@ -1,0 +1,334 @@
+import site from '../site.json';
+import { type HookName, names } from './catalog';
+
+/** Where the site is served. It is set in site.json, which the build reads too, so a move to its own domain is one edit. */
+export const SITE_URL = site.url;
+export const SITE_NAME = 'Hooklink';
+export const PACKAGE = '@koiwu/react-hooklink';
+export const REPOSITORY = 'https://github.com/wuuster/koiwu/tree/master/react-hooklink';
+export const NPM_URL = 'https://www.npmjs.com/package/@koiwu/react-hooklink';
+export const SHARE_IMAGE = { path: 'og.png', width: 1200, height: 630, alt: 'Hooklink: small, typed React hooks for state, storage, timers and the browser' };
+
+/** A page of the site: the home page, a hook, or the page shown for a wrong address. */
+export type Route = HookName | '' | '404';
+
+interface Page {
+  /** What the hook does, in a few words. It follows the name in the page title. */
+  does: string;
+  /** What shows under the title in search results: one sentence of 110 to 160 characters. */
+  description: string;
+}
+
+// Typed by HookName, so a new hook without a description fails the type check.
+export const pages: Record<HookName, Page> = {
+  useBoolean: {
+    does: 'toggle true/false state',
+    description:
+      'useBoolean is a React hook for true/false state. It returns value, setValue, setTrue, setFalse and toggle. Typed and tiny, with a live demo and API reference.',
+  },
+  useObjectState: {
+    does: 'state for a plain object',
+    description:
+      'useObjectState keeps a plain object in React state and merges partial updates one level deep. Returns [state, update, reset]. Typed, with a live demo.',
+  },
+  useArray: {
+    does: 'list state with helpers',
+    description:
+      'useArray manages list state in React with push, updateAt, removeAt, clear and reset helpers. A typed hook with a live example and API reference.',
+  },
+  useStateRef: {
+    does: 'state with a fresh ref',
+    description:
+      'useStateRef works like useState and adds a read-only ref that holds the new value as soon as you set it, so callbacks can read it without waiting for a render.',
+  },
+  useResettableState: {
+    does: 'useState with a reset',
+    description:
+      'useResettableState is useState with a way back. It returns [value, setValue, reset] so you can restore the starting value in one call. A typed React hook.',
+  },
+  usePrevious: {
+    does: 'get the previous value',
+    description:
+      'usePrevious returns the value from before the latest change, or undefined before any change. A tiny typed React hook for comparing current and previous values.',
+  },
+  useGlobalState: {
+    does: 'share state by key',
+    description:
+      'useGlobalState is useState shared by every component that uses the same key, with no provider or store to set up. Typed; the value lasts until reload.',
+  },
+  useDerivedState: {
+    does: 'select from shared state',
+    description:
+      'useDerivedState reads a computed value from useGlobalState and re-renders only when that result changes. Selective re-rendering for shared React state.',
+  },
+  useStateMachine: {
+    does: 'a small state machine',
+    description:
+      'useStateMachine is a small state machine hook for React. State changes only along the transitions you list. Returns state, send, can and reset. Fully typed.',
+  },
+  useLocalStorage: {
+    does: 'state in localStorage',
+    description:
+      'useLocalStorage is a React hook that saves state in localStorage as JSON and keeps components and tabs in step. Typed and safe to render on the server.',
+  },
+  useSessionStorage: {
+    does: 'state in sessionStorage',
+    description:
+      'useSessionStorage works like useLocalStorage, but the value lasts only as long as the browser tab. A typed React hook that is safe to render on the server.',
+  },
+  usePersistedState: {
+    does: 'state in any storage',
+    description:
+      'usePersistedState saves React state in a storage you provide: anything with getItem, setItem and removeItem that works without waiting. Typed, with a live demo.',
+  },
+  useURLState: {
+    does: 'state in a query parameter',
+    description:
+      'useURLState keeps React state in a query parameter such as ?tab=billing, so it can be shared as a link. Returns [value, setValue, remove]. Typed, with a demo.',
+  },
+  useCookie: {
+    does: 'read, set and remove a cookie',
+    description:
+      'useCookie reads, sets and removes a cookie in React, with maxAge, path, domain, sameSite and secure options. Updates every component that uses it. Typed hook.',
+  },
+  useDebounce: {
+    does: 'debounce a value',
+    description:
+      'useDebounce returns a React value once it has stopped changing for a given delay, handy for search boxes and inputs. A typed hook with a live demo and API.',
+  },
+  useThrottle: {
+    does: 'throttle a value',
+    description:
+      'useThrottle follows a React value but changes at most once per interval, and the latest value always arrives. A typed hook with a live demo and API reference.',
+  },
+  useTimeout: {
+    does: 'run a function after a delay',
+    description:
+      'useTimeout runs a function once after a delay in React. Pass null to cancel it, and a new callback will not restart the timer. A typed hook with a live demo.',
+  },
+  useInterval: {
+    does: 'run a function repeatedly',
+    description:
+      'useInterval runs a function repeatedly in React and pauses when you pass null. A typed setInterval hook with a live demo and an API reference.',
+  },
+  useEventCallback: {
+    does: 'stable event callback',
+    description:
+      'useEventCallback gives a React function a stable identity that always sees the latest props and state, so handlers and effects avoid stale closures.',
+  },
+  useElement: {
+    does: 'keep a DOM node in state',
+    description:
+      'useElement is a callback ref that keeps a DOM node in React state, so your component knows when the node appears. Works with the other Hooklink DOM hooks.',
+  },
+  useElementSize: {
+    does: 'measure an element',
+    description:
+      'useElementSize measures an element in React and keeps its width and height up to date. Returns ref, width and height, border included. A typed hook with a demo.',
+  },
+  useWindowSize: {
+    does: 'track the window size',
+    description:
+      'useWindowSize returns the browser window width and height in React and updates when the window is resized. A typed hook that is safe to render on the server.',
+  },
+  useEventListener: {
+    does: 'manage event listeners',
+    description:
+      'useEventListener adds a DOM event listener in React and removes it for you. Listen on the window or any element, with the usual addEventListener options.',
+  },
+  useClickOutside: {
+    does: 'detect outside clicks',
+    description:
+      'useClickOutside calls a function when the user presses outside an element in React, which is handy for closing menus, popovers and dropdowns. A typed hook.',
+  },
+  useKeyStroke: {
+    does: 'keyboard shortcuts',
+    description:
+      'useKeyStroke runs a function when a key or combination is pressed in React, such as esc, ctrl+k or mod+s. Keyboard shortcuts as a small typed hook.',
+  },
+  useScroll: {
+    does: 'track scroll position',
+    description:
+      'useScroll tracks the scroll position of the page or of an element in React, updating at most every 100 ms by default. A typed hook with a live demo.',
+  },
+  useIntersectionObserver: {
+    does: 'element in view',
+    description:
+      'useIntersectionObserver tells you whether an element is in view in React. Returns ref, isIntersecting and the latest entry, with root, rootMargin and threshold.',
+  },
+  useMediaQuery: {
+    does: 'match a CSS media query',
+    description:
+      'useMediaQuery reports whether a CSS media query matches in React, with an optional answer for server rendering. A typed hook for responsive logic.',
+  },
+  useClipboard: {
+    does: 'copy text to the clipboard',
+    description:
+      'useClipboard copies text to the clipboard in React and tells you whether it worked. Returns copy, copied and error. A typed hook with a live demo.',
+  },
+  useIdle: {
+    does: 'detect user inactivity',
+    description:
+      'useIdle returns true once the user has done nothing for a set time, one minute by default. A typed React hook for idle detection and inactivity timeouts.',
+  },
+  useOnlineStatus: {
+    does: 'detect online and offline',
+    description:
+      'useOnlineStatus tells you whether the browser believes it is online in React. A small typed hook for offline banners and connection-aware interfaces.',
+  },
+  usePageVisibility: {
+    does: 'detect a hidden tab',
+    description:
+      'usePageVisibility returns false while the browser tab is hidden, so you can pause work in React until the user comes back. A tiny typed hook with a live demo.',
+  },
+  useAsync: {
+    does: 'async tasks with loading state',
+    description:
+      'useAsync runs an async task on mount and when its dependencies change, aborts outdated runs, and returns data, error, loading and reload. A typed React hook.',
+  },
+  useAsyncReducer: {
+    does: 'async useReducer',
+    description:
+      'useAsyncReducer is useReducer with an async dispatch: pass an async function that can dispatch more actions and read the latest state. A typed React hook.',
+  },
+  createReducerHook: {
+    does: 'build reducer hooks',
+    description:
+      'createReducerHook builds a typed reducer hook for React from plain functions. Each function takes the state first, and the rest become typed action arguments.',
+  },
+  createStrictContext: {
+    does: 'a strict context',
+    description:
+      'createStrictContext makes a React context whose hook throws a clear error when the provider is missing. Returns [Provider, useValue], fully typed.',
+  },
+  createSelectableContext: {
+    does: 'selector context',
+    description:
+      'createSelectableContext makes a React context whose consumers re-render only when the part they select changes. Typed, with support for custom equality.',
+  },
+};
+
+const count = names.length;
+
+const home = {
+  title: 'Hooklink: Typed React Hooks for State, Storage and the Browser',
+  description: `Hooklink is a small TypeScript library of ${count} React hooks and helpers for state, localStorage, timers, browser APIs, async work and context. Live demos for each.`,
+};
+
+const missing = {
+  title: 'Page not found · Hooklink',
+  description: 'This page does not exist. Browse the Hooklink React hooks from the home page.',
+};
+
+/** A hook is a function that starts with `use`; the rest of the exports are helpers that build one. */
+const kind = (name: string) => (name.startsWith('use') ? 'React hook' : 'React helper');
+
+export function metaFor(route: Route) {
+  if (route === '') return home;
+  if (route === '404') return missing;
+  const { does, description } = pages[route];
+  return { title: `${route} ${kind(route)}: ${does} | ${SITE_NAME}`, description };
+}
+
+export const urlFor = (route: Route) => SITE_URL + (route && route !== '404' ? route + '/' : '');
+export const shareImageUrl = SITE_URL + SHARE_IMAGE.path;
+
+export const escapeHtml = (text: string) =>
+  text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+/** The data search engines read about a page, as JSON-LD. */
+function structuredData(route: Route): object[] {
+  const author = { '@type': 'Person', name: 'Koiwu Beyan', url: 'https://koiwu.com' };
+  const library = {
+    '@type': 'SoftwareSourceCode',
+    '@id': SITE_URL + '#library',
+    name: PACKAGE,
+    description: 'Small, typed React hooks and helpers for state, timers, browser APIs, async work and context.',
+    url: SITE_URL,
+    codeRepository: REPOSITORY,
+    programmingLanguage: 'TypeScript',
+    runtimePlatform: 'React',
+    license: 'https://opensource.org/license/mit',
+    author,
+  };
+
+  if (route === '') {
+    return [
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL, description: home.description },
+      { '@context': 'https://schema.org', ...library },
+    ];
+  }
+  if (route === '404') return [];
+
+  const { title, description } = metaFor(route);
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: title,
+      description,
+      url: urlFor(route),
+      mainEntityOfPage: urlFor(route),
+      image: shareImageUrl,
+      inLanguage: 'en',
+      about: { '@id': SITE_URL + '#library' },
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+      author,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: route, item: urlFor(route) },
+      ],
+    },
+  ];
+}
+
+/** Everything that belongs in the `<head>` of a page, apart from the title. */
+export function headTags(route: Route) {
+  const { title, description } = metaFor(route);
+  const url = urlFor(route);
+  const tags: string[] = [
+    `<meta name="description" content="${escapeHtml(description)}">`,
+    route === '404' ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
+    ...(route === '404' ? [] : [`<link rel="canonical" href="${url}">`]),
+    `<meta property="og:site_name" content="${SITE_NAME}">`,
+    `<meta property="og:type" content="${route === '' || route === '404' ? 'website' : 'article'}">`,
+    `<meta property="og:locale" content="en_US">`,
+    `<meta property="og:title" content="${escapeHtml(title)}">`,
+    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${shareImageUrl}">`,
+    `<meta property="og:image:width" content="${SHARE_IMAGE.width}">`,
+    `<meta property="og:image:height" content="${SHARE_IMAGE.height}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(SHARE_IMAGE.alt)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}">`,
+    `<meta name="twitter:image" content="${shareImageUrl}">`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(SHARE_IMAGE.alt)}">`,
+  ];
+  for (const data of structuredData(route)) {
+    // A "<" inside the data could end the script early.
+    tags.push(`<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`);
+  }
+  return tags.join('\n');
+}
+
+/** Keeps the title and the tags search engines and link previews read in step with the page shown. */
+export function showMeta(route: Route) {
+  const { title, description } = metaFor(route);
+  const set = (selector: string, attribute: string, value: string) =>
+    document.head.querySelector(selector)?.setAttribute(attribute, value);
+
+  document.title = title;
+  set('meta[name="description"]', 'content', description);
+  set('link[rel="canonical"]', 'href', urlFor(route));
+  set('meta[property="og:title"]', 'content', title);
+  set('meta[property="og:description"]', 'content', description);
+  set('meta[property="og:url"]', 'content', urlFor(route));
+  set('meta[name="twitter:title"]', 'content', title);
+  set('meta[name="twitter:description"]', 'content', description);
+}

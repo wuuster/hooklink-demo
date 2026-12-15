@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-server/
+dist-standalone/
 .env*
 .DS_Store
 .claude/

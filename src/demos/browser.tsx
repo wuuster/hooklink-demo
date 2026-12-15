@@ -34,7 +34,8 @@ function ElementDemo() {
 
 // #region useEventListener
 function EventListenerDemo() {
-  const [width, setWidth] = useState(window.innerWidth);
+  const [width, setWidth] = useState<number>();
+  useEffect(() => setWidth(window.innerWidth), []);
   useEventListener('resize', () => setWidth(window.innerWidth));
 
   const [pad, padRef] = useElement<HTMLDivElement>();
@@ -47,7 +48,7 @@ function EventListenerDemo() {
 
   return (
     <Card name="useEventListener" hint="Listens to the window and to one element.">
-      <p>Window width: {width}px</p>
+      <p>Window width: {width ?? '…'}px</p>
       <div ref={padRef} className="pad">
         {point}
       </div>
