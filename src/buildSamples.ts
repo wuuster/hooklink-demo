@@ -1,4 +1,4 @@
-const reactNames = ['Component', 'memo', 'useEffect', 'useRef', 'useState', 'ReactNode'];
+const reactNames = ['Component', 'memo', 'useCallback', 'useEffect', 'useId', 'useRef', 'useState', 'ReactNode'];
 // Types are not in the library's runtime exports, so they are listed here.
 const libraryTypes = ['StorageProvider'];
 

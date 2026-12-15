@@ -27,6 +27,8 @@ export function App({ route: onServer }: { route?: Route }) {
   // Left and right move between hooks, unless something else wants the keys.
   useEventListener('keydown', (e) => {
     if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+    // An open modal owns the keyboard: its own arrow and Escape keys must not move the page.
+    if ((e.target as HTMLElement).closest('[aria-modal="true"]')) return;
     if ((e.target as HTMLElement).closest('input,textarea,select,[contenteditable=true],pre')) {
       if (e.key === 'Escape') (e.target as HTMLElement).blur();
       return;

@@ -164,6 +164,59 @@ export const reference: Record<HookName, Reference> = {
     params: [['serverValue', 'The answer during server rendering. `true` by default.']],
     returns: 'Whether the tab is visible.',
   },
+  useReducedMotion: {
+    params: [['serverValue', 'The answer during server rendering. `true` by default, so the page starts calm.']],
+    returns: 'Whether the user has asked their system for less motion.',
+  },
+  useScrollLock: {
+    params: [['locked', '`true` to lock the page, `false` to let it scroll. `true` by default.']],
+    returns: 'Nothing.',
+  },
+  useRestoreFocus: {
+    params: [
+      ['active', 'Remembers what has focus when this turns `true`, and gives it back when it turns `false` or the component unmounts. `true` by default.'],
+      ['preventScroll', 'Option. Do not scroll the page when focus returns.'],
+      ['returnTo', 'Option. Give focus to this element, whatever had it.'],
+      ['keepMovedFocus', 'Option. Leave focus alone if the user already moved it somewhere else that is still on the page.'],
+    ],
+    returns: 'Nothing.',
+  },
+  useFocusTrap: {
+    params: [
+      ['active', 'Whether the trap is on. `true` by default.'],
+      ['initialFocus', 'Option. Where focus goes first: `"first"` (the default), `"container"` or `false`.'],
+      ['restoreFocus', 'Option. Give focus back when the trap turns off. On by default.'],
+      ['returnTo', 'Option. Give focus back to this element instead.'],
+      ['keep', 'Option. A CSS selector for elements outside the container that still count as inside.'],
+    ],
+    returns: 'A callback ref. Put it on the container.',
+  },
+  useInert: {
+    params: [
+      ['active', 'Whether everything outside the element is inert. `true` by default.'],
+      ['keep', 'Option. A CSS selector for elements to leave alone. Anything marked `data-hooklink-keep` is always left alone.'],
+      ['observe', 'Option. Also make elements added behind the container later inert. On by default.'],
+    ],
+    returns: 'A callback ref. Put it on the modal.',
+  },
+  useAnnouncer: {
+    params: [['container', 'Option. The element to put the live regions in. `body` by default; pass the dialog inside a modal.']],
+    returns: 'A function `announce(message, priority?)`. `priority` is `"polite"` (the default) or `"assertive"`.',
+  },
+  useRovingTabIndex: {
+    params: [
+      ['orientation', 'Option. Which arrow keys move between items: `"horizontal"` (the default), `"vertical"` or `"both"`.'],
+      ['loop', 'Option. Go from the last item back to the first, and the reverse. On by default.'],
+      ['initialIndex', 'Option. The item that Tab lands on first. `0` by default.'],
+      ['skipDisabled', 'Option. Also skip items marked `aria-disabled="true"`. Off by default.'],
+    ],
+    returns:
+      '`{ activeIndex, setActiveIndex, getContainerProps, getItemProps }`. Spread `getContainerProps()` on the container and `getItemProps(index)` on each item.',
+  },
+  useFocusVisible: {
+    params: [],
+    returns: '`{ ref, focusVisible }`. Put `ref` on the element.',
+  },
   useAsync: {
     params: [
       ['task', 'The work. Receives an `AbortSignal`.'],

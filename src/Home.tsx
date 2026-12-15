@@ -3,7 +3,7 @@ import { catalog, groups, names } from './catalog';
 import { Code } from './Code';
 import { Copy, Icon } from './Controls';
 import { Inline } from './Inline';
-import { descriptionOf } from './library';
+import { descriptionOf, introOf } from './library';
 import { Link } from './router';
 import { PACKAGE, REPOSITORY } from './seo';
 
@@ -24,7 +24,7 @@ const facts = [
   'No dependencies',
   'Tree-shakable',
   'Safe to render on the server',
-  'Each hook under 1 KB gzipped',
+  'Most hooks under 1 KB gzipped',
   'MIT licensed',
 ];
 
@@ -34,7 +34,7 @@ function Hero() {
       <p className="eyebrow"><i />React hooks library for TypeScript</p>
       <h1>Ship React features faster with <em>small, typed hooks</em></h1>
       <p className="lede">
-        Hooklink is {names.length} helper hooks for state, storage, timers, browser APIs, async work and context.
+        Hooklink is {names.length} helper hooks for state, storage, timers, browser APIs, accessibility, async work and context.
         Drop them in, skip the boilerplate, and see each one running live before you install it.
       </p>
       <div className="actions">
@@ -58,6 +58,7 @@ function Catalog() {
       {groups.map((group) => (
         <section key={group}>
           <h2>{group}</h2>
+          {introOf(group)[0] && <p className="lead"><Inline text={introOf(group)[0]!} /></p>}
           <ul>
             {names
               .filter((name) => catalog[name].group === group)

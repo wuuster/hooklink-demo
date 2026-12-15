@@ -83,11 +83,37 @@ export function exampleOf(name: string): string {
   return /```\w*\n([\s\S]*?)```/.exec(sectionOf(name))?.[1]?.trim() ?? '';
 }
 
-/** The paragraphs of the README section for an export, without its example. */
-export function descriptionOf(name: string): string[] {
-  return sectionOf(name)
+const paragraphsOf = (text: string) =>
+  text
     .replace(/```[\s\S]*?```/g, '')
     .split('\n\n')
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
+
+const groupOf = (title: string) =>
+  new RegExp(`\\n## ${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\n([\\s\\S]*?)(?=\\n## |$)`).exec(readme)?.[1] ?? '';
+
+/** The README heading an export is listed under. */
+function headingOf(name: string): string {
+  const at = readme.indexOf(`\n### ${name}\n`);
+  return [...readme.slice(0, at).matchAll(/\n## (.+)/g)].at(-1)?.[1] ?? '';
+}
+
+/** What the README says about a whole group before it gets to the first hook. */
+export const introOf = (group: string) => paragraphsOf(groupOf(group).split('\n### ')[0]!);
+
+/** What the README says about a whole group after its last example, if anything. */
+export function noteOf(group: string) {
+  const section = groupOf(group);
+  const lastFence = section.lastIndexOf('```');
+  return lastFence < 0 ? [] : paragraphsOf(section.slice(lastFence + 3));
+}
+
+/**
+ * The paragraphs of the README section for an export, without its example. A group's closing
+ * note comes straight after the last export's example, so it is left out here and shown on its own.
+ */
+export function descriptionOf(name: string): string[] {
+  const note = noteOf(headingOf(name));
+  return paragraphsOf(sectionOf(name)).filter((paragraph) => !note.includes(paragraph));
 }

@@ -14,7 +14,7 @@ button,input,select,textarea{font:inherit;color:inherit;padding:.62em 1em;backgr
 button{justify-content:center;cursor:pointer;transition:background .2s,border-color .2s,transform .18s;font-weight:550}
 button:hover{background:#302a48;border-color:#8976bc}
 button:active{transform:scale(.96)}
-button:disabled{opacity:.45;cursor:default}
+button:disabled,button[aria-disabled=true]{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 header button,.toolbar button{height:40px;padding:0 11px;font-size:15px;color:#bab9cb;background:transparent;border-color:var(--line)}
 header .link{display:flex;align-items:center;height:40px;padding:0 11px;font-size:15px;font-weight:550;color:#bab9cb;text-decoration:none;border:1px solid var(--line);border-radius:11px;transition:background .2s,border-color .2s}
@@ -146,3 +146,19 @@ header{gap:6px}header .copy{font-size:0;gap:0}header .copy svg{width:18px;height
 .catalog{margin-top:46px}
 .catalog section:first-child{margin-top:0}
 @media(max-width:600px){.hero .actions>*{width:100%;justify-content:center}.hero .taste pre{font-size:12px}}
+
+.catalog .lead{margin:0 0 12px;max-width:44em;line-height:1.55;color:#a9a7bc}
+.catalog .lead code{font:.92em var(--mono);color:#e0d9ff;background:#1d1b2b;border-radius:5px;padding:1px 5px}
+.note{text-align:left;margin-top:44px;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:14px;background:#11111b;line-height:1.6;color:#d6d3e6}
+.note h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);margin:0 0 10px}
+.note p{margin:0 0 10px}.note p:last-child{margin:0}
+.note strong{color:#f7f6ff}
+.demo input[type=checkbox]{width:1.15em;height:1.15em;min-height:0;min-width:0;margin:0 6px 0 0;padding:0;accent-color:var(--violet);vertical-align:-.15em}
+.demo label{font-size:.85em;color:#d6d3e6}
+.popover{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:100%;padding:12px;border:1px solid var(--line);border-radius:14px;background:#171624}
+.backdrop{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:#05050bd9}
+.modal{width:min(420px,100%);padding:22px 24px;border:1px solid #6a5a9e;border-radius:18px;background:#1a1830;box-shadow:0 24px 80px #000a;text-align:left;font-size:16px;line-height:1.5}
+.modal h2{margin:0 0 6px;font-size:20px;color:#f7f6ff}
+.demo .modal p{margin:0 0 18px;font:inherit;color:#d6d3e6}
+.modal .row{justify-content:flex-end}
+.demo .modal .danger{color:#ffc4cd;border-color:#ff9eae}

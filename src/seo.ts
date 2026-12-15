@@ -7,7 +7,7 @@ export const SITE_NAME = 'Hooklink';
 export const PACKAGE = '@koiwu/react-hooklink';
 export const REPOSITORY = 'https://github.com/wuuster/koiwu/tree/master/react-hooklink';
 export const NPM_URL = 'https://www.npmjs.com/package/@koiwu/react-hooklink';
-export const SHARE_IMAGE = { path: 'og.png', width: 1200, height: 630, alt: 'Hooklink: small, typed React hooks for state, storage, timers and the browser' };
+export const SHARE_IMAGE = { path: 'og.png', width: 1200, height: 630, alt: 'Hooklink: small, typed React hooks for state, storage, timers, the browser and accessibility' };
 
 /** A page of the site: the home page, a hook, or the page shown for a wrong address. */
 export type Route = HookName | '' | '404';
@@ -181,6 +181,46 @@ export const pages: Record<HookName, Page> = {
     description:
       'usePageVisibility returns false while the browser tab is hidden, so you can pause work in React until the user comes back. A tiny typed hook with a live demo.',
   },
+  useReducedMotion: {
+    does: 'respect reduced motion',
+    description:
+      'useReducedMotion tells a React component when the user has asked for less motion, so you can skip animations. Typed and safe to render on the server.',
+  },
+  useScrollLock: {
+    does: 'lock page scrolling',
+    description:
+      'useScrollLock stops the page scrolling behind a modal or drawer in React, without the layout jumping sideways when the scrollbar goes. Typed, with a live demo.',
+  },
+  useRestoreFocus: {
+    does: 'return focus when closing',
+    description:
+      'useRestoreFocus gives focus back to the element that had it before a dialog or menu opened, once it closes. A typed React hook with a live demo.',
+  },
+  useFocusTrap: {
+    does: 'keep Tab inside a dialog',
+    description:
+      'useFocusTrap keeps Tab and Shift+Tab inside a React element, such as a custom modal, and returns focus when it closes. Typed, with a live demo.',
+  },
+  useInert: {
+    does: 'make the background inert',
+    description:
+      'useInert makes everything outside a React modal unreachable by pointer, keyboard and screen reader, using the inert attribute. A typed hook with a live demo.',
+  },
+  useAnnouncer: {
+    does: 'announce to screen readers',
+    description:
+      'useAnnouncer tells screen readers about a change, such as "3 results" or "Saved", without moving focus. A typed React hook for live regions, with a live demo.',
+  },
+  useRovingTabIndex: {
+    does: 'one Tab stop per group',
+    description:
+      'useRovingTabIndex gives a toolbar, tab list or menu one Tab stop, with the arrow keys moving between items. A typed React hook with a live demo.',
+  },
+  useFocusVisible: {
+    does: 'check if a focus ring shows',
+    description:
+      'useFocusVisible tells you whether the browser would show a focus ring on an element, for hints and rings that CSS :focus-visible cannot draw. A typed hook.',
+  },
   useAsync: {
     does: 'async tasks with loading state',
     description:
@@ -211,8 +251,8 @@ export const pages: Record<HookName, Page> = {
 const count = names.length;
 
 const home = {
-  title: 'Hooklink: Typed React Hooks for State, Storage and the Browser',
-  description: `Hooklink is a small TypeScript library of ${count} React hooks and helpers for state, localStorage, timers, browser APIs, async work and context. Live demos for each.`,
+  title: 'Hooklink: Typed React Hooks for State, the Browser and Accessibility',
+  description: `Hooklink is a TypeScript library of ${count} React hooks and helpers for state, storage, timers, the browser, accessibility, async work and context, with live demos.`,
 };
 
 const missing = {
@@ -249,7 +289,7 @@ function structuredData(route: Route): object[] {
     '@type': 'SoftwareSourceCode',
     '@id': SITE_URL + '#library',
     name: PACKAGE,
-    description: 'Small, typed React hooks and helpers for state, timers, browser APIs, async work and context.',
+    description: 'Small, typed React hooks and helpers for state, timers, browser APIs, accessibility, async work and context.',
     url: SITE_URL,
     codeRepository: REPOSITORY,
     programmingLanguage: 'TypeScript',

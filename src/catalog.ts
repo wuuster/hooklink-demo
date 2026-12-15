@@ -1,5 +1,15 @@
 import type { FC } from 'react';
 import type * as hooklink from '@koiwu/react-hooklink';
+import {
+  AnnouncerDemo,
+  FocusTrapDemo,
+  FocusVisibleDemo,
+  InertDemo,
+  ReducedMotionDemo,
+  RestoreFocusDemo,
+  RovingTabIndexDemo,
+  ScrollLockDemo,
+} from './demos/accessibility';
 import { AsyncDemo, AsyncReducerDemo, ReducerHookDemo } from './demos/async';
 import { ClickOutsideDemo, ElementDemo, EventListenerDemo, KeyStrokeDemo, MediaQueryDemo, ScrollDemo } from './demos/browser';
 import { SelectableContextDemo, StrictContextDemo } from './demos/context';
@@ -36,6 +46,7 @@ export const groups = [
   'Saved state',
   'Timing and callbacks',
   'Browser and DOM',
+  'Accessibility',
   'Async and reducers',
   'Context',
 ] as const;
@@ -77,6 +88,14 @@ export const catalog: Record<HookName, Entry> = {
   useIdle: entry('Browser and DOM', IdleDemo),
   useOnlineStatus: entry('Browser and DOM', OnlineStatusDemo),
   usePageVisibility: entry('Browser and DOM', PageVisibilityDemo),
+  useReducedMotion: entry('Accessibility', ReducedMotionDemo),
+  useScrollLock: entry('Accessibility', ScrollLockDemo),
+  useRestoreFocus: entry('Accessibility', RestoreFocusDemo),
+  useFocusTrap: entry('Accessibility', FocusTrapDemo),
+  useInert: entry('Accessibility', InertDemo),
+  useAnnouncer: entry('Accessibility', AnnouncerDemo),
+  useRovingTabIndex: entry('Accessibility', RovingTabIndexDemo),
+  useFocusVisible: entry('Accessibility', FocusVisibleDemo),
   useAsync: entry('Async and reducers', AsyncDemo),
   useAsyncReducer: entry('Async and reducers', AsyncReducerDemo),
   createReducerHook: entry('Async and reducers', ReducerHookDemo),
