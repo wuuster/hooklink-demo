@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 // The single file has no server to answer other addresses, so it is built apart from the site,
 // with paths that work from any folder, and shows each hook through a # in the address.
-execFileSync('npx', ['vite', 'build', '--base', './', '--outDir', 'dist-standalone'], { stdio: 'inherit' });
+// Images go inside the page too, so the one file needs nothing beside it.
+execFileSync('npx', ['vite', 'build', '--base', './', '--outDir', 'dist-standalone', '--assetsInlineLimit', '200000'], { stdio: 'inherit' });
 const read = path => fs.readFileSync('dist-standalone/' + path,'utf8');
 const types = { '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const html = read('index.html')

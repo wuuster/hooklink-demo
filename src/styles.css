@@ -22,7 +22,7 @@ header .link:hover{background:#302a48;border-color:#8976bc}
 header .menu-button{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .copy{font:14px var(--mono);gap:16px}
-.layout{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1320px;margin:auto}
+.layout{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1320px;margin:auto;overflow-x:clip}/* the hero's glow reaches past the page edge; clipped (not hidden), so nothing scrolls sideways and the sticky sidebar still sticks */
 aside{position:sticky;top:var(--top);height:calc(100svh - var(--top));overflow:auto;padding:18px 14px 40px;border-right:1px solid var(--line)}
 aside input{width:100%;font-size:15px}
 aside h2{margin:22px 10px 6px;color:var(--violet);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
@@ -141,7 +141,8 @@ header{gap:6px}header .copy{font-size:0;gap:0}header .copy svg{width:18px;height
 .cta.ghost:hover{background:#302a48;border-color:#8976bc;filter:none}
 .hero .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px auto 0;max-width:46em}
 .hero .facts li{display:block;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:#11111bcc;color:#bab9cb;font-size:13px}
-.hero .taste{max-width:700px;margin:34px auto 0;border:1px solid #403951;border-radius:18px;background:#11111b;box-shadow:0 18px 55px #0004;overflow:hidden;text-align:left}
+.hero .sample{position:relative;max-width:700px;margin:34px auto 0}
+.hero .taste{border:1px solid #403951;border-radius:18px;background:#11111b;box-shadow:0 18px 55px #0004;overflow:hidden;text-align:left}
 .hero .taste pre{font-size:13px;line-height:1.7;padding:18px 20px;white-space:pre;overflow-x:auto}
 .catalog{margin-top:46px}
 .catalog section:first-child{margin-top:0}
@@ -162,3 +163,4 @@ header{gap:6px}header .copy{font-size:0;gap:0}header .copy svg{width:18px;height
 .demo .modal p{margin:0 0 18px;font:inherit;color:#d6d3e6}
 .modal .row{justify-content:flex-end}
 .demo .modal .danger{color:#ffc4cd;border-color:#ff9eae}
+.hero .linkling{position:absolute;top:-20px;right:12px;width:clamp(88px,28.5%,206px);height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 12px 22px #8052ef40)}
