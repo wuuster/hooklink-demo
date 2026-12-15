@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>useStateMachine React hook: a small state machine | Hooklink</title>
+<link rel="icon" href="/hooklink-demo/favicon.ico" sizes="48x48">
+<link rel="icon" href="/hooklink-demo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/hooklink-demo/apple-touch-icon.png">
+<meta name="description" content="useStateMachine is a small state machine hook for React. State changes only along the transitions you list. Returns state, send, can and reset. Fully typed.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://wuuster.github.io/hooklink-demo/useStateMachine/">
+<meta property="og:site_name" content="Hooklink">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="useStateMachine React hook: a small state machine | Hooklink">
+<meta property="og:description" content="useStateMachine is a small state machine hook for React. State changes only along the transitions you list. Returns state, send, can and reset. Fully typed.">
+<meta property="og:url" content="https://wuuster.github.io/hooklink-demo/useStateMachine/">
+<meta property="og:image" content="https://wuuster.github.io/hooklink-demo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hooklink: small, typed React hooks for state, storage, timers and the browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="useStateMachine React hook: a small state machine | Hooklink">
+<meta name="twitter:description" content="useStateMachine is a small state machine hook for React. State changes only along the transitions you list. Returns state, send, can and reset. Fully typed.">
+<meta name="twitter:image" content="https://wuuster.github.io/hooklink-demo/og.png">
+<meta name="twitter:image:alt" content="Hooklink: small, typed React hooks for state, storage, timers and the browser">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"useStateMachine React hook: a small state machine | Hooklink","description":"useStateMachine is a small state machine hook for React. State changes only along the transitions you list. Returns state, send, can and reset. Fully typed.","url":"https://wuuster.github.io/hooklink-demo/useStateMachine/","mainEntityOfPage":"https://wuuster.github.io/hooklink-demo/useStateMachine/","image":"https://wuuster.github.io/hooklink-demo/og.png","inLanguage":"en","about":{"@id":"https://wuuster.github.io/hooklink-demo/#library"},"isPartOf":{"@type":"WebSite","name":"Hooklink","url":"https://wuuster.github.io/hooklink-demo/"},"author":{"@type":"Person","name":"Koiwu Beyan","url":"https://koiwu.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hooklink","item":"https://wuuster.github.io/hooklink-demo/"},{"@type":"ListItem","position":2,"name":"useStateMachine","item":"https://wuuster.github.io/hooklink-demo/useStateMachine/"}]}</script>
+  <script type="module" crossorigin src="/hooklink-demo/assets/index-BRhaOQbD.js"></script>
+  <link rel="stylesheet" crossorigin href="/hooklink-demo/assets/index-DCEN4AWg.css">
+</head>
+<body style="margin:0;background:#090b10"><div id="root"><header><button class="menu-button" aria-expanded="false" aria-controls="hooks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="sr">Hooks</span></button><a class="brand" aria-label="Hooklink home" href="/hooklink-demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6 M10 6l2-2a5.66 5.66 0 0 1 8 8l-3 3 M14 18l-2 2a5.66 5.66 0 0 1-8-8l3-3"></path></svg><span>Hooklink <sup>1.0.0</sup></span></a><button class="copy" title="Copy to clipboard">npm i @koiwu/react-hooklink<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"></path></svg></button><a class="link" href="https://github.com/wuuster/koiwu/tree/master/react-hooklink">GitHub</a><a class="link" href="https://www.npmjs.com/package/@koiwu/react-hooklink">npm</a></header><div class="layout"><aside id="hooks"><input type="search" aria-label="Find a hook" placeholder="Find a hook  /" value=""/><nav aria-label="Hooks"><div><h2>State</h2><a href="/hooklink-demo/useBoolean/">useBoolean</a><a href="/hooklink-demo/useObjectState/">useObjectState</a><a href="/hooklink-demo/useArray/">useArray</a><a href="/hooklink-demo/useStateRef/">useStateRef</a><a href="/hooklink-demo/useResettableState/">useResettableState</a><a href="/hooklink-demo/usePrevious/">usePrevious</a><a href="/hooklink-demo/useGlobalState/">useGlobalState</a><a href="/hooklink-demo/useDerivedState/">useDerivedState</a><a aria-current="page" href="/hooklink-demo/useStateMachine/">useStateMachine</a></div><div><h2>Saved state</h2><a href="/hooklink-demo/useLocalStorage/">useLocalStorage</a><a href="/hooklink-demo/useSessionStorage/">useSessionStorage</a><a href="/hooklink-demo/usePersistedState/">usePersistedState</a><a href="/hooklink-demo/useURLState/">useURLState</a><a href="/hooklink-demo/useCookie/">useCookie</a></div><div><h2>Timing and callbacks</h2><a href="/hooklink-demo/useDebounce/">useDebounce</a><a href="/hooklink-demo/useThrottle/">useThrottle</a><a href="/hooklink-demo/useTimeout/">useTimeout</a><a href="/hooklink-demo/useInterval/">useInterval</a><a href="/hooklink-demo/useEventCallback/">useEventCallback</a></div><div><h2>Browser and DOM</h2><a href="/hooklink-demo/useElement/">useElement</a><a href="/hooklink-demo/useElementSize/">useElementSize</a><a href="/hooklink-demo/useWindowSize/">useWindowSize</a><a href="/hooklink-demo/useEventListener/">useEventListener</a><a href="/hooklink-demo/useClickOutside/">useClickOutside</a><a href="/hooklink-demo/useKeyStroke/">useKeyStroke</a><a href="/hooklink-demo/useScroll/">useScroll</a><a href="/hooklink-demo/useIntersectionObserver/">useIntersectionObserver</a><a href="/hooklink-demo/useMediaQuery/">useMediaQuery</a><a href="/hooklink-demo/useClipboard/">useClipboard</a><a href="/hooklink-demo/useIdle/">useIdle</a><a href="/hooklink-demo/useOnlineStatus/">useOnlineStatus</a><a href="/hooklink-demo/usePageVisibility/">usePageVisibility</a></div><div><h2>Async and reducers</h2><a href="/hooklink-demo/useAsync/">useAsync</a><a href="/hooklink-demo/useAsyncReducer/">useAsyncReducer</a><a href="/hooklink-demo/createReducerHook/">createReducerHook</a></div><div><h2>Context</h2><a href="/hooklink-demo/createStrictContext/">createStrictContext</a><a href="/hooklink-demo/createSelectableContext/">createSelectableContext</a></div></nav></aside><main><div class="page"><div class="category">State</div><h1>useStateMachine<span>()</span></h1><p class="hint">Only the listed moves are possible.</p><article data-demo="useStateMachine"><div class="toolbar"><button aria-pressed="true"><i></i>Live demo</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"></path></svg>Code</button><button class="reset" title="Remount demo" aria-label="Restart demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"></path></svg></button></div><div class="stage"><div class="demo"><button>Play</button><button disabled="">Pause</button><button disabled="">Stop</button><p>State: <!-- -->stopped</p></div></div></article><section class="reference"><h2>API reference</h2><p>State that changes only along the transitions you list. Returns <code>state</code>, <code>send</code>, <code>can</code> and <code>reset</code>. An event the current state does not handle is ignored. The definition is read once; if you declare it outside the component, add <code>as const</code>.</p><h3>Example</h3><pre tabindex="0"><code><span class="keyword">import</span> { <span class="fn">useStateMachine</span> } <span class="keyword">from</span> <span class="str">&#x27;@koiwu/react-hooklink&#x27;</span>;
+
+
+<span class="keyword">export</span> <span class="keyword">function</span> Upload() {
+  <span class="keyword">const</span> upload = <span class="fn">useStateMachine</span>({
+    initial: <span class="str">&#x27;idle&#x27;</span>,
+    states: {
+      idle: { start: <span class="str">&#x27;sending&#x27;</span> },
+      sending: { finish: <span class="str">&#x27;done&#x27;</span>, fail: <span class="str">&#x27;idle&#x27;</span> },
+      done: {},
+    },
+  });
+
+  <span class="keyword">return</span> (
+    &lt;button disabled={!upload.can(<span class="str">&#x27;start&#x27;</span>)} onClick={() =&gt; upload.send(<span class="str">&#x27;start&#x27;</span>)}&gt;
+      {upload.state}
+    &lt;/button&gt;
+  );
+}</code></pre><h3>Signature</h3><pre tabindex="0"><code><span class="keyword">function</span> <span class="fn">useStateMachine</span>&lt;<span class="keyword">const</span> T <span class="keyword">extends</span> States&lt;T&gt;&gt;(definition: {
+    <span class="keyword">readonly</span> initial: keyof T &amp; string;
+    <span class="keyword">readonly</span> states: T;
+}, options?: HookOptions): StateMachine&lt;T&gt;;</code></pre><h3>Parameters</h3><dl><div><dt><code>definition</code></dt><dd><code>{ initial, states }</code>, where each state lists its events and where they lead.</dd></div><div><dt><code>options</code></dt><dd><code>{ label }</code>, a name for developer tools.</dd></div></dl><h3>Returns</h3><p><code>{ state, send, can, reset }</code></p><h3>Types</h3><pre tabindex="0"><code><span class="keyword">type</span> States&lt;T&gt; = Record&lt;keyof T, Partial&lt;Record&lt;string, keyof T &amp; string&gt;&gt;&gt;;
+
+<span class="keyword">interface</span> HookOptions {
+    <span class="comment">/** A name for this value in developer tools. */</span>
+    label?: string;
+}
+
+<span class="keyword">interface</span> StateMachine&lt;T&gt; {
+    state: keyof T &amp; string;
+    <span class="comment">/** Moves on, if the current state handles `event`. Otherwise does nothing. */</span>
+    send: (event: EventName&lt;T&gt;) =&gt; void;
+    <span class="comment">/** Whether the current state handles `event`. */</span>
+    can: (event: EventName&lt;T&gt;) =&gt; boolean;
+    <span class="comment">/** Returns to the initial state. */</span>
+    reset: () =&gt; void;
+}
+
+<span class="keyword">type</span> EventName&lt;T&gt; = {
+    [K in keyof T]: keyof T[K] &amp; string;
+}[keyof T];</code></pre></section><nav class="pager" aria-label="Previous and next hook"><a href="/hooklink-demo/useDerivedState/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg>useDerivedState</a><a href="/hooklink-demo/useLocalStorage/">useLocalStorage<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></nav></div></main></div></div></body>
+</html>
