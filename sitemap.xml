@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wuuster.github.io/hooklink-demo/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/whats-new/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/components/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/data-table/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/charts/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/data-engine/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/changelog/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useBoolean/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useObjectState/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useArray/</loc></url>
@@ -41,6 +47,16 @@
   <url><loc>https://wuuster.github.io/hooklink-demo/useAnnouncer/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useRovingTabIndex/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useFocusVisible/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useForm/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useField/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useFieldArray/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useWatch/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useFormState/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useValidation/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useDirtyState/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useAutoSave/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useMultiStepForm/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/FormPathError/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useAsync/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useAsyncReducer/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/createReducerHook/</loc></url>

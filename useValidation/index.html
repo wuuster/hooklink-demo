@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>useValidation React hook: check one value, sync or async | Hooklink</title>
+<link rel="icon" href="/hooklink-demo/favicon.ico" sizes="48x48">
+<link rel="icon" href="/hooklink-demo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/hooklink-demo/apple-touch-icon.png">
+<meta name="description" content="useValidation checks one value without a form. A sync check answers in the same render, and an async check waits, aborts on change and is never shown stale.">
+<meta name="author" content="Koiwu Beyan">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://wuuster.github.io/hooklink-demo/useValidation/">
+<meta property="og:site_name" content="Hooklink">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="useValidation React hook: check one value, sync or async | Hooklink">
+<meta property="og:description" content="useValidation checks one value without a form. A sync check answers in the same render, and an async check waits, aborts on change and is never shown stale.">
+<meta property="og:url" content="https://wuuster.github.io/hooklink-demo/useValidation/">
+<meta property="og:image" content="https://wuuster.github.io/hooklink-demo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hooklink: small, typed React hooks for state, storage, timers, the browser and accessibility">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="useValidation React hook: check one value, sync or async | Hooklink">
+<meta name="twitter:description" content="useValidation checks one value without a form. A sync check answers in the same render, and an async check waits, aborts on change and is never shown stale.">
+<meta name="twitter:image" content="https://wuuster.github.io/hooklink-demo/og.png">
+<meta name="twitter:image:alt" content="Hooklink: small, typed React hooks for state, storage, timers, the browser and accessibility">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"useValidation React hook: check one value, sync or async | Hooklink","description":"useValidation checks one value without a form. A sync check answers in the same render, and an async check waits, aborts on change and is never shown stale.","url":"https://wuuster.github.io/hooklink-demo/useValidation/","mainEntityOfPage":"https://wuuster.github.io/hooklink-demo/useValidation/","image":"https://wuuster.github.io/hooklink-demo/og.png","inLanguage":"en","about":{"@id":"https://wuuster.github.io/hooklink-demo/#library"},"isPartOf":{"@type":"WebSite","name":"Hooklink","url":"https://wuuster.github.io/hooklink-demo/"},"author":{"@type":"Person","name":"Koiwu Beyan","jobTitle":"Senior Front-End / Full-Stack Engineer","url":"https://koiwu.com","sameAs":["https://github.com/wuuster","https://www.linkedin.com/in/koiwubeyan"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hooklink","item":"https://wuuster.github.io/hooklink-demo/"},{"@type":"ListItem","position":2,"name":"useValidation","item":"https://wuuster.github.io/hooklink-demo/useValidation/"}]}</script>
+  <script type="module" crossorigin src="/hooklink-demo/assets/index-CgWMJHxn.js"></script>
+  <link rel="stylesheet" crossorigin href="/hooklink-demo/assets/index-DRp2dwoC.css">
+</head>
+<body style="margin:0;background:#090b10"><div id="root"><header><button class="menu-button" aria-expanded="false" aria-controls="hooks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="sr">Hooks</span></button><a class="brand" aria-label="Hooklink 1.2.0 home" href="/hooklink-demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6 M10 6l2-2a5.66 5.66 0 0 1 8 8l-3 3 M14 18l-2 2a5.66 5.66 0 0 1-8-8l3-3"></path></svg><span>Hooklink <sup>1.2.0</sup></span></a><button class="copy" title="Copy to clipboard">npm i @koiwu/react-hooklink<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"></path></svg></button><a class="link" href="https://github.com/wuuster/koiwu/tree/master/react-hooklink">GitHub</a><a class="link" href="https://www.npmjs.com/package/@koiwu/react-hooklink">npm</a></header><div class="layout"><aside id="hooks"><input type="search" aria-label="Find a hook" placeholder="Find a hook  /" value=""/><nav aria-label="Guides" class="guides"><h2>Guides</h2><a href="/hooklink-demo/whats-new/">What&#x27;s new in 1.2</a><a href="/hooklink-demo/components/">Form components</a><a href="/hooklink-demo/data-table/">Data table</a><a href="/hooklink-demo/charts/">Charts</a><a href="/hooklink-demo/data-engine/">Data engine</a><a href="/hooklink-demo/changelog/">Changelog</a></nav><nav aria-label="Hooks"><div><h2>State</h2><a href="/hooklink-demo/useBoolean/">useBoolean</a><a href="/hooklink-demo/useObjectState/">useObjectState</a><a href="/hooklink-demo/useArray/">useArray</a><a href="/hooklink-demo/useStateRef/">useStateRef</a><a href="/hooklink-demo/useResettableState/">useResettableState</a><a href="/hooklink-demo/usePrevious/">usePrevious</a><a href="/hooklink-demo/useGlobalState/">useGlobalState</a><a href="/hooklink-demo/useDerivedState/">useDerivedState</a><a href="/hooklink-demo/useStateMachine/">useStateMachine</a></div><div><h2>Saved state</h2><a href="/hooklink-demo/useLocalStorage/">useLocalStorage</a><a href="/hooklink-demo/useSessionStorage/">useSessionStorage</a><a href="/hooklink-demo/usePersistedState/">usePersistedState</a><a href="/hooklink-demo/useURLState/">useURLState</a><a href="/hooklink-demo/useCookie/">useCookie</a></div><div><h2>Timing and callbacks</h2><a href="/hooklink-demo/useDebounce/">useDebounce</a><a href="/hooklink-demo/useThrottle/">useThrottle</a><a href="/hooklink-demo/useTimeout/">useTimeout</a><a href="/hooklink-demo/useInterval/">useInterval</a><a href="/hooklink-demo/useEventCallback/">useEventCallback</a></div><div><h2>Browser and DOM</h2><a href="/hooklink-demo/useElement/">useElement</a><a href="/hooklink-demo/useElementSize/">useElementSize</a><a href="/hooklink-demo/useWindowSize/">useWindowSize</a><a href="/hooklink-demo/useEventListener/">useEventListener</a><a href="/hooklink-demo/useClickOutside/">useClickOutside</a><a href="/hooklink-demo/useKeyStroke/">useKeyStroke</a><a href="/hooklink-demo/useScroll/">useScroll</a><a href="/hooklink-demo/useIntersectionObserver/">useIntersectionObserver</a><a href="/hooklink-demo/useMediaQuery/">useMediaQuery</a><a href="/hooklink-demo/useClipboard/">useClipboard</a><a href="/hooklink-demo/useIdle/">useIdle</a><a href="/hooklink-demo/useOnlineStatus/">useOnlineStatus</a><a href="/hooklink-demo/usePageVisibility/">usePageVisibility</a></div><div><h2>Accessibility</h2><a href="/hooklink-demo/useReducedMotion/">useReducedMotion</a><a href="/hooklink-demo/useScrollLock/">useScrollLock</a><a href="/hooklink-demo/useRestoreFocus/">useRestoreFocus</a><a href="/hooklink-demo/useFocusTrap/">useFocusTrap</a><a href="/hooklink-demo/useInert/">useInert</a><a href="/hooklink-demo/useAnnouncer/">useAnnouncer</a><a href="/hooklink-demo/useRovingTabIndex/">useRovingTabIndex</a><a href="/hooklink-demo/useFocusVisible/">useFocusVisible</a></div><div><h2>Forms</h2><a href="/hooklink-demo/useForm/">useForm</a><a href="/hooklink-demo/useField/">useField</a><a href="/hooklink-demo/useFieldArray/">useFieldArray</a><a href="/hooklink-demo/useWatch/">useWatch</a><a href="/hooklink-demo/useFormState/">useFormState</a><a aria-current="page" href="/hooklink-demo/useValidation/">useValidation</a><a href="/hooklink-demo/useDirtyState/">useDirtyState</a><a href="/hooklink-demo/useAutoSave/">useAutoSave</a><a href="/hooklink-demo/useMultiStepForm/">useMultiStepForm</a><a href="/hooklink-demo/FormPathError/">FormPathError</a></div><div><h2>Async and reducers</h2><a href="/hooklink-demo/useAsync/">useAsync</a><a href="/hooklink-demo/useAsyncReducer/">useAsyncReducer</a><a href="/hooklink-demo/createReducerHook/">createReducerHook</a></div><div><h2>Context</h2><a href="/hooklink-demo/createStrictContext/">createStrictContext</a><a href="/hooklink-demo/createSelectableContext/">createSelectableContext</a></div></nav></aside><main><div class="page"><div class="category">Forms</div><h1>useValidation<span>()</span></h1><p class="hint">Try “ada” (taken), then something new. The check waits until you stop typing.</p><article data-demo="useValidation"><div class="toolbar"><button aria-pressed="true"><i></i>Live demo</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"></path></svg>Code</button><button class="reset" title="Remount demo" aria-label="Restart demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"></path></svg></button></div><div class="stage"><div class="demo"><div class="row"><label>Username <input aria-invalid="true" value=""/></label></div><p aria-live="polite" class="error">Use at least 3 characters</p></div></div></article><section class="guidance" aria-labelledby="guidance"><h2 id="guidance">When to use it</h2><p class="since">Added in <a href="/hooklink-demo/changelog/">1.2.0</a></p><p>Checking a single value with no form, such as a username that must be free.</p><h3>Good to know</h3><ul><li>A sync <code>validate</code> answers in the same render; <code>validateAsync</code> waits for the value to settle and only runs when <code>validate</code> found nothing.</li><li><code>valid</code> is never <code>true</code> while a check is running.</li><li>An answer for an older value is never shown for a newer one.</li></ul><h3>See also</h3><p class="related"><a href="/hooklink-demo/useForm/">useForm</a><a href="/hooklink-demo/useDebounce/">useDebounce</a></p></section><section class="reference"><h2>API reference</h2><p>Checks one value without a form. A sync <code>validate</code> is answered in the same render. <code>validateAsync</code> runs after the value stops changing for <code>debounce</code> milliseconds (300 by default), only when <code>validate</code> found nothing, and gets an <code>AbortSignal</code> that fires when the value changes again. An answer for an older value is never shown for a newer one.</p><p>It returns <code>{ error, validating, valid, failed }</code>. <code>valid</code> is never <code>true</code> while a check is running or when <code>enabled</code> is <code>false</code>.</p><h3>Example</h3><pre tabindex="0"><code><span class="keyword">import</span> { <span class="fn">useState</span> } <span class="keyword">from</span> <span class="str">&#x27;react&#x27;</span>;
+<span class="keyword">import</span> { <span class="fn">useValidation</span> } <span class="keyword">from</span> <span class="str">&#x27;@koiwu/react-hooklink&#x27;</span>;
+
+<span class="keyword">async</span> <span class="keyword">function</span> isTaken(name: string, signal: AbortSignal) {
+  <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(`/api/names/${encodeURIComponent(name)}`, { signal });
+  <span class="keyword">return</span> response.ok;
+}
+
+<span class="keyword">export</span> <span class="keyword">function</span> Username() {
+  <span class="keyword">const</span> [name, setName] = <span class="fn">useState</span>(<span class="str">&#x27;&#x27;</span>);
+  <span class="keyword">const</span> { error, validating } = <span class="fn">useValidation</span>(name, {
+    validate: (value) =&gt; (value.length &lt; 3 ? <span class="str">&#x27;Use at least 3 characters&#x27;</span> : undefined),
+    validateAsync: <span class="keyword">async</span> (value, signal) =&gt; ((<span class="keyword">await</span> isTaken(value, signal)) ? <span class="str">&#x27;That name is taken&#x27;</span> : undefined),
+  });
+
+  <span class="keyword">return</span> (
+    &lt;label&gt;
+      Username
+      &lt;input value={name} onChange={(event) =&gt; setName(event.target.value)} aria-invalid={error ? <span class="keyword">true</span> : undefined} /&gt;
+      &lt;span aria-live=&quot;polite&quot;&gt;{validating ? <span class="str">&#x27;Checking…&#x27;</span> : error}&lt;/span&gt;
+    &lt;/label&gt;
+  );
+}</code></pre><h3>Signature</h3><pre tabindex="0"><code><span class="keyword">function</span> <span class="fn">useValidation</span>&lt;T&gt;(value: T, options?: ValidationOptions&lt;T&gt;): Validation;</code></pre><h3>Parameters</h3><dl><div><dt><code>value</code></dt><dd>The value to check.</dd></div><div><dt><code>options</code></dt><dd><code>{ validate, validateAsync, debounce, enabled }</code>. A sync <code>validate</code> answers in the same render.</dd></div></dl><h3>Returns</h3><p><code>{ error, validating, valid, failed }</code></p><h3>Types</h3><pre tabindex="0"><code><span class="keyword">interface</span> ValidationOptions&lt;T&gt; {
+    <span class="comment">/** Checked while rendering, so there is never a frame that shows an old answer. Return a message when the value is not acceptable. */</span>
+    validate?: (value: T) =&gt; string | undefined | void;
+    <span class="comment">/** Checked after `debounce` milliseconds without a change, and only when `validate` found nothing. Its `signal` is aborted when the value changes. */</span>
+    validateAsync?: (value: T, signal: AbortSignal) =&gt; Promise&lt;string | undefined | void&gt;;
+    <span class="comment">/** Milliseconds to wait after the last change before the async check. Default 300. */</span>
+    debounce?: number;
+    <span class="comment">/** Turn checking off, for example until a field has been touched. Default `true`. */</span>
+    enabled?: boolean;
+    <span class="comment">/** Shown when a check throws or rejects. A check that could not run never counts as passing. */</span>
+    failureMessage?: string;
+}
+
+<span class="keyword">interface</span> Validation {
+    <span class="comment">/** The message for the current value, from whichever check found one. */</span>
+    error: string | undefined;
+    <span class="comment">/** An async check for the current value has not finished. */</span>
+    validating: boolean;
+    <span class="comment">/** Every check has finished and passed. Never true while checking, or while `enabled` is false. */</span>
+    valid: boolean;
+    <span class="comment">/** A check threw or rejected, so `error` is the failure message rather than a verdict. */</span>
+    failed: boolean;
+}</code></pre></section><nav class="pager" aria-label="Previous and next hook"><a href="/hooklink-demo/useFormState/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg>useFormState</a><a href="/hooklink-demo/useDirtyState/">useDirtyState<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></nav></div></main></div></div></body>
+</html>

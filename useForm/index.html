@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>useForm React hook: manage form state and validation | Hooklink</title>
+<link rel="icon" href="/hooklink-demo/favicon.ico" sizes="48x48">
+<link rel="icon" href="/hooklink-demo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/hooklink-demo/apple-touch-icon.png">
+<meta name="description" content="useForm is a React hook for forms with your own markup. Typed paths, schema or per-field checks, async submit, and renders only the field that changed.">
+<meta name="author" content="Koiwu Beyan">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://wuuster.github.io/hooklink-demo/useForm/">
+<meta property="og:site_name" content="Hooklink">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="useForm React hook: manage form state and validation | Hooklink">
+<meta property="og:description" content="useForm is a React hook for forms with your own markup. Typed paths, schema or per-field checks, async submit, and renders only the field that changed.">
+<meta property="og:url" content="https://wuuster.github.io/hooklink-demo/useForm/">
+<meta property="og:image" content="https://wuuster.github.io/hooklink-demo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hooklink: small, typed React hooks for state, storage, timers, the browser and accessibility">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="useForm React hook: manage form state and validation | Hooklink">
+<meta name="twitter:description" content="useForm is a React hook for forms with your own markup. Typed paths, schema or per-field checks, async submit, and renders only the field that changed.">
+<meta name="twitter:image" content="https://wuuster.github.io/hooklink-demo/og.png">
+<meta name="twitter:image:alt" content="Hooklink: small, typed React hooks for state, storage, timers, the browser and accessibility">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"useForm React hook: manage form state and validation | Hooklink","description":"useForm is a React hook for forms with your own markup. Typed paths, schema or per-field checks, async submit, and renders only the field that changed.","url":"https://wuuster.github.io/hooklink-demo/useForm/","mainEntityOfPage":"https://wuuster.github.io/hooklink-demo/useForm/","image":"https://wuuster.github.io/hooklink-demo/og.png","inLanguage":"en","about":{"@id":"https://wuuster.github.io/hooklink-demo/#library"},"isPartOf":{"@type":"WebSite","name":"Hooklink","url":"https://wuuster.github.io/hooklink-demo/"},"author":{"@type":"Person","name":"Koiwu Beyan","jobTitle":"Senior Front-End / Full-Stack Engineer","url":"https://koiwu.com","sameAs":["https://github.com/wuuster","https://www.linkedin.com/in/koiwubeyan"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hooklink","item":"https://wuuster.github.io/hooklink-demo/"},{"@type":"ListItem","position":2,"name":"useForm","item":"https://wuuster.github.io/hooklink-demo/useForm/"}]}</script>
+  <script type="module" crossorigin src="/hooklink-demo/assets/index-CgWMJHxn.js"></script>
+  <link rel="stylesheet" crossorigin href="/hooklink-demo/assets/index-DRp2dwoC.css">
+</head>
+<body style="margin:0;background:#090b10"><div id="root"><header><button class="menu-button" aria-expanded="false" aria-controls="hooks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="sr">Hooks</span></button><a class="brand" aria-label="Hooklink 1.2.0 home" href="/hooklink-demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6 M10 6l2-2a5.66 5.66 0 0 1 8 8l-3 3 M14 18l-2 2a5.66 5.66 0 0 1-8-8l3-3"></path></svg><span>Hooklink <sup>1.2.0</sup></span></a><button class="copy" title="Copy to clipboard">npm i @koiwu/react-hooklink<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"></path></svg></button><a class="link" href="https://github.com/wuuster/koiwu/tree/master/react-hooklink">GitHub</a><a class="link" href="https://www.npmjs.com/package/@koiwu/react-hooklink">npm</a></header><div class="layout"><aside id="hooks"><input type="search" aria-label="Find a hook" placeholder="Find a hook  /" value=""/><nav aria-label="Guides" class="guides"><h2>Guides</h2><a href="/hooklink-demo/whats-new/">What&#x27;s new in 1.2</a><a href="/hooklink-demo/components/">Form components</a><a href="/hooklink-demo/data-table/">Data table</a><a href="/hooklink-demo/charts/">Charts</a><a href="/hooklink-demo/data-engine/">Data engine</a><a href="/hooklink-demo/changelog/">Changelog</a></nav><nav aria-label="Hooks"><div><h2>State</h2><a href="/hooklink-demo/useBoolean/">useBoolean</a><a href="/hooklink-demo/useObjectState/">useObjectState</a><a href="/hooklink-demo/useArray/">useArray</a><a href="/hooklink-demo/useStateRef/">useStateRef</a><a href="/hooklink-demo/useResettableState/">useResettableState</a><a href="/hooklink-demo/usePrevious/">usePrevious</a><a href="/hooklink-demo/useGlobalState/">useGlobalState</a><a href="/hooklink-demo/useDerivedState/">useDerivedState</a><a href="/hooklink-demo/useStateMachine/">useStateMachine</a></div><div><h2>Saved state</h2><a href="/hooklink-demo/useLocalStorage/">useLocalStorage</a><a href="/hooklink-demo/useSessionStorage/">useSessionStorage</a><a href="/hooklink-demo/usePersistedState/">usePersistedState</a><a href="/hooklink-demo/useURLState/">useURLState</a><a href="/hooklink-demo/useCookie/">useCookie</a></div><div><h2>Timing and callbacks</h2><a href="/hooklink-demo/useDebounce/">useDebounce</a><a href="/hooklink-demo/useThrottle/">useThrottle</a><a href="/hooklink-demo/useTimeout/">useTimeout</a><a href="/hooklink-demo/useInterval/">useInterval</a><a href="/hooklink-demo/useEventCallback/">useEventCallback</a></div><div><h2>Browser and DOM</h2><a href="/hooklink-demo/useElement/">useElement</a><a href="/hooklink-demo/useElementSize/">useElementSize</a><a href="/hooklink-demo/useWindowSize/">useWindowSize</a><a href="/hooklink-demo/useEventListener/">useEventListener</a><a href="/hooklink-demo/useClickOutside/">useClickOutside</a><a href="/hooklink-demo/useKeyStroke/">useKeyStroke</a><a href="/hooklink-demo/useScroll/">useScroll</a><a href="/hooklink-demo/useIntersectionObserver/">useIntersectionObserver</a><a href="/hooklink-demo/useMediaQuery/">useMediaQuery</a><a href="/hooklink-demo/useClipboard/">useClipboard</a><a href="/hooklink-demo/useIdle/">useIdle</a><a href="/hooklink-demo/useOnlineStatus/">useOnlineStatus</a><a href="/hooklink-demo/usePageVisibility/">usePageVisibility</a></div><div><h2>Accessibility</h2><a href="/hooklink-demo/useReducedMotion/">useReducedMotion</a><a href="/hooklink-demo/useScrollLock/">useScrollLock</a><a href="/hooklink-demo/useRestoreFocus/">useRestoreFocus</a><a href="/hooklink-demo/useFocusTrap/">useFocusTrap</a><a href="/hooklink-demo/useInert/">useInert</a><a href="/hooklink-demo/useAnnouncer/">useAnnouncer</a><a href="/hooklink-demo/useRovingTabIndex/">useRovingTabIndex</a><a href="/hooklink-demo/useFocusVisible/">useFocusVisible</a></div><div><h2>Forms</h2><a aria-current="page" href="/hooklink-demo/useForm/">useForm</a><a href="/hooklink-demo/useField/">useField</a><a href="/hooklink-demo/useFieldArray/">useFieldArray</a><a href="/hooklink-demo/useWatch/">useWatch</a><a href="/hooklink-demo/useFormState/">useFormState</a><a href="/hooklink-demo/useValidation/">useValidation</a><a href="/hooklink-demo/useDirtyState/">useDirtyState</a><a href="/hooklink-demo/useAutoSave/">useAutoSave</a><a href="/hooklink-demo/useMultiStepForm/">useMultiStepForm</a><a href="/hooklink-demo/FormPathError/">FormPathError</a></div><div><h2>Async and reducers</h2><a href="/hooklink-demo/useAsync/">useAsync</a><a href="/hooklink-demo/useAsyncReducer/">useAsyncReducer</a><a href="/hooklink-demo/createReducerHook/">createReducerHook</a></div><div><h2>Context</h2><a href="/hooklink-demo/createStrictContext/">createStrictContext</a><a href="/hooklink-demo/createSelectableContext/">createSelectableContext</a></div></nav></aside><main><div class="page"><div class="category">Forms</div><h1>useForm<span>()</span></h1><p class="hint">Leave the email empty and press Sign up: the first invalid field gets focus.</p><article data-demo="useForm"><div class="toolbar"><button aria-pressed="true"><i></i>Live demo</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"></path></svg>Code</button><button class="reset" title="Remount demo" aria-label="Restart demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"></path></svg></button></div><div class="stage"><div class="demo"><form noValidate=""><div class="row"><label>Email <input type="email" id="_R_1q_-email" name="email" value=""/></label></div><p class="error" id="_R_1q_-email-error" aria-live="polite"></p><div class="row"><label><input type="checkbox" id="_R_1q_-agree" name="agree"/>I agree</label></div><p class="error" id="_R_1q_-agree-error" aria-live="polite"></p><div class="row"><button>Sign up</button></div><p role="status"></p></form></div></div></article><section class="guidance" aria-labelledby="guidance"><h2 id="guidance">When to use it</h2><p class="since">Added in <a href="/hooklink-demo/changelog/">1.2.0</a></p><p>A form with validation and a submit, where you keep your own markup. It keeps state outside React, so typing in one field renders only the component that reads it.</p><h3>Good to know</h3><ul><li>Paths and values are typed from your initial values; an invalid path is a compile error.</li><li>A check that throws or rejects counts as a failure, never as a pass.</li><li>Nothing about a value or a message is sent to the inspector.</li><li>For ready-made inputs bound to a form, see the components in <code>@koiwu/react-hooklink-ui</code>.</li></ul><h3>See also</h3><p class="related"><a href="/hooklink-demo/useField/">useField</a><a href="/hooklink-demo/useFieldArray/">useFieldArray</a><a href="/hooklink-demo/useFormState/">useFormState</a><a href="/hooklink-demo/useMultiStepForm/">useMultiStepForm</a></p></section><section class="reference"><h2>API reference</h2><p>Takes the initial values and, if you like, a schema, checks for single fields and an <code>onSubmit</code>. <code>form.field(path)</code> gives the props for an input: <code>name</code>, <code>id</code>, <code>value</code>, <code>onChange</code> (it takes an event or a value), <code>onBlur</code>, a <code>ref</code> (so a failed submit can focus the first invalid field in page order) and, while the field shows a message, <code>aria-invalid</code> and <code>aria-describedby</code>. Spread <code>form.errorProps(path)</code> on the element that shows the message, and <code>form.formProps</code> on the <code>&lt;form&gt;</code>.</p><p>Details worth knowing:</p><p>- <strong>Checking order.</strong> A field&#x27;s own <code>validate</code> runs first, then the schema&#x27;s issues for that field, then <code>validateAsync</code>, and only if the others found nothing. <code>fields</code> keys may use <code>*</code> for each item of a list: <code>&#x27;payments.*.amount&#x27;</code>.
+- <strong>Late answers.</strong> Each field&#x27;s checks are numbered, and a late answer for an older value is dropped. A message you set by hand with <code>setError</code> while a check was running is kept: the check never replaces something newer than itself, whether it checks one field or the whole form, and while it stands the check (and so a submit) does not pass. A required-field message is shown for a field the values do not have yet, too. Submitting checks everything again and ignores earlier checks that are still running.
+- <strong>Submitting.</strong> One submit runs at a time. If a field is invalid, <code>onSubmit</code> is not called and the first invalid field gets focus. <code>onSubmit</code> may return <code>{ errors, formError }</code> to show what the server said. A server message appears only on a field that has not changed since the submit; messages for fields that changed are dropped and counted in <code>form.droppedErrors</code>, with a message for the form. If <code>onSubmit</code> throws, <code>form.submitError</code> holds what it threw. <code>signal</code> aborts when the form unmounts or is reset.
+- <strong>Resetting.</strong> <code>form.reset()</code> and <code>form.reset(values)</code> clear everything, and <code>form.resetField(path)</code> one field. New <code>initialValues</code> are ignored unless you pass <code>reinitialize: true</code>, which takes them in without overwriting fields that were edited.</p><h3>Example</h3><pre tabindex="0"><code><span class="keyword">import</span> { <span class="fn">useForm</span> } <span class="keyword">from</span> <span class="str">&#x27;@koiwu/react-hooklink&#x27;</span>;
+
+<span class="keyword">type</span> Signup = { email: string; password: string; agree: boolean };
+
+<span class="keyword">export</span> <span class="keyword">function</span> SignupForm() {
+  <span class="keyword">const</span> form = <span class="fn">useForm</span>&lt;Signup&gt;({
+    initialValues: { email: <span class="str">&#x27;&#x27;</span>, password: <span class="str">&#x27;&#x27;</span>, agree: <span class="keyword">false</span> },
+    fields: {
+      email: { validate: (value) =&gt; (String(value).includes(<span class="str">&#x27;@&#x27;</span>) ? undefined : <span class="str">&#x27;Enter an email address&#x27;</span>) },
+    },
+    onSubmit: <span class="keyword">async</span> (values, { signal }) =&gt; {
+      <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(<span class="str">&#x27;/api/signup&#x27;</span>, { method: <span class="str">&#x27;POST&#x27;</span>, body: JSON.stringify(values), signal });
+      if (!response.ok) <span class="keyword">return</span> { formError: <span class="str">&#x27;We could not sign you up. Try again.&#x27;</span> };
+    },
+  });
+
+  <span class="keyword">return</span> (
+    &lt;form {...form.formProps}&gt;
+      &lt;label&gt;
+        Email
+        &lt;input <span class="keyword">type</span>=&quot;email&quot; {...form.field(<span class="str">&#x27;email&#x27;</span>)} /&gt;
+      &lt;/label&gt;
+      &lt;p {...form.errorProps(<span class="str">&#x27;email&#x27;</span>)}&gt;{form.errors.email}&lt;/p&gt;
+
+      &lt;label&gt;
+        Password
+        &lt;input <span class="keyword">type</span>=&quot;password&quot; {...form.field(<span class="str">&#x27;password&#x27;</span>)} /&gt;
+      &lt;/label&gt;
+
+      &lt;label&gt;
+        &lt;input <span class="keyword">type</span>=&quot;checkbox&quot; {...form.field(<span class="str">&#x27;agree&#x27;</span>, { <span class="keyword">type</span>: <span class="str">&#x27;checkbox&#x27;</span> })} /&gt;I agree
+      &lt;/label&gt;
+
+      {form.formError &amp;&amp; &lt;p role=&quot;alert&quot;&gt;{form.formError}&lt;/p&gt;}
+      &lt;button disabled={form.submitting}&gt;Sign up&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre><h3>Signature</h3><pre tabindex="0"><code><span class="keyword">function</span> <span class="fn">useForm</span>&lt;Input <span class="keyword">extends</span> object, Output = Input&gt;(options: FormOptions&lt;Input, Output&gt;): Form&lt;Input&gt;;</code></pre><h3>Parameters</h3><dl><div><dt><code>initialValues</code></dt><dd>The starting values. Paths and types come from them.</dd></div><div><dt><code>schema</code></dt><dd>Optional. Any Standard Schema (Zod, Valibot, ArkType).</dd></div><div><dt><code>fields</code></dt><dd>Optional checks for single fields, by path. <code>*</code> stands for each item of a list.</dd></div><div><dt><code>validateOn</code></dt><dd><code>blur</code> (default), <code>change</code> or <code>submit</code>.</dd></div><div><dt><code>onSubmit</code></dt><dd>Receives the values and an <code>AbortSignal</code>. May return <code>{ errors, formError }</code>.</dd></div><div><dt><code>reinitialize</code></dt><dd>Take new <code>initialValues</code> in without overwriting edited fields. Off by default.</dd></div></dl><h3>Returns</h3><p><code>{ field, formProps, errorProps, errors, formError, submitting, submit, validate, reset, resetField, getValue, setValue, setError, … }</code></p><h3>Types</h3><pre tabindex="0"><code><span class="keyword">interface</span> FormOptions&lt;Input <span class="keyword">extends</span> object, Output = Input&gt; {
+    initialValues: Input;
+    <span class="comment">/** Any Standard Schema: Zod, Valibot, ArkType and others. Fields hold its input type; `onSubmit` gets its output type. */</span>
+    schema?: StandardSchema&lt;Input, Output&gt;;
+    <span class="comment">/**
+     * Checks for single fields, by path. Use `*` for each item of a list, as in `&#x27;payments.*.amount&#x27;`.
+     * A field&#x27;s own checks run before the schema, and a sync message skips the async check.
+     */</span>
+    fields?: Readonly&lt;Record&lt;string, FieldRules&lt;Input&gt;&gt;&gt;;
+    <span class="comment">/** When a field is checked: `&#x27;blur&#x27;` (default; then on every change once it shows an error), `&#x27;change&#x27;` or `&#x27;submit&#x27;`. */</span>
+    validateOn?: ValidateOn;
+    onSubmit?: (values: Output, context: {
+        signal: AbortSignal;
+    }) =&gt; void | SubmitResult | Promise&lt;void | SubmitResult&gt;;
+    <span class="comment">/** Take new `initialValues` in when they change, keeping fields that were edited. Default: ignore them. */</span>
+    reinitialize?: boolean;
+    messages?: FormMessages;
+    <span class="comment">/** A name for this form in developer tools. Only counts are reported, never values or messages. */</span>
+    label?: string;
+}
+
+<span class="keyword">interface</span> StandardSchema&lt;Input = unknown, Output = Input&gt; {
+    <span class="keyword">readonly</span> <span class="str">&#x27;~standard&#x27;</span>: {
+        <span class="keyword">readonly</span> version: 1;
+        <span class="keyword">readonly</span> vendor: string;
+        <span class="keyword">readonly</span> validate: (value: unknown) =&gt; StandardResult&lt;Output&gt; | Promise&lt;StandardResult&lt;Output&gt;&gt;;
+        <span class="keyword">readonly</span> types?: {
+            <span class="keyword">readonly</span> input: Input;
+            <span class="keyword">readonly</span> output: Output;
+        } | undefined;
+    };
+}
+
+<span class="keyword">type</span> StandardResult&lt;Output&gt; = {
+    <span class="keyword">readonly</span> value: Output;
+    <span class="keyword">readonly</span> issues?: undefined;
+} | {
+    <span class="keyword">readonly</span> issues: <span class="keyword">readonly</span> StandardIssue[];
+};
+
+<span class="keyword">interface</span> StandardIssue {
+    <span class="keyword">readonly</span> message: string;
+    <span class="keyword">readonly</span> path?: <span class="keyword">readonly</span> (PropertyKey | {
+        <span class="keyword">readonly</span> key: PropertyKey;
+    })[] | undefined;
+}
+
+<span class="keyword">interface</span> FieldRules&lt;Values = unknown&gt; {
+    <span class="comment">/** Checked first, and at once. Return a message when the value is not acceptable. */</span>
+    validate?: (value: unknown, values: Values) =&gt; string | undefined | void;
+    <span class="comment">/** Checked only when the other checks pass. Its `signal` is aborted when a newer check starts. */</span>
+    validateAsync?: (value: unknown, values: Values, signal: AbortSignal) =&gt; Promise&lt;string | undefined | void&gt;;
+}
+
+<span class="keyword">type</span> ValidateOn = <span class="str">&#x27;change&#x27;</span> | <span class="str">&#x27;blur&#x27;</span> | <span class="str">&#x27;submit&#x27;</span>;
+
+<span class="keyword">interface</span> SubmitResult {
+    <span class="comment">/** Messages from the server, by field path. They show only where the field has not changed since the submit. */</span>
+    errors?: Readonly&lt;Record&lt;string, string&gt;&gt;;
+    <span class="comment">/** A message about the form as a whole. */</span>
+    formError?: string;
+}
+
+<span class="keyword">interface</span> FormMessages {
+    <span class="comment">/** Shown when a check throws or rejects: a check that could not run never counts as passing. */</span>
+    validationFailed?: string;
+    <span class="comment">/** Shown when some server errors no longer apply because their fields changed. */</span>
+    staleErrors?: (count: number) =&gt; string;
+}
+
+<span class="keyword">interface</span> Form&lt;Input <span class="keyword">extends</span> object&gt; {
+    <span class="comment">/** The messages by field path, such as `errors[&#x27;payments.0.amount&#x27;]`. */</span>
+    <span class="keyword">readonly</span> errors: Readonly&lt;Record&lt;string, string&gt;&gt;;
+    <span class="keyword">readonly</span> submitting: boolean;
+    <span class="keyword">readonly</span> submitCount: number;
+    <span class="comment">/** A message about the form as a whole. */</span>
+    <span class="keyword">readonly</span> formError: string | undefined;
+    <span class="comment">/** What `onSubmit` threw, if it threw. */</span>
+    <span class="keyword">readonly</span> submitError: unknown;
+    <span class="comment">/** Server messages left out because their fields changed after the submit. */</span>
+    <span class="keyword">readonly</span> droppedErrors: number;
+    <span class="comment">/** Spread on the `&lt;form&gt;`. */</span>
+    <span class="keyword">readonly</span> formProps: {
+        onSubmit: (event?: FormEvent) =&gt; void;
+        noValidate: <span class="keyword">true</span>;
+    };
+    <span class="comment">/**
+     * Props for an input. The component that calls this renders again when the fields it
+     * reads change, so use `useField` in a small component for large forms.
+     */</span>
+    field: &lt;P <span class="keyword">extends</span> Path&lt;Input&gt;&gt;(path: P, options?: FieldOptions) =&gt; FieldProps;
+    <span class="comment">/** Spread on the element that shows the field&#x27;s message. It is the target of the input&#x27;s `aria-describedby`. */</span>
+    errorProps: (path: Path&lt;Input&gt;) =&gt; ErrorProps;
+    getValues: () =&gt; Input;
+    getValue: &lt;P <span class="keyword">extends</span> Path&lt;Input&gt;&gt;(path: P) =&gt; PathValue&lt;Input, P&gt;;
+    setValue: &lt;P <span class="keyword">extends</span> Path&lt;Input&gt;&gt;(path: P, value: PathValue&lt;Input, P&gt;) =&gt; void;
+    setError: (path: Path&lt;Input&gt;, message: string | undefined) =&gt; void;
+    <span class="comment">/** Checks the given fields, or all of them, and focuses the first invalid one. Resolves to whether all passed. */</span>
+    validate: (paths?: <span class="keyword">readonly</span> Path&lt;Input&gt;[]) =&gt; Promise&lt;boolean&gt;;
+    <span class="comment">/** Checks everything, then calls `onSubmit`. One submit runs at a time. Resolves to whether it went through. */</span>
+    submit: () =&gt; Promise&lt;boolean&gt;;
+    reset: (values?: Input) =&gt; void;
+    resetField: (path: Path&lt;Input&gt;) =&gt; void;
+    focus: (path: Path&lt;Input&gt;) =&gt; boolean;
+    <span class="comment">/** The `id` of the input that `field(path)` gives, for a label&#x27;s `htmlFor` or a link to the field. */</span>
+    fieldId: (path: Path&lt;Input&gt;) =&gt; string;
+    isDirty: (path?: Path&lt;Input&gt;) =&gt; boolean;
+    <span class="comment">/** @internal Shared with `useField`, `useWatch` and `useFieldArray`. */</span>
+    <span class="keyword">readonly</span> store: FormStore&lt;Input&gt;;
+    <span class="comment">/** @internal */</span>
+    <span class="keyword">readonly</span> idBase: string;
+}
+
+<span class="comment">/**
+ * Every path to a field of `T`, such as `&#x27;address.city&#x27;` or `&#x27;payments.0.amount&#x27;`.
+ * Past `Depth` levels (default 8) it falls back to `string`, which keeps the
+ * type checker fast for very large or recursive types.
+ */</span>
+<span class="keyword">type</span> Path&lt;T, Depth <span class="keyword">extends</span> number = 8&gt; = [Depth] <span class="keyword">extends</span> [never] ? string : 0 <span class="keyword">extends</span> 1 &amp; T ? string : T <span class="keyword">extends</span> Leaf ? never : T <span class="keyword">extends</span> <span class="keyword">readonly</span> (infer Item)[] ? `${number}` | (Item <span class="keyword">extends</span> Leaf ? never : `${number}.${Path&lt;Item, Down[Depth]&gt;}`) : {
+    [Key in keyof T &amp; string]: NonNullable&lt;T[Key]&gt; <span class="keyword">extends</span> Leaf ? Key : Key | `${Key}.${Path&lt;NonNullable&lt;T[Key]&gt;, Down[Depth]&gt;}`;
+}[keyof T &amp; string];
+
+<span class="comment">/** A value that has no fields of its own to name in a path. */</span>
+<span class="keyword">type</span> Leaf = string | number | boolean | bigint | symbol | null | undefined | Date | Blob | ((...args: never[]) =&gt; unknown);
+
+<span class="keyword">type</span> Down = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+<span class="keyword">interface</span> FieldOptions {
+    <span class="comment">/** `&#x27;checkbox&#x27;` gives `checked` (a boolean); `&#x27;radio&#x27;` gives `checked` for the `value` below. */</span>
+    <span class="keyword">type</span>?: <span class="str">&#x27;checkbox&#x27;</span> | <span class="str">&#x27;radio&#x27;</span>;
+    <span class="comment">/** For a radio: the value this radio stands for. */</span>
+    value?: string;
+    <span class="comment">/** Keep a number instead of text. An empty field becomes `undefined`. Money should stay text. */</span>
+    valueAsNumber?: boolean;
+}
+
+<span class="keyword">interface</span> FieldProps {
+    id: string;
+    name: string;
+    value?: string | <span class="keyword">readonly</span> string[];
+    checked?: boolean;
+    <span class="comment">/** Takes an event from an input, or a value. */</span>
+    onChange: (eventOrValue: unknown) =&gt; void;
+    onBlur: () =&gt; void;
+    ref: (element: HTMLElement | null) =&gt; void;
+    <span class="str">&#x27;aria-invalid&#x27;</span>?: <span class="keyword">true</span>;
+    <span class="str">&#x27;aria-describedby&#x27;</span>?: string;
+}
+
+<span class="keyword">interface</span> ErrorProps {
+    id: string;
+    <span class="str">&#x27;aria-live&#x27;</span>: <span class="str">&#x27;polite&#x27;</span>;
+}
+
+<span class="comment">/** The type of the value at `P` in `T`. `unknown` when `P` is only known to be a string. */</span>
+<span class="keyword">type</span> PathValue&lt;T, P <span class="keyword">extends</span> string&gt; = string <span class="keyword">extends</span> P ? unknown : P <span class="keyword">extends</span> `${infer Head}.${infer Rest}` ? PathValue&lt;Step&lt;NonNullable&lt;T&gt;, Head&gt;, Rest&gt; : Step&lt;NonNullable&lt;T&gt;, P&gt;;
+
+<span class="keyword">type</span> Step&lt;T, Key <span class="keyword">extends</span> string&gt; = T <span class="keyword">extends</span> <span class="keyword">readonly</span> (infer Item)[] ? Key <span class="keyword">extends</span> `${number}` ? Item : never : Key <span class="keyword">extends</span> keyof T ? T[Key] : never;
+
+<span class="keyword">type</span> FormStore&lt;Values <span class="keyword">extends</span> object = object&gt; = ReturnType&lt;typeof <span class="fn">createFormStore</span>&lt;Values&gt;&gt;;</code></pre></section><nav class="pager" aria-label="Previous and next hook"><a href="/hooklink-demo/useFocusVisible/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg>useFocusVisible</a><a href="/hooklink-demo/useField/">useField<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></nav></div></main></div></div></body>
+</html>
