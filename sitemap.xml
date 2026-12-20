@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wuuster.github.io/hooklink-demo/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/getting-started/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/recipes/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/compare/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/benchmarks/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/versions/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/whats-new/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/components/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/data-table/</loc></url>
