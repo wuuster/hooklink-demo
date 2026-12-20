@@ -8,6 +8,52 @@
   <url><loc>https://wuuster.github.io/hooklink-demo/dashboard/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/data-engine/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/changelog/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/TextField/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/PasswordField/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/TextArea/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/SearchField/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/DateField/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/NumberField/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/CurrencyField/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Select/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Combobox/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Slider/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/FileDrop/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Checkbox/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Switch/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/RadioGroup/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/StateSwitch/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/CheckboxGroup/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Field/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/SubmitButton/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/ErrorSummary/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/ProgressBar/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Skeleton/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Pagination/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Steps/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Tooltip/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/DataTable/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/DataFilters/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/ColumnFilter/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/BarChart/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/DonutChart/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/LineChart/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/AreaChart/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Histogram/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/ScatterChart/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/CandlestickChart/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/Sparkline/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/StatCard/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useDataSource/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useDataViewState/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useDataView/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useDataSummary/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useDataSummaries/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useDataGroups/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useChartData/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useChartDataSet/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useSavedView/</loc></url>
+  <url><loc>https://wuuster.github.io/hooklink-demo/useDataHistory/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useBoolean/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useObjectState/</loc></url>
   <url><loc>https://wuuster.github.io/hooklink-demo/useArray/</loc></url>
