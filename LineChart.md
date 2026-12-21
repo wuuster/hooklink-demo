@@ -1,6 +1,6 @@
 # LineChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/LineChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/LineChart/)
 
 A measure over time. Rows are grouped into buckets, so the chart never draws more points than it has pixels.
 
@@ -29,6 +29,6 @@ export function LineChartDemo({ data }: { data: UseDataSource }) {
 - Two lines on one axis only work if they are the same kind of number. For different scales use two charts.
 - The x column must be typed `date` or a number type: say so in the options of `useDataSource`.
 
-- [AreaChart](https://wuuster.github.io/hooklink-demo/AreaChart/)
-- [Sparkline](https://wuuster.github.io/hooklink-demo/Sparkline/)
-- [CandlestickChart](https://wuuster.github.io/hooklink-demo/CandlestickChart/)
+- [AreaChart](https://wuuster.github.io/koiwu/AreaChart/)
+- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+- [CandlestickChart](https://wuuster.github.io/koiwu/CandlestickChart/)

@@ -1,6 +1,6 @@
 # Steps
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Steps/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Steps/)
 
 Shows where someone is in a process of several steps.
 
@@ -37,6 +37,6 @@ export function StepsDemo() {
 - With `onStepChange`, completed steps are buttons that go back. Going forward is for your `useMultiStepForm` to allow or refuse.
 - Pair it with the `useMultiStepForm` hook, which holds the step and checks each one before moving on.
 
-- [useMultiStepForm](https://wuuster.github.io/hooklink-demo/useMultiStepForm/)
-- [Pagination](https://wuuster.github.io/hooklink-demo/Pagination/)
-- [ProgressBar](https://wuuster.github.io/hooklink-demo/ProgressBar/)
+- [useMultiStepForm](https://wuuster.github.io/koiwu/useMultiStepForm/)
+- [Pagination](https://wuuster.github.io/koiwu/Pagination/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)

@@ -1,6 +1,6 @@
 # useSessionStorage
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useSessionStorage/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useSessionStorage/)
 
 The same as `useLocalStorage`, for a value that should be forgotten when the tab closes.
 
@@ -38,5 +38,5 @@ export default function SessionStorageDemo() {
 
 - Each tab has its own copy, so tabs do not stay in step.
 
-- [useLocalStorage](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
-- [usePersistedState](https://wuuster.github.io/hooklink-demo/usePersistedState/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [usePersistedState](https://wuuster.github.io/koiwu/usePersistedState/)

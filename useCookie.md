@@ -1,6 +1,6 @@
 # useCookie
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useCookie/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useCookie/)
 
 A small value the server also needs to read, such as a language choice.
 
@@ -75,5 +75,5 @@ export default function CookieDemo() {
 - To remove a cookie, pass the same `path` and `domain` it was set with.
 - It refuses a name, path or domain that would add attributes of its own.
 
-- [useLocalStorage](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
-- [useURLState](https://wuuster.github.io/hooklink-demo/useURLState/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [useURLState](https://wuuster.github.io/koiwu/useURLState/)

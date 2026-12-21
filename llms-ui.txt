@@ -1,0 +1,1565 @@
+# Form components
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/components/)
+
+Plain HTML elements, one stylesheet you can override, and no dependencies besides React and the hooks package.
+
+- The right elements. Labels are `<label>`, groups are `<fieldset>`, a switch is an `<input role="switch">`, and a multi-state switch is a set of radio buttons. Names, descriptions and errors are tied to the control by `id`.
+- Styled by a stylesheet you can change. Every part has a `data-hl-part` attribute, every state a `data-*` attribute, and every colour and size is a CSS variable. The stylesheet is in `@layer hooklink` with zero specificity, so your own CSS wins without `!important`.
+- Works with or without a form. Pass `form` and `name` and the component reads, writes and validates that field. Leave them out and it is an ordinary controlled or uncontrolled input.
+- Safe to render on the server. Nothing touches `window` during render, and no component sets an inline `style`, so a strict Content-Security-Policy is fine.
+
+## A sign-up form
+
+```tsx
+import { useForm } from '@koiwu/react-hooklink';
+import { SubmitButton, TextField } from '@koiwu/react-hooklink-ui/forms';
+import '@koiwu/react-hooklink-ui/forms.css';
+
+export function SignUp() {
+  const form = useForm({
+    initialValues: { email: '' },
+    fields: { email: { validate: (value) => (String(value).includes('@') ? undefined : 'Enter an email address') } },
+    onSubmit: (values) => console.log(values),
+  });
+  return (
+    <form {...form.formProps}>
+      <TextField form={form} name="email" label="Email" type="email" autoComplete="email" required />
+      <SubmitButton form={form}>Sign up</SubmitButton>
+    </form>
+  );
+}
+```
+
+`name` is checked against your form's values by TypeScript: `name="emial"` is a compile error, and nested paths such as `"address.street"` and `"items.0.sku"` work.
+
+## What is in the box
+
+| Kind | Components |
+| --- | --- |
+| Text and numbers | `TextField`, `PasswordField`, `TextArea`, `SearchField`, `NumberField`, `CurrencyField`, `DateField` |
+| Choices | `Select`, `Combobox`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`, `StateSwitch` (2 to 7 states), `Slider` |
+| Files | `FileDrop`, with a button beside the drop area |
+| Form chrome | `SubmitButton`, `ErrorSummary`, `Field` |
+| Display and navigation | `Steps`, `ProgressBar`, `Pagination`, `Skeleton`, `Tooltip` |
+
+`CurrencyField` holds the amount as a decimal string, never a floating-point number, and `DateField` holds the browser's own date text, not a `Date`, so a date is never shifted by a time zone.
+
+## Accessibility
+
+Built toward WCAG 2.2 AA and tested with axe in three browser engines, in light and dark. Right-to-left pages, forced colours and reduced motion are handled in the stylesheet. One known difference is left as the browser has it: in a right-to-left page, Chromium and Firefox turn the Left and Right arrow keys round on a `Slider` and WebKit does not.
+
+# Data table
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/data-table/)
+
+Explore large files in a React table. Sort, filter, search and edit rows in a Web Worker, then export the result without changing the original file.
+
+```tsx
+import { useDataSource } from '@koiwu/react-hooklink-data/react';
+import { DataTable } from '@koiwu/react-hooklink-ui/table';
+import '@koiwu/react-hooklink-ui/forms.css';
+import '@koiwu/react-hooklink-ui/table.css';
+
+export function Orders({ files }: { files: File[] }) {
+  const data = useDataSource(files);
+  return <DataTable data={data} label="Orders" />;
+}
+```
+
+It is a plain `<table>` with `aria-rowcount` and `aria-rowindex`, so the whole file is described to a screen reader even though only a page of it is drawn. Pass `editable` and it becomes a grid with one tab stop and the arrow keys.
+
+## What it does
+
+- Pages, or scrolling through every row. The scroll bar is scaled above about 250,000 rows so it stays inside what browsers allow.
+- Sorts by several columns, filters by column in the way its type allows, and searches.
+- Shows, hides, resizes and pins columns.
+- Chooses rows: a page, or everything a filter matches, kept as "all except these".
+- Edits cells with checks for the column's type and your own rules, with undo and redo. The file is never changed.
+- Copies and exports the rows a question matches.
+- Has states for no file, reading, no rows, no matches, records left out and errors. Changes are announced once, after they settle.
+
+## Filters outside the table
+
+`DataFilters` shows the same filters somewhere else on the page. Give it and the table the same `useDataViewState` and they share one question.
+
+It needs `@koiwu/react-hooklink-data`, as a separate import, so a site that only uses forms does not carry the table.
+
+# Charts
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/charts/)
+
+Eight charts, a stat card, and a shared view that links them to the table. Drawn as SVG from numbers the worker has already reduced, so a chart of a 100 MB file is as light as a chart of a small one.
+
+```tsx
+import { useDataSource, useDataViewState } from '@koiwu/react-hooklink-data/react';
+import { BarChart, Histogram, LineChart, StatCard } from '@koiwu/react-hooklink-ui/charts';
+import { DataTable } from '@koiwu/react-hooklink-ui/table';
+import '@koiwu/react-hooklink-ui/forms.css';
+import '@koiwu/react-hooklink-ui/table.css';
+import '@koiwu/react-hooklink-ui/charts.css';
+
+export function Sales({ files }: { files: File[] }) {
+  const data = useDataSource(files, { columns: { amount: 'number', day: 'date' } });
+  const state = useDataViewState({ pageSize: 25 });
+  return (
+    <>
+      <StatCard data={data} state={state} column="amount" title="Revenue" />
+      <BarChart data={data} state={state} label="Revenue by city" groupBy="city" measures={[{ column: 'amount', fn: 'sum' }]} />
+      <LineChart data={data} state={state} label="Revenue by day" x="day" y="amount" />
+      <Histogram data={data} state={state} label="Order sizes" column="amount" />
+      <DataTable data={data} state={state} label="Orders" />
+    </>
+  );
+}
+```
+
+| Chart | For | Choosing filters by |
+| --- | --- | --- |
+| `BarChart` | one bar per value of a column: a count, sum, mean, minimum or maximum; grouped or stacked | the value |
+| `DonutChart` | shares of a whole; the smallest are put together as "Other" | the value |
+| `LineChart`, `AreaChart` | one to eight series over a date, time or number | a range of x |
+| `Histogram` | how many rows fall in each bin | a bin, or a range of values |
+| `ScatterChart` | one dot per row, up to a limit | a range of x |
+| `CandlestickChart` | open, high, low, close and volume per minute, hour, day, week, month or year, in a time zone you name | a range of time |
+| `Sparkline`, `StatCard` | a small trend; one exact number | display only |
+
+## Linked views
+
+Give charts and the table the same `useDataViewState`. Choosing something in a chart adds a filter to that state, and every other chart and the table follow. A chart applies every filter except the ones on the column it lets you choose, so a bar chart filtered to one city still shows all the cities and you can change your mind.
+
+## Big data is reduced without losing the extremes
+
+A line over a million rows is cut into slices along x. Each keeps its first and last point and its lowest and highest value, so a spike is never averaged away, and a slice with no value is a gap, not a zero. A scatter past its limit shows an even sample that keeps the extremes of both axes, and says how many points it shows.
+
+## Accessible by default
+
+- Every chart has "View as table", a real `<table>` with the same numbers.
+- Points can be reached with the arrow keys, Home, End and Page Up and Down, and are read aloud.
+- A range is chosen by clicking its two ends, or by typing them in the "From" and "To" fields under the chart.
+- The eight series colours, `--hl-chart-1` to `--hl-chart-8`, are checked for colour-blind readers on light and dark surfaces. Marks also differ in outline and a legend names every series, so colour is never the only cue.
+
+What the charts do not do: no second value axis (draw two charts), no zoom by drag (choose a range instead), no animation, no live data feed, and no more than eight series in one chart.
+
+# Dashboard
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/dashboard/)
+
+Stat cards, charts and a table that narrow together, on a sample you can grow to 500,000 rows or on a file of your own.
+
+## How it is put together
+
+- One `useDataSource` opens the file in a Web Worker. Nothing is uploaded, and the page stays responsive while it is read.
+- One `useDataViewState` holds the sort, filters, search and page. It is passed to every chart and to the table, so a click on a bar becomes a filter that every other part reads.
+- The charts and the table never hold rows. They ask the worker for totals, bins and a window of rows, so the cost does not grow with the file.
+- The code above picks columns by name and then by type, so the same dashboard fits a file it has never seen. Open a CSV of your own at the top of the page to try it.
+
+## Using it in your own app
+
+```tsx
+import { useDataSource, useDataViewState } from '@koiwu/react-hooklink-data/react';
+import { BarChart } from '@koiwu/react-hooklink-ui/charts';
+import { DataTable } from '@koiwu/react-hooklink-ui/table';
+import '@koiwu/react-hooklink-ui/charts.css';
+import '@koiwu/react-hooklink-ui/table.css';
+
+export function Report({ files }: { files: File[] }) {
+  const data = useDataSource(files, { columns: { amount: 'number', date: 'date' } });
+  const state = useDataViewState();
+  return (
+    <>
+      <BarChart data={data} state={state} label="Amount by city" groupBy="city" measures={[{ column: 'amount', fn: 'sum' }]} />
+      <DataTable data={data} state={state} label="Orders" />
+    </>
+  );
+}
+```
+
+# TextField
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/TextField/)
+
+The everyday input. It draws a label, the input, a hint and an error message, and connects them so a screen reader reads all four.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { TextField } from '@koiwu/react-hooklink-ui/forms';
+
+export function TextFieldDemo() {
+  const [name, setName] = useState('');
+  return (
+    <div className="stack">
+      <TextField label="Full name" hint="Enter at least three characters." error={name.length > 0 && name.length < 3 ? 'Enter at least three characters.' : undefined} autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required />
+      <TextField label="Email" type="email" autoComplete="email" />
+      <p role="status" className="lnote">Typed so far: <code>{name || 'nothing'}</code></p>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| type | 'text' \| 'email' \| 'tel' \| 'url' \| 'search' \| 'password' | The input type. Default `text`. Use `PasswordField` for passwords and `NumberField` for numbers. |
+| required | boolean | Marks the label with an asterisk and sets `aria-required`. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- Every other `<input>` attribute works: `autoComplete`, `inputMode`, `maxLength`, `placeholder`.
+- Bound to a form, it renders only itself when you type, so a big form stays fast. Your own `onChange` and `onBlur` still run, after the form's.
+- Set `autoComplete` for names, emails and addresses. It helps password managers and is required to meet WCAG 1.3.5 on such fields.
+- The error appears under the field and is announced when it changes. Focus moves to the first invalid field after a failed submit.
+
+- [PasswordField](https://wuuster.github.io/koiwu/PasswordField/)
+- [TextArea](https://wuuster.github.io/koiwu/TextArea/)
+- [Field](https://wuuster.github.io/koiwu/Field/)
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+
+# PasswordField
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/PasswordField/)
+
+A password input with a button that shows the characters, so people can check what they typed instead of typing twice.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { PasswordField } from '@koiwu/react-hooklink-ui/forms';
+
+export function PasswordFieldDemo() {
+  return <PasswordField label="Password" hint="8 characters or more." autoComplete="new-password" />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| showLabel | string | The accessible name of the button. Default “Show password”; it switches to hide while the text is visible. |
+| autoComplete | string | `current-password` to sign in, `new-password` to choose one. Password managers rely on it. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- The show button is a real `<button type="button">`, so it is in the tab order and works with Enter and Space.
+- Do not block paste. Password managers paste, and blocking it makes passwords weaker.
+- Put the rules in `hint` (“8 characters or more”) rather than only in the error, so nobody has to fail to learn them.
+
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+- [SubmitButton](https://wuuster.github.io/koiwu/SubmitButton/)
+
+# TextArea
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/TextArea/)
+
+A multi-line text field with the same label, hint and error as the rest.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { TextArea } from '@koiwu/react-hooklink-ui/forms';
+
+export function TextAreaDemo() {
+  const [text, setText] = useState('');
+  return <TextArea label="Message" rows={4} maxLength={200} value={text} onChange={(event) => setText(event.target.value)} hint={`${200 - text.length} characters left`} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| rows | number | The visible height in lines. |
+| maxLength | number | A hard limit. Show the remaining count in `hint` if it matters. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- The browser's drag handle in the corner still resizes it, if the stylesheet you use leaves it.
+- A live character counter is best as a polite `role="status"` line, not as part of the label, so it does not get re-read on every key.
+
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [Field](https://wuuster.github.io/koiwu/Field/)
+
+# SearchField
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/SearchField/)
+
+A search box. The clear button appears only when there is something to clear, and Escape does the same.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { SearchField } from '@koiwu/react-hooklink-ui/forms';
+
+export function SearchFieldDemo() {
+  const [query, setQuery] = useState('');
+  const [last, setLast] = useState('');
+  return (
+    <div className="stack">
+      <SearchField label="Search" value={query} onChange={(event) => setQuery(event.target.value)} onSearch={setLast} />
+      <p role="status" className="lnote">{last ? `Searched for “${last}”.` : 'Type, press Enter to search, Escape to clear.'}</p>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| onSearch | (value: string) => void | Called when Enter is pressed. Not called on every keystroke. |
+| clearLabel | string | The accessible name of the clear button. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- It is an `<input type="search">`, so mobile keyboards offer a Search key.
+- The clear button puts focus back in the field, so a keyboard user can keep typing.
+- For filtering a table as the person types, bind `value` to state and pass it to the data table's search. The table already has its own search box.
+
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [Combobox](https://wuuster.github.io/koiwu/Combobox/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+
+# DateField
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DateField/)
+
+The browser's own picker, with the same label, hint and error as every other field.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { DateField } from '@koiwu/react-hooklink-ui/forms';
+
+export function DateFieldDemo() {
+  const [day, setDay] = useState('2026-12-24');
+  return (
+    <div className="stack">
+      <DateField label="Delivery day" min="2026-12-19" max="2027-03-31" value={day} onChange={(event) => setDay(event.target.value)} />
+      <p className="lnote">The value is the text <code>{day || '(empty)'}</code>, not a Date.</p>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| type | 'date' \| 'datetime-local' \| 'time' \| 'month' \| 'week' | Which picker. Default `date`. |
+| min, max | string | Limits, written as the value is: `2026-12-31`. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- The value is the text the browser gives (`"2026-12-17"`), not a `Date`. A calendar day has no time zone, and a `Date` does.
+- Phones show their date wheel and desktop browsers their calendar, with the keyboard support each has. The stylesheet cannot restyle the part that opens the calendar.
+- Keep the date as text until you need to calculate with it, and convert in one place.
+
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [ColumnFilter](https://wuuster.github.io/koiwu/ColumnFilter/)
+
+# NumberField
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/NumberField/)
+
+A number typed as text, with steppers on the arrow keys. It does not use `type="number"`, and that is deliberate.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { NumberField } from '@koiwu/react-hooklink-ui/forms';
+
+export function NumberFieldDemo() {
+  const [guests, setGuests] = useState<number | null>(2);
+  return (
+    <div className="stack">
+      <NumberField label="Guests" min={1} max={12} value={guests} onValueChange={(value) => setGuests(value ?? null)} hint="Arrow keys step. Page Up and Down step ten." />
+      <p className="lnote">Value: <code>{String(guests)}</code></p>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| value | number \| null | The value when not bound. `null` is empty. |
+| onValueChange | (value: number \| undefined) => void | Called with the number, or `undefined` when the field is empty. |
+| min, max, step | number | Limits and step. Arrow Up and Down step; Page Up and Down step ten at a time. |
+| decimalSeparator | '.' \| ',' | Which character the person types for decimals. |
+
+- Browsers disagree about what `type="number"` accepts and reports while the text is half-typed, and the mouse wheel can change its value by accident. This field uses `role="spinbutton"` and an ordinary text input instead.
+- Only characters that can make a number are accepted. The value is pulled into `min` and `max` when the field is left, not while typing.
+- For money use `CurrencyField`: floating-point numbers lose cents.
+
+- [CurrencyField](https://wuuster.github.io/koiwu/CurrencyField/)
+- [Slider](https://wuuster.github.io/koiwu/Slider/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+
+# CurrencyField
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CurrencyField/)
+
+An amount of money. It is held as text such as `"12.50"`, so no cent is lost to rounding.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { CurrencyField } from '@koiwu/react-hooklink-ui/forms';
+
+export function CurrencyFieldDemo() {
+  const [price, setPrice] = useState('19.9');
+  return (
+    <div className="stack">
+      <CurrencyField label="Price" currency="USD" value={price} onValueChange={setPrice} />
+      <p className="lnote">Held as the text <code>{price}</code>. Leave the field to format the amount in USD.</p>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| currency | string | An ISO code such as `EUR` or `JPY`. Sets the symbol and the decimal places. |
+| locale | string | Where the symbol goes and how it looks, for example `fr-FR`. |
+| digits | number | Override the decimal places. |
+| allowNegative | boolean | Accept a minus sign. Default off. |
+| decimalSeparator | '.' \| ',' | Which character the person types. |
+| value, onValueChange | string, (value: string) => void | The amount when not bound. |
+
+- Send the string to your server as it is, or read it with a decimal library. Do not turn it into a number first.
+- The decimal places are written in when the field is left: `12.5` becomes `12.50`. Yen has none.
+- Only digits and the separator can be typed, so the value is always one that can be parsed.
+
+- [NumberField](https://wuuster.github.io/koiwu/NumberField/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+
+# Select
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Select/)
+
+The browser's own `<select>`, which is the best dropdown for short lists on every device.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { Select } from '@koiwu/react-hooklink-ui/forms';
+
+export function SelectDemo() {
+  const [plan, setPlan] = useState('');
+  return (
+    <Select
+      label="Plan"
+      placeholder="Choose a plan"
+      options={[{ value: 'free', label: 'Free' }, { value: 'team', label: 'Team' }, { value: 'business', label: 'Business' }]}
+      value={plan}
+      onChange={(event) => setPlan(event.target.value)}
+      hint={plan ? `You chose ${plan}.` : 'Nothing chosen yet.'}
+    />
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| options | { value: string; label: ReactNode; disabled?: boolean }[] | The choices. |
+| placeholder | string | A first, empty option such as “Choose a plan”. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- A native select opens the platform's own list, with full keyboard and screen reader support and a good phone picker. Prefer it for up to about fifteen options.
+- For a long list the person searches, use `Combobox`.
+- With a `placeholder` and `required`, the empty option fails validation until something is chosen.
+
+- [Combobox](https://wuuster.github.io/koiwu/Combobox/)
+- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
+- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
+
+# Combobox
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Combobox/)
+
+Filter a list as you type and choose a match with the keyboard or pointer. Use a Select for short, fixed lists.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { Combobox } from '@koiwu/react-hooklink-ui/forms';
+
+const fruits = ['Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry', 'Fig', 'Grape', 'Kiwi', 'Lemon', 'Mango', 'Orange', 'Papaya', 'Peach', 'Pear', 'Plum'].map((name) => ({ value: name.toLowerCase(), label: name }));
+
+export function ComboboxDemo() {
+  const [fruit, setFruit] = useState('');
+  return <Combobox label="Fruit" options={fruits} value={fruit} onValueChange={setFruit} limit={6} hint={fruit ? `Selected value: ${fruit}` : 'Choose a fruit from the list.'} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| options | readonly ComboboxOption[] | Give each option a `value` and a visible `label`. Set `disabled: true` to skip an option. |
+| value, defaultValue | string | Pass `value` to control the selection or `defaultValue` for an initial choice. An empty string means no selection. |
+| onValueChange | (value: string) => void | Receives the chosen value when the selection changes. |
+| onInputChange | (text: string) => void | Receives the search text as the user types. |
+| filter | false \| (option, text) => boolean | By default, labels match anywhere, ignoring case. Use `false` for results filtered on the server. |
+| allowCustom | boolean | Accept text outside the options. Defaults to `false`. |
+| limit | number | Maximum number of matches shown. Defaults to 100. This example shows six. |
+| emptyLabel | string | Text shown and announced when no results match. |
+| resultsLabel | (count: number) => string | Formats the result count for screen readers. |
+
+- Down and Up open the list and move through it, skipping disabled options. Enter chooses without submitting the form. Escape closes.
+- Store the selected option’s `value` with `onValueChange`. Use `onInputChange` for the search text, which can change before a selection is made.
+- When the field is left, text equal to an option's label counts as choosing it. Other text goes back to the chosen option, unless `allowCustom` is set.
+
+- [Select](https://wuuster.github.io/koiwu/Select/)
+- [SearchField](https://wuuster.github.io/koiwu/SearchField/)
+
+# Slider
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Slider/)
+
+A range input with the current value shown beside it. Use it where a rough value is fine, not where an exact number must be typed.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { Slider } from '@koiwu/react-hooklink-ui/forms';
+
+export function SliderDemo() {
+  const [volume, setVolume] = useState(40);
+  return <Slider label="Volume" value={volume} onValueChange={setVolume} min={0} max={100} step={5} formatValue={(value) => `${value} percent`} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| min, max, step | number | The range and step. |
+| value, onValueChange | number, (value: number) => void | The value when not bound. |
+| formatValue | (value: number) => string | How the readout looks, for example `${value}%`. |
+| showValue | boolean | Hide the readout. |
+
+- It is a native `<input type="range">`: arrow keys, Home, End and Page Up and Down work, and touch dragging is the browser's.
+- `formatValue` sets `aria-valuetext` too, so a screen reader says “40 percent” rather than “40”.
+- If people need an exact number, pair it with a `NumberField`.
+
+- [NumberField](https://wuuster.github.io/koiwu/NumberField/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+
+# FileDrop
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/FileDrop/)
+
+A file picker that also takes drops. It checks type, size and count, and tells the person what was refused and why.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { FileDrop } from '@koiwu/react-hooklink-ui/forms';
+
+export function FileDropDemo() {
+  const [files, setFiles] = useState<File[]>([]);
+  return <FileDrop label="Attachments" hint="PNG or PDF, up to 1 MB." accept=".png,.pdf" multiple maxSize={1_000_000} files={files} onFilesChange={setFiles} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| files, onFilesChange | File[], (files: File[]) => void | The chosen files when not bound. |
+| accept | string | Types, as for `<input accept>`: `image/*,.pdf`. |
+| multiple | boolean | Allow more than one file. |
+| maxSize, maxFiles | number | Limits, in bytes and in files. |
+| onReject | (rejections: FileRejection[]) => void | Called with the files that were refused and the reason: `type`, `size` or `count`. |
+| formatReject | (rejections, limits) => string | The message shown. Replace it to translate. |
+
+- There is always a real button, so the picker works with a keyboard and a screen reader. Dropping is an extra, never the only way.
+- Nothing is uploaded. You get `File` objects: read them, or send them wherever you like.
+- `accept`, `maxSize` and `maxFiles` are checked for dropped files as well as chosen ones, and each refusal is reported through `onReject`.
+- The data engine takes `File[]` directly: pass the chosen files to `useDataSource`.
+
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+
+# Checkbox
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Checkbox/)
+
+One yes or no. For several choices from a list, use `CheckboxGroup`.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { Checkbox } from '@koiwu/react-hooklink-ui/forms';
+
+export function CheckboxDemo() {
+  const [agree, setAgree] = useState(false);
+  return <Checkbox label="I accept the terms of use" checked={agree} onChange={(event) => setAgree(event.target.checked)} hint={agree ? 'Thank you.' : 'Required to continue.'} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| indeterminate | boolean | The “some selected” state, set on the element for you. |
+| checked, defaultChecked | boolean | The value when not bound. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- The label sits beside the box and both are clickable. The box is at least 24 pixels square.
+- A terms box is the classic case: set `required` in the form's rules, and the error reads “Accept the terms to continue”.
+- Use a `Switch` for something that takes effect at once.
+
+- [CheckboxGroup](https://wuuster.github.io/koiwu/CheckboxGroup/)
+- [Switch](https://wuuster.github.io/koiwu/Switch/)
+
+# Switch
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Switch/)
+
+An on and off setting that applies as soon as it is flipped. For a choice that is confirmed with a button, use a checkbox.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { Switch } from '@koiwu/react-hooklink-ui/forms';
+
+export function SwitchDemo() {
+  const [on, setOn] = useState(true);
+  return <Switch label="Notifications" checked={on} onChange={(event) => setOn(event.target.checked)} hint={on ? 'On: you will get an email.' : 'Off.'} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| checked, defaultChecked | boolean | The value when not bound. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- It is `<input type="checkbox" role="switch">`, so it works with a keyboard (Space) and screen readers say “switch, on”.
+- The label should name the setting, not the action: “Dark mode”, not “Turn on dark mode”.
+- For more than two states (Off, Auto, On) use `StateSwitch`.
+
+- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
+- [Checkbox](https://wuuster.github.io/koiwu/Checkbox/)
+
+# RadioGroup
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/RadioGroup/)
+
+One choice from a short list, with every option visible.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { RadioGroup } from '@koiwu/react-hooklink-ui/forms';
+
+export function RadioGroupDemo() {
+  const [size, setSize] = useState('m');
+  return (
+    <RadioGroup
+      label="Size"
+      options={[{ value: 's', label: 'Small' }, { value: 'm', label: 'Medium' }, { value: 'l', label: 'Large' }]}
+      value={size}
+      onValueChange={setSize}
+    />
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| options | { value: string; label: ReactNode; disabled?: boolean }[] | The choices. |
+| value, defaultValue, onValueChange | string | The value when not bound. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- It is a `<fieldset>` with the label as its `<legend>`, so a screen reader announces the question with each option.
+- Tab enters the group at the chosen option, and the arrow keys move between options. This is the browser's behaviour, not a script.
+- Up to about five options. For more, use a `Select`.
+
+- [Select](https://wuuster.github.io/koiwu/Select/)
+- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
+- [CheckboxGroup](https://wuuster.github.io/koiwu/CheckboxGroup/)
+
+# StateSwitch
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/StateSwitch/)
+
+A switch with more than two states, such as Off, Auto and On.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { StateSwitch } from '@koiwu/react-hooklink-ui/forms';
+
+export function StateSwitchDemo() {
+  const [mode, setMode] = useState('auto');
+  return (
+    <StateSwitch
+      label="Heating"
+      hint={`Mode: ${mode}`}
+      options={[{ value: 'off', label: 'Off' }, { value: 'auto', label: 'Auto' }, { value: 'on', label: 'On' }]}
+      value={mode}
+      onValueChange={setMode}
+    />
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| options | { value: string; label: ReactNode }[] | Two to seven states. Fewer or more throws a `RangeError`. |
+| value, onValueChange | string | The value when not bound. |
+
+- The `switch` role has only on and off, so this is a labelled group of radio buttons drawn as a track. Arrow keys move between states and Tab leaves the group in one step.
+- The thumb is placed by CSS from `data-count` and `data-index`: no inline style and no measuring. With reduced motion it jumps instead of sliding.
+
+- [Switch](https://wuuster.github.io/koiwu/Switch/)
+- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
+
+# CheckboxGroup
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CheckboxGroup/)
+
+Several choices from a list, held together as one array of values.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { CheckboxGroup } from '@koiwu/react-hooklink-ui/forms';
+
+export function CheckboxGroupDemo() {
+  const [toppings, setToppings] = useState<string[]>(['cheese']);
+  return (
+    <div className="stack">
+      <CheckboxGroup
+        label="Toppings"
+        options={[{ value: 'cheese', label: 'Cheese' }, { value: 'mushroom', label: 'Mushroom' }, { value: 'olive', label: 'Olives' }]}
+        value={toppings}
+        onValueChange={setToppings}
+      />
+      <p className="lnote">Value: <code>{JSON.stringify(toppings)}</code></p>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form, name | Form<T>, Path<T> | Pass both to bind this control to a field managed by `useForm`. Omit both for a standalone control. |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| options | { value: string; label: ReactNode; disabled?: boolean }[] | The choices. |
+| value, defaultValue, onValueChange | string[] | The chosen values when not bound. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- A `<fieldset>` and `<legend>`, like `RadioGroup`, so the question is announced with each option.
+- The form value is an array of the chosen option values. An empty array means none.
+- Validate “at least one” in the form's rules and the error is tied to the whole group.
+
+- [Checkbox](https://wuuster.github.io/koiwu/Checkbox/)
+- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
+
+# Field
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Field/)
+
+The part under every other component. Use it to give a control you drew yourself the same label, hint and error wiring.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { Field } from '@koiwu/react-hooklink-ui/forms';
+
+export function FieldDemo() {
+  const [colour, setColour] = useState('#b49aff');
+  return (
+    <Field label="Accent colour" hint="Any control can sit inside a Field.">
+      {(control) => <input {...control} type="color" value={colour} onChange={(event) => setColour(event.target.value)} />}
+    </Field>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| label | ReactNode | The visible label. Required: every field has one, and it is tied to the control. |
+| hint | ReactNode | Help text below the control, linked with `aria-describedby`. |
+| error | ReactNode | A message to show. When the field is bound to a form, its error shows here by itself. |
+| children | (control: Control) => ReactNode | A function that receives `id`, `aria-describedby`, `aria-invalid` and the flags, and returns your control. |
+| kind | 'control' \| 'radiogroup' \| 'group' | `control` for one input; the other two make a fieldset with a legend. |
+| inline | boolean | Put the label beside the control, as for a checkbox. |
+| required, disabled, readOnly | boolean | Passed on to the control. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- Spread what you receive onto your control: `<input {...control} />`. That one line connects the label, the hint and the error.
+- Everything is plain markup with `data-hl-part` attributes, so you can style any part from your own CSS.
+
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+
+# SubmitButton
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/SubmitButton/)
+
+A submit button that reads the form: it marks itself busy while the form submits, and ignores presses until it is done.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { useForm } from '@koiwu/react-hooklink';
+import { SubmitButton, TextField } from '@koiwu/react-hooklink-ui/forms';
+
+export function SubmitButtonDemo() {
+  const [done, setDone] = useState(0);
+  const form = useForm({
+    initialValues: { note: 'Hello' },
+    onSubmit: async () => {
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      setDone((n) => n + 1);
+    },
+  });
+  return (
+    <form {...form.formProps} className="stack">
+      <TextField form={form} name="note" label="Note" />
+      <SubmitButton form={form}>{form.submitting ? 'Saving…' : 'Save'}</SubmitButton>
+      <p role="status" className="lnote">Saved {done} time{done === 1 ? '' : 's'}. Press it twice quickly: the second press is ignored.</p>
+    </form>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form | Form<T> | The form to submit. |
+| children | ReactNode | The label. Change it while submitting: “Saving…”. |
+| onClick, disabled |  | As on a `<button>`. |
+
+- It sets `aria-busy` while the form is submitting and ignores presses, but stays focusable: a `disabled` button would drop the focus the person had.
+- Put it inside the `<form {...form.formProps}>` element so Enter in a field submits too.
+
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+
+# ErrorSummary
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ErrorSummary/)
+
+A list of what is wrong, at the top of the form, with a link to each field.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useForm } from '@koiwu/react-hooklink';
+import { ErrorSummary, SubmitButton, TextField } from '@koiwu/react-hooklink-ui/forms';
+
+export function ErrorSummaryDemo() {
+  const form = useForm({
+    initialValues: { name: '', email: '' },
+    fields: {
+      name: { validate: (value) => (String(value).trim() ? undefined : 'Enter your name') },
+      email: { validate: (value) => (String(value).includes('@') ? undefined : 'Enter an email address') },
+    },
+  });
+  return (
+    <form {...form.formProps} className="stack">
+      <ErrorSummary form={form} headingLevel={3} title="There is a problem" labels={{ name: 'Name', email: 'Email' }} />
+      <TextField form={form} name="name" label="Name" />
+      <TextField form={form} name="email" label="Email" type="email" />
+      <SubmitButton form={form}>Send</SubmitButton>
+    </form>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| form | Form<T> | The form to read. |
+| title | ReactNode | The heading, for example “Fix these to continue”. |
+| labels | Record<string, string> | Names to show instead of the field path. |
+| headingLevel | 2 \| 3 \| 4 \| 5 \| 6 | Match the page's outline. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- Each message is a link to its field, which helps long forms and people using magnification.
+- It lists nothing until there is something wrong. After a failed submit the form also moves focus to the first invalid field.
+- A form-level error (one that belongs to no field, such as “The server is not reachable”) is shown here too.
+- It does not replace the message under each field. Show both.
+
+- [SubmitButton](https://wuuster.github.io/koiwu/SubmitButton/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [Field](https://wuuster.github.io/koiwu/Field/)
+
+# ProgressBar
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ProgressBar/)
+
+Shows how far something has got, with a name so it is not just a moving bar.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { useInterval } from '@koiwu/react-hooklink';
+import { ProgressBar } from '@koiwu/react-hooklink-ui/forms';
+
+export function ProgressBarDemo() {
+  const [value, setValue] = useState(10);
+  useInterval(() => setValue((n) => (n >= 100 ? 0 : n + 5)), 250);
+  return (
+    <div className="stack">
+      <ProgressBar label="Uploading report.pdf" value={value} />
+      <ProgressBar label="Preparing" />
+      <ProgressBar label="Files" value={3} max={12} formatValue={(n, max) => `${n} of ${max} files`} />
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| label | ReactNode | What is progressing: “Uploading report.pdf”. |
+| value, max | number | Omit `value` for an indeterminate bar. |
+| formatValue | (value: number, max: number) => string | The readout. Default a percentage. |
+| showValue | boolean | Hide the readout. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- It is a native `<progress>` with a visible `<label>`, so its name and value are exposed by the browser. Leave out `value` and it is indeterminate.
+- Screen readers do not announce every change of a progress bar. For a long task, also announce milestones through `useAnnouncer`.
+- With reduced motion, the indeterminate bar shows stripes instead of sliding.
+
+- [Skeleton](https://wuuster.github.io/koiwu/Skeleton/)
+- [FileDrop](https://wuuster.github.io/koiwu/FileDrop/)
+
+# Skeleton
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Skeleton/)
+
+A grey shape that holds the place of content while it loads, so the page does not jump.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { Skeleton } from '@koiwu/react-hooklink-ui/forms';
+
+export function SkeletonDemo() {
+  return (
+    <div className="stack">
+      <Skeleton label="Loading comments" lines={3} />
+      <div className="row">
+        <Skeleton shape="circle" label="Loading avatar" />
+        <Skeleton shape="rect" label="Loading image" />
+      </div>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| shape | 'text' \| 'rect' \| 'circle' | The form. Default `text`. |
+| lines | number | How many lines of text. |
+| label | string | What is loading: “Loading profile”. With a label the skeleton is a `role="status"` that says so; the blocks themselves are hidden from assistive technology. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- The blocks are hidden from assistive technology and the one label is read, so a screen reader does not read twelve empty boxes.
+- The pulse stops under reduced motion.
+- Make the skeleton the size of the content that replaces it, or it will cause the layout shift it is meant to prevent.
+
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+
+# Pagination
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Pagination/)
+
+Links to pages, which collapse with a gap when there are many.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { Pagination } from '@koiwu/react-hooklink-ui/forms';
+
+export function PaginationDemo() {
+  const [page, setPage] = useState(5);
+  return (
+    <div className="stack">
+      <Pagination page={page} pageCount={30} onPageChange={setPage} />
+      <p role="status" className="lnote">Page {page} of 30</p>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| page | number | The current page, from 1. |
+| pageCount | number | How many pages. One page or fewer draws nothing. |
+| onPageChange | (page: number) => void | For buttons. For real links, use `href`. |
+| href | (page: number) => string | Make each page a link, for pages that have their own address. |
+| siblings, boundaries | number | How many pages show around the current one and at each end. |
+| label, pageLabel | string, (page: number) => string | The navigation's name and each link's name. |
+
+- It is a `<nav>`. The current page has `aria-current="page"`. Previous on the first page and Next on the last use `aria-disabled` and stay focusable, so focus is not lost.
+- Give it `href` when each page is a place a person might share or reload. Use `onPageChange` for in-page paging, as the table does.
+
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [Steps](https://wuuster.github.io/koiwu/Steps/)
+
+# Steps
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Steps/)
+
+Shows where someone is in a process of several steps.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { useState } from 'react';
+import { Steps } from '@koiwu/react-hooklink-ui/forms';
+
+export function StepsDemo() {
+  const [step, setStep] = useState(1);
+  const steps = [{ label: 'Account', description: 'Your details' }, { label: 'Payment' }, { label: 'Review' }];
+  return (
+    <div className="stack">
+      <Steps steps={steps} current={step} onStepChange={setStep} />
+      <div className="row">
+        <button disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>
+        <button disabled={step === steps.length - 1} onClick={() => setStep(step + 1)}>Next</button>
+      </div>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| steps | { label: ReactNode; description?: ReactNode }[] | The steps, in order. |
+| current | number | The index of the current step, from 0. |
+| onStepChange | (index: number) => void | Makes finished steps clickable, so people can go back. |
+| orientation | 'horizontal' \| 'vertical' | Default horizontal. |
+| label, completedLabel | string | The list's name, and the text read for a finished step. |
+
+- A `<nav>` with an ordered list: `aria-current="step"` marks the current item, and a completed step says “completed” after its name, so state is never colour alone.
+- With `onStepChange`, completed steps are buttons that go back. Going forward is for your `useMultiStepForm` to allow or refuse.
+- Pair it with the `useMultiStepForm` hook, which holds the step and checks each one before moving on.
+
+- [useMultiStepForm](https://wuuster.github.io/koiwu/useMultiStepForm/)
+- [Pagination](https://wuuster.github.io/koiwu/Pagination/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+
+# Tooltip
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Tooltip/)
+
+A short hint on a control. It opens on hover and on focus, and Escape closes it.
+
+Import from @koiwu/react-hooklink-ui/forms with @koiwu/react-hooklink-ui/forms.css
+
+```tsx
+import { Tooltip } from '@koiwu/react-hooklink-ui/forms';
+
+export function TooltipDemo() {
+  return (
+    <Tooltip content="Saves the form without sending it" placement="bottom">
+      {(trigger) => <button type="button" {...trigger}>Save draft</button>}
+    </Tooltip>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| content | ReactNode | The text. Keep it short and never put anything essential or interactive in it. |
+| children | (trigger) => ReactNode | A function that receives props to spread on your trigger element. |
+| placement | 'top' \| 'bottom' \| 'start' \| 'end' | Where it appears. |
+| delay | number | Milliseconds before it opens on hover. |
+| open, onOpenChange | boolean, (open: boolean) => void | Control it yourself. |
+
+- Spread the trigger props on the element: `<button {...trigger}>`. They add `aria-describedby` and the hover and focus handlers.
+- It stays open while the pointer is over it (WCAG 1.4.13), and Escape dismisses it without moving focus.
+- A tooltip is for supplementary text. A control's name must not live only in a tooltip, and touch users cannot hover.
+
+- [Field](https://wuuster.github.io/koiwu/Field/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+
+# DataTable
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DataTable/)
+
+Explore large files in a React table. Sort, filter, search and edit rows in a Web Worker, then export the result without changing the original file.
+
+Import from @koiwu/react-hooklink-ui/table with @koiwu/react-hooklink-ui/table.css
+
+```tsx
+import { DataTable } from '@koiwu/react-hooklink-ui/table';
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function DataTableDemo({ data }: { data: UseDataSource }) {
+  return <DataTable data={data} label="Orders" initialState={{ pageSize: 8 }} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. The table reads rows from it as they are needed. |
+| label | string | The table's accessible name. Required. |
+| mode | 'pages' \| 'scroll' | Pages with a pager (default), or one long scroll that draws only the rows in view. |
+| columns | Record<string, ColumnConfig> | Per column: `header`, `width`, `align`, `render`, `editable`, `validate`, `sortable`, `filterable`, `hidden`, `pinned`. |
+| state, initialState | UseDataViewState, options | Share the view with other parts, or set the first page size, sort, filters and search. |
+| editable, selectable | boolean | Edit cells, with undo and redo; pick rows. |
+| toolbar | boolean \| { search, filters, columns, export } | Which tools to show. |
+| columnState, onColumnStateChange | ColumnState | Control which columns are hidden, pinned and how wide. |
+| pageSizes, rowHeight, exportName, labels |  | Page sizes, row height for scroll mode, the export file name, and every text to translate. |
+
+- Click a header to sort and shift-click to add a second sort. Each header has a sort state that is announced.
+- `render` receives the cell's text and the row. Nothing is reformatted for you: a number in the file is the same text on screen, so you decide how money or dates look.
+- Edits are kept by the engine as patches, not written to the file. Undo and redo are in the toolbar and on Ctrl or Command with Z (add Shift for redo).
+- Scroll mode draws only the rows in view. Above about 250,000 rows the scroll bar is mapped to the rows in proportion, because browsers cap how tall a scroll area can be.
+- `editable` turns it into a grid with one tab stop: arrow keys move between cells, Enter or F2 edits, Escape cancels, Home and End jump along a row. A table that is not editable is read with the usual table commands.
+- One polite message is announced half a second after changes stop: “Sorted by amount, ascending. 1,240,000 rows”.
+
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
+- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
+- [Pagination](https://wuuster.github.io/koiwu/Pagination/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+
+# DataFilters
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DataFilters/)
+
+The table's filter controls as a separate part, so you can place them in a sidebar or above a chart.
+
+Import from @koiwu/react-hooklink-ui/table with @koiwu/react-hooklink-ui/table.css
+
+```tsx
+import { DataFilters, DataTable } from '@koiwu/react-hooklink-ui/table';
+import { useDataViewState, type UseDataSource, type Filter } from '@koiwu/react-hooklink-data/react';
+
+export function DataFiltersDemo({ data }: { data: UseDataSource }) {
+  const state = useDataViewState({ pageSize: 5 });
+  return (
+    <div className="stack">
+      <DataFilters data={data} state={state} columns={['city', 'status']} label="Filter orders" />
+      <DataTable data={data} state={state} label="Filtered orders" toolbar={false} />
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | Where the columns come from. |
+| state | UseDataViewState | The shared view state, from `useDataViewState`. |
+| columns | string[] | Which columns to offer. Default all. |
+| label | string | The group's legend. |
+| labels | Partial<TableLabels> | Texts to translate. |
+| classNames | Partial<Record<Part, string>> | A class for each named part, for Tailwind or your own CSS. |
+
+- It reads and writes `state.filters`, so the table, the charts and anything else that takes the same `state` narrow together.
+- Operators follow the column's type: a number is “at least” or “between”, a boolean is “is true”, and so on. Set the types in `useDataSource` so they fit.
+- It is a `<fieldset>` with a `<legend>`, and every operator and value has its own label.
+
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [ColumnFilter](https://wuuster.github.io/koiwu/ColumnFilter/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+
+# ColumnFilter
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ColumnFilter/)
+
+The control for one column's filter. `DataTable` and `DataFilters` are built from it.
+
+Import from @koiwu/react-hooklink-ui/table with @koiwu/react-hooklink-ui/table.css
+
+```tsx
+import { ColumnFilter } from '@koiwu/react-hooklink-ui/table';
+import { useDataViewState, type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function ColumnFilterDemo({ data }: { data: UseDataSource }) {
+  const state = useDataViewState();
+  const amount = data.snapshot.columns.find((column) => column.key === 'quantity');
+  if (!amount) return <p>Waiting for the file…</p>;
+  return (
+    <div className="stack">
+      <ColumnFilter column={amount} header="Quantity" filter={state.filters.find((f) => f.column === 'quantity')} onChange={(filter) => state.setColumnFilter('quantity', filter)} />
+      <pre className="plain">{JSON.stringify(state.filters, null, 1) || '[]'}</pre>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| column | Column | The column, from `data.snapshot.columns`. Its type decides the operators. |
+| filter | Filter \| undefined | The current filter on that column. |
+| onChange | (filter: Omit<Filter, 'column'> \| null) => void | Called with the new filter, or `null` to clear. |
+| header | string | The name shown in the labels. |
+| labels, classNames |  | Texts and classes. |
+
+- Use it to build your own filter UI: a row of selects, a drawer, a saved-filters menu.
+- Passing `null` to `onChange` clears the filter. With `state.setColumnFilter(column, filter)` it is one line to wire up.
+
+- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+
+# BarChart
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/BarChart/)
+
+Group a column and measure another: total, average, count, smallest or largest. The engine does the sums, so a million rows draw as fast as a hundred.
+
+Import from @koiwu/react-hooklink-ui/charts with @koiwu/react-hooklink-ui/charts.css
+
+```tsx
+import { BarChart } from '@koiwu/react-hooklink-ui/charts';
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function BarChartDemo({ data }: { data: UseDataSource }) {
+  return <BarChart data={data} label="Revenue by category" groupBy="category" measures={[{ column: 'amount', fn: 'sum', label: 'Revenue' }]} height={280} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| label | string | The chart's name and heading. Required. |
+| groupBy | string | The column to group on. |
+| measures | { column; fn; label? }[] | `fn` is `count`, `sum`, `mean`, `min` or `max`. Default is a count. |
+| stacked | boolean | Stack several measures instead of placing them side by side. |
+| limit, sort | number, 'value' \| 'key' \| 'none' | How many bars, and the order. |
+| state | UseDataViewState | Share a view with other charts and the table. |
+| height | number | In pixels. |
+
+- With a `state`, the chart shows rows that match that view, and choosing a bar (click, or Enter on the focused bar; Shift or Ctrl adds more) adds a filter to it, so everything else narrows.
+- Every chart has a “View as table” button that swaps the drawing for a real table of the same numbers.
+- Bars can be reached with Tab and arrow keys, and each says its name and value. Colour is never the only way to tell series apart.
+
+- [DonutChart](https://wuuster.github.io/koiwu/DonutChart/)
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
+- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
+
+# DonutChart
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DonutChart/)
+
+How a whole divides: rows by status, revenue by channel.
+
+Import from @koiwu/react-hooklink-ui/charts with @koiwu/react-hooklink-ui/charts.css
+
+```tsx
+import { DonutChart } from '@koiwu/react-hooklink-ui/charts';
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function DonutChartDemo({ data }: { data: UseDataSource }) {
+  return <DonutChart data={data} label="Orders by channel" groupBy="channel" height={260} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| label | string | The chart's name. Required. |
+| groupBy | string | The column to divide by. |
+| measure | { column; fn: 'count' \| 'sum'; label? } | What to add up. Default a count of rows. |
+| slices | number | How many slices before the rest fold into “Other”. |
+| state | UseDataViewState | Share a view. |
+
+- A donut is best for up to five slices. Past the limit the rest fold into “Other”, which keeps small slices from becoming unreadable.
+- The centre shows the total. Choosing a slice (click, or Enter on the focused one; Shift or Ctrl adds more) filters a shared `state`.
+
+- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
+
+# LineChart
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/LineChart/)
+
+A measure over time. Rows are grouped into buckets, so the chart never draws more points than it has pixels.
+
+Import from @koiwu/react-hooklink-ui/charts with @koiwu/react-hooklink-ui/charts.css
+
+```tsx
+import { LineChart } from '@koiwu/react-hooklink-ui/charts';
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function LineChartDemo({ data }: { data: UseDataSource }) {
+  return <LineChart data={data} label="Revenue over time" x="date" y="amount" buckets={48} height={260} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| label | string | The chart's name. Required. |
+| x | string | The date or number column for the axis. |
+| y | string \| string[] | The column or columns to plot, up to eight series. They share one scale, so use columns that do. |
+| buckets | number | How many points. More is finer. |
+| area | boolean | Fill under the line. `AreaChart` is the same with this on. |
+| state | UseDataViewState | Choosing a range filters the shared view. |
+
+- Choose a range by clicking its two ends, or by typing them in the From and To fields beneath the chart. The range becomes a filter on the shared view. There is no zoom by drag.
+- Two lines on one axis only work if they are the same kind of number. For different scales use two charts.
+- The x column must be typed `date` or a number type: say so in the options of `useDataSource`.
+
+- [AreaChart](https://wuuster.github.io/koiwu/AreaChart/)
+- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+- [CandlestickChart](https://wuuster.github.io/koiwu/CandlestickChart/)
+
+# AreaChart
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/AreaChart/)
+
+The same as `LineChart` with the area filled, which suits totals and volumes.
+
+Import from @koiwu/react-hooklink-ui/charts with @koiwu/react-hooklink-ui/charts.css
+
+```tsx
+import { AreaChart } from '@koiwu/react-hooklink-ui/charts';
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function AreaChartDemo({ data }: { data: UseDataSource }) {
+  return <AreaChart data={data} label="Items sold over time" x="date" y="quantity" buckets={48} height={240} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data, label, x, y |  | As for `LineChart`. |
+| buckets | number | How many points. |
+| state | UseDataViewState | Share a view. |
+
+- Use an area when the amount under the line means something (items sold, load), and a line when only the shape matters.
+
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+
+# Histogram
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Histogram/)
+
+How values spread: many small orders and a few large ones, or an even spread.
+
+Import from @koiwu/react-hooklink-ui/charts with @koiwu/react-hooklink-ui/charts.css
+
+```tsx
+import { Histogram } from '@koiwu/react-hooklink-ui/charts';
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function HistogramDemo({ data }: { data: UseDataSource }) {
+  return <Histogram data={data} label="Order sizes" column="amount" bins={30} height={240} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| label | string | The chart's name. Required. |
+| column | string | A number column. |
+| bins | number | How many bars. Default is chosen for you. |
+| state | UseDataViewState | Drag a range to filter the shared view. |
+
+- Missing and invalid values are counted and reported beneath the chart, not silently dropped.
+- Choose a bin, or a range of values, to filter everything else to it.
+
+- [ScatterChart](https://wuuster.github.io/koiwu/ScatterChart/)
+- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
+- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
+
+# ScatterChart
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ScatterChart/)
+
+Two columns plotted against each other, to see whether they move together.
+
+Import from @koiwu/react-hooklink-ui/charts with @koiwu/react-hooklink-ui/charts.css
+
+```tsx
+import { ScatterChart } from '@koiwu/react-hooklink-ui/charts';
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function ScatterChartDemo({ data }: { data: UseDataSource }) {
+  return <ScatterChart data={data} label="Amount against unit price" x="unit_price" y="amount" limit={2000} height={300} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| label | string | The chart's name. Required. |
+| x, y | string | Two number columns. |
+| limit | number | The most points to draw. Larger files are sampled, and the chart says so. |
+| state | UseDataViewState | Share a view. |
+
+- The sample is stated beneath the chart (“3,000 of 500,000 points”), so nobody reads a sample as the whole.
+- Points can be reached from the keyboard, and the table view lists them.
+
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+
+# CandlestickChart
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CandlestickChart/)
+
+Open, high, low, close and volume, one candle for each day, week or month.
+
+Import from @koiwu/react-hooklink-ui/charts with @koiwu/react-hooklink-ui/charts.css
+
+```tsx
+import { useMemo } from 'react';
+import { CandlestickChart } from '@koiwu/react-hooklink-ui/charts';
+import { useDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function CandlestickChartDemo() {
+  // makeStocks() builds a CSV File of prices for this page. Use your own file here.
+  const file = useMemo(() => makeStocks(), []);
+  const prices = useDataSource([file], { columns: stockColumns });
+  return <CandlestickChart data={prices} label="Share price" time="time" open="open" high="high" low="low" close="close" volume="volume" bucket="week" timeZone="UTC" height={320} />;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | A source of rows in time order. |
+| label | string | The chart's name. Required. |
+| time, open, high, low, close | string | The columns. `time` must be typed `date`. |
+| volume | string | An optional column drawn as bars beneath. |
+| bucket | 'minute' \| 'hour' \| 'day' \| 'week' \| 'month' \| 'year' | One candle per period. Weeks start on Monday. |
+| timeZone | string | Where a day begins, for example `America/New_York`. |
+
+- A candle's open is the earliest row's open and its close the latest row's close in the period, so rows must be in time order.
+- A falling candle is hollow, so up and down differ by shape as well as colour.
+
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
+
+# Sparkline
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Sparkline/)
+
+A one-line chart with no axes, small enough for a card, a list item or a table cell.
+
+Import from @koiwu/react-hooklink-ui/charts with @koiwu/react-hooklink-ui/charts.css
+
+```tsx
+import { Sparkline } from '@koiwu/react-hooklink-ui/charts';
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function SparklineDemo({ data }: { data: UseDataSource }) {
+  return (
+    <p className="row">
+      Revenue this year <Sparkline data={data} x="date" y="amount" label="Revenue over time" width={160} height={32} />
+    </p>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| x, y | string | The columns. |
+| label | string | The accessible name. Required, since there is no heading. |
+| width, height | number | In pixels. |
+| state | UseDataViewState | Narrow it, for example to one category. |
+
+- Give each sparkline its own `useDataViewState` with a filter to draw one line per category.
+- It has no visible text, so its label says what it shows and its range: “Books revenue over time”.
+
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+
+# StatCard
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/StatCard/)
+
+One number that matters, with an optional trend beneath it.
+
+Import from @koiwu/react-hooklink-ui/charts with @koiwu/react-hooklink-ui/charts.css
+
+```tsx
+import { StatCard } from '@koiwu/react-hooklink-ui/charts';
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function StatCardDemo({ data }: { data: UseDataSource }) {
+  return (
+    <div className="stats">
+      <StatCard data={data} column="amount" fn="sum" title="Revenue" unit="$" trend={{ x: 'date' }} />
+      <StatCard data={data} column="quantity" fn="max" title="Most items in one order" />
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| column | string | The column to summarise. |
+| fn | 'sum' \| 'mean' \| 'count' \| 'min' \| 'max' | How. Default `sum`. |
+| title, unit | string | The heading and a unit shown after the number. |
+| trend | { x: string } | A date column. Draws a sparkline of the column over it. |
+| state | UseDataViewState | Follow a shared view. |
+
+- `mean` is shown exactly as the engine computes it, with as many decimals as the data gives. For a rounded average, read it with `useDataSummary` and format it yourself.
+- The number is computed from the matching rows, so with a shared `state` it changes as filters change.
+- Missing values are not drawn as zeroes. A note says how many rows had no value.
+
+- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+- [useDataSummary](https://wuuster.github.io/koiwu/useDataSummary/)

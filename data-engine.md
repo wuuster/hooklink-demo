@@ -1,6 +1,6 @@
 # Data engine
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/data-engine/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/data-engine/)
 
 It reads a file in pieces in a Web Worker, and React hooks give you one page of rows at a time. It sits under the table and charts, and is useful without them.
 

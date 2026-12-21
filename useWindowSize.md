@@ -1,6 +1,6 @@
 # useWindowSize
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useWindowSize/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useWindowSize/)
 
 Choosing between layouts in code, or sizing something to the whole window.
 
@@ -40,5 +40,5 @@ export default function WindowSizeDemo() {
 
 - Prefer CSS media queries for layout; use this when the size itself changes what you render.
 
-- [useElementSize](https://wuuster.github.io/hooklink-demo/useElementSize/)
-- [useMediaQuery](https://wuuster.github.io/hooklink-demo/useMediaQuery/)
+- [useElementSize](https://wuuster.github.io/koiwu/useElementSize/)
+- [useMediaQuery](https://wuuster.github.io/koiwu/useMediaQuery/)

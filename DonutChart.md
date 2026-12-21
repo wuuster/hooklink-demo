@@ -1,6 +1,6 @@
 # DonutChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/DonutChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DonutChart/)
 
 How a whole divides: rows by status, revenue by channel.
 
@@ -27,5 +27,5 @@ export function DonutChartDemo({ data }: { data: UseDataSource }) {
 - A donut is best for up to five slices. Past the limit the rest fold into “Other”, which keeps small slices from becoming unreadable.
 - The centre shows the total. Choosing a slice (click, or Enter on the focused one; Shift or Ctrl adds more) filters a shared `state`.
 
-- [BarChart](https://wuuster.github.io/hooklink-demo/BarChart/)
-- [StatCard](https://wuuster.github.io/hooklink-demo/StatCard/)
+- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)

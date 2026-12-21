@@ -1,6 +1,6 @@
 # useDebounce
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDebounce/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDebounce/)
 
 Waiting for typing to stop before searching or saving.
 
@@ -41,6 +41,6 @@ export default function DebounceDemo() {
 - Pass a primitive or memoized value: a new object on every render never settles.
 - To limit how often something changes instead of waiting for quiet, use `useThrottle`.
 
-- [useThrottle](https://wuuster.github.io/hooklink-demo/useThrottle/)
-- [useAsync](https://wuuster.github.io/hooklink-demo/useAsync/)
-- [useAutoSave](https://wuuster.github.io/hooklink-demo/useAutoSave/)
+- [useThrottle](https://wuuster.github.io/koiwu/useThrottle/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)

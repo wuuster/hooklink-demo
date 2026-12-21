@@ -1,6 +1,6 @@
 # useAnnouncer
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useAnnouncer/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAnnouncer/)
 
 Telling screen reader users about a change that moves no focus: "3 results", "Saved", "Item removed".
 
@@ -62,5 +62,5 @@ export default function AnnouncerDemo() {
 - Messages that arrive close together are all kept, in order; what is spoken is up to the screen reader.
 - Call it from an event handler or effect, not during render.
 
-- [useClipboard](https://wuuster.github.io/hooklink-demo/useClipboard/)
-- [useInert](https://wuuster.github.io/hooklink-demo/useInert/)
+- [useClipboard](https://wuuster.github.io/koiwu/useClipboard/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)

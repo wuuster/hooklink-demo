@@ -1,6 +1,6 @@
 # useBoolean
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useBoolean/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useBoolean/)
 
 Open and closed, on and off, shown and hidden: any two-state value, such as a menu, a dialog or a checkbox.
 
@@ -50,5 +50,5 @@ export default function BooleanDemo() {
 - The start can be `true`, `false` or a function that returns one.
 - For more than two states, `useStateMachine` keeps impossible moves out.
 
-- [useResettableState](https://wuuster.github.io/hooklink-demo/useResettableState/)
-- [useStateMachine](https://wuuster.github.io/hooklink-demo/useStateMachine/)
+- [useResettableState](https://wuuster.github.io/koiwu/useResettableState/)
+- [useStateMachine](https://wuuster.github.io/koiwu/useStateMachine/)

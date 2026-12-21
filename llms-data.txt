@@ -1,0 +1,472 @@
+# Data engine
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/data-engine/)
+
+It reads a file in pieces in a Web Worker, and React hooks give you one page of rows at a time. It sits under the table and charts, and is useful without them.
+
+- The default `memoryBudget` is 256 MB for indexes, columns and edits. This budget applies to working memory, so it is different from the file size. If a query raises `MemoryBudgetError`, request fewer columns or simplify the query.
+- Big files stay on disk. The worker keeps only where each record starts, decodes the rows you ask for, and builds a typed column only when a sort, filter or sum needs one.
+- Nothing is rounded. A `decimal` column sorts, filters and sums exactly, up to 38 digits, so `9007199254740993.0001` stays `9007199254740993.0001`.
+- Your file is never changed. Edits are an overlay with undo and redo, and export writes a new file, streamed.
+- It refuses instead of crashing. Everything the engine builds counts against a memory budget, and a request that would pass it is refused before anything is allocated.
+- No dependencies. React is an optional peer (18 or 19); the engine does not use it.
+
+## A file in a table
+
+```tsx
+import { useState } from 'react';
+import { useDataSource, useDataView, useDataViewState } from '@koiwu/react-hooklink-data/react';
+
+export function FileTable() {
+  const [files, setFiles] = useState<File[]>([]);
+  const data = useDataSource(files);
+  const state = useDataViewState({ pageSize: 50 });
+  const view = useDataView(data, state.query, { offset: state.offset, limit: state.pageSize });
+  const { status, progress } = data.snapshot;
+
+  return (
+    <>
+      <input type="file" multiple aria-label="Choose files" onChange={(event) => setFiles(Array.from(event.target.files ?? []))} />
+      {status === 'opening' && <p role="status">Reading {Math.round(progress * 100)}%</p>}
+      <p>{view.columns.join(', ')}</p>
+    </>
+  );
+}
+```
+
+## Files and column types
+
+CSV with quotes and embedded newlines, TSV, NDJSON and JSON arrays of objects. Several files can be separate sources or joined. Columns can be `text`, `number`, `integer`, `decimal`, `boolean` or `date`; a date alone is never shifted by a time zone. Records that cannot be read are left out and counted.
+
+## Measured speed
+
+On one laptop (Apple M4), in headless Chromium, Firefox and WebKit, for a 100 MB CSV of 872,000 rows with twelve columns. The slowest of the three is shown.
+
+| What | Time |
+| --- | --- |
+| First rows on screen | 24 ms |
+| Whole file indexed | 0.3 s |
+| Change page | 1 ms |
+| Sort 872,000 rows by a number | 0.8 s |
+| Sort by a text column, locale order | 2.2 s |
+| Filter by a range | 13 ms |
+| Exact sum of a decimal column | 1.0 s |
+| Cancel a running request | 13 ms |
+| 10,000 edits in one call | 88 ms |
+
+Not measured yet: real desktop Safari (WebKit here is Playwright's build), phones, and slower laptops. Do not read these numbers as a promise for those.
+
+## Entry points
+
+| Import | What it holds |
+| --- | --- |
+| `@koiwu/react-hooklink-data` | `createDataSource`, which starts the worker, plus the types and errors. About 2.8 KB gzipped. |
+| `@koiwu/react-hooklink-data/react` | The hooks: `useDataSource`, `useDataView`, `useDataSummary`, `useDataHistory` and `useDataViewState`. |
+| `@koiwu/react-hooklink-data/engine` | The same engine in the calling thread, for tests, Node scripts and small data. |
+
+# Open a large CSV in the browser
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/open-large-csv/)
+
+The data package reads the file in a Web Worker, so the page stays responsive and the data stays on the device.
+
+```sh
+npm install @koiwu/react-hooklink-data @koiwu/react-hooklink
+```
+
+- Rows are read in a worker; the page asks only for the rows it shows.
+- Decimal columns are summed exactly, not as floating point.
+- Try it with your own file on the data engine page, which also has the code.
+
+- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Benchmarks](https://wuuster.github.io/koiwu/benchmarks/)
+
+# useDataSource
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSource/)
+
+The hook everything else starts from. Give it `File` objects and it reads them in a worker, so the page stays responsive on a file of 100 MB or more.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function UseDataSourceDemo({ data }: { data: UseDataSource }) {
+  const { status, progress, rowCount, columns, revision } = data.snapshot;
+  return (
+    <dl className="facts">
+      <div><dt>status</dt><dd>{status}</dd></div>
+      <div><dt>progress</dt><dd>{Math.round(progress * 100)}%</dd></div>
+      <div><dt>rowCount</dt><dd>{rowCount.toLocaleString()}</dd></div>
+      <div><dt>revision</dt><dd>{revision}</dd></div>
+      <div><dt>columns</dt><dd>{columns.map((column) => `${column.key}:${column.type}`).join(', ')}</dd></div>
+    </dl>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| files | File[] \| null \| undefined | The files. `null` means none yet. |
+| options.columns | Record<string, ColumnType \| ColumnSpec> | Types you know: `integer`, `number`, `decimal` (with `scale`), `boolean`, `date`, `text`. |
+| options.idColumn | string | A column that identifies rows, so selections and edits survive sorting. |
+| options.header, delimiter, format |  | Override what is detected. |
+| options.memoryBudget | number | How much memory the engine may use. A promise about the engine, not the page. |
+| returns | UseDataSource | `{ source, snapshot, switching }`. `snapshot` has `status`, `progress`, `rowCount`, `columns`, `files`, `issues`, `memory`, `revision`. |
+
+- Every column starts as `text`. The engine looks at the first rows and puts a `suggestion` on a column, but never applies it: you decide, so a column of zip codes is not quietly turned into numbers.
+- The snapshot changes while the file is read, so you can show progress and the first rows at once.
+- Pass `null` or an empty list and nothing starts. Pass new files and the old source is disposed, with the new one reported as `switching`.
+- The file never leaves the browser: nothing is uploaded.
+
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataView](https://wuuster.github.io/koiwu/useDataView/)
+- [FileDrop](https://wuuster.github.io/koiwu/FileDrop/)
+
+# useDataViewState
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataViewState/)
+
+The state of a view: what is sorted, filtered and searched, which page, and which rows are picked. Pass it to every part that should agree.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { useDataViewState } from '@koiwu/react-hooklink-data/react';
+
+export function UseDataViewStateDemo() {
+  const state = useDataViewState({ pageSize: 10 });
+  return (
+    <div className="stack">
+      <div className="row">
+        <button onClick={() => state.toggleSort('amount')}>Sort by amount</button>
+        <button onClick={() => state.setColumnFilter('city', { op: 'equals', value: 'Paris' })}>Only Paris</button>
+        <button onClick={() => state.setSearch('Customer 1')}>Search “Customer 1”</button>
+        <button onClick={state.reset}>Reset</button>
+      </div>
+      <pre className="plain">{JSON.stringify(state.query, null, 1)}</pre>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| options | { pageSize?, sort?, filters?, search? } | The starting state. |
+| query | Query | The current sort, filters and search, ready to pass to the engine. |
+| page, setPage, pageSize, setPageSize |  | Paging. |
+| sort, setSort, toggleSort |  | Sorting; `toggleSort(column, { additive })` for header clicks. |
+| filters, setFilters, setColumnFilter |  | Filters. |
+| search, setSearch, reset |  | Search, and a reset of everything. |
+| selection, toggleSelected, selectAll, clearSelection |  | Picking rows, including “all matching”. |
+
+- It is plain state with no data in it. Charts, the table and `DataFilters` read `state.query` and write filters, so one hook lets them all narrow together.
+- `selection.all` means every row that matches is selected, even those never loaded: the engine counts them.
+
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
+- [useSavedView](https://wuuster.github.io/koiwu/useSavedView/)
+
+# useDataView
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataView/)
+
+Rows on demand. Ask for a window (offset and limit) and a query, and get those rows and the total.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { useMemo } from 'react';
+import { useDataView, type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function UseDataViewDemo({ data }: { data: UseDataSource }) {
+  const query = useMemo(() => ({ sort: [{ column: 'amount', direction: 'desc' as const }] }), []);
+  const view = useDataView(data, query, { offset: 0, limit: 5, columns: ['id', 'city', 'amount'] });
+  return (
+    <ol className="rows">
+      {view.rows.map((row) => <li key={row.id}>{row.cells.join(' · ')}</li>)}
+      <li className="lnote">{view.total.toLocaleString()} rows in all{view.loading ? ', loading…' : ''}</li>
+    </ol>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| query | Query | `{ sort, filters, search }`. Keep it stable (memoise it) or the hook will ask again. |
+| page | { offset, limit, columns? } | Which rows, and optionally only some columns. |
+| returns | UseDataView | `rows`, `total`, `columns`, `loading`, `stale`, `partial`, `error`. |
+
+- Each row is `{ id, row, cells }`: `cells` is text, in the order of `columns`. Nothing is rounded or reformatted.
+- `loading` and `stale` tell you a new answer is on its way, so you can dim the old rows instead of flashing empty.
+- `partial` is true while the file is still being read: the rows come from its beginning only.
+
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
+
+# useDataSummary
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSummary/)
+
+The numbers for one column: how many values, how many are missing, the smallest, the largest, the mean and the sum.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { useDataSummary, type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function UseDataSummaryDemo({ data }: { data: UseDataSource }) {
+  const { stats } = useDataSummary(data, 'amount');
+  if (!stats) return <p>Reading…</p>;
+  return <p>{stats.count.toLocaleString()} orders, from {stats.min} to {stats.max}, mean {Number(stats.mean).toFixed(2)}, total {Number(stats.sum).toLocaleString()}.</p>;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| column | string \| null | Which column. `null` waits. |
+| query | Query | Only these rows. Default all. |
+| options.unique | boolean | Also count distinct values. It costs more. |
+| returns | UseDataSummary | `stats`, `loading`, `stale`, `error`. |
+
+- Sums are exact for integers and decimals, and compensated for floating-point numbers.
+- Values come back as text (`"1090236.91"`), so large and precise numbers are not damaged on the way.
+- For several columns at once use `useDataSummaries`: one pass over the file instead of many.
+
+- [useDataSummaries](https://wuuster.github.io/koiwu/useDataSummaries/)
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
+
+# useDataSummaries
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSummaries/)
+
+Statistics for many columns at once, from a single pass over the file.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { useDataSummaries, type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function UseDataSummariesDemo({ data }: { data: UseDataSource }) {
+  const { stats } = useDataSummaries(data, ['amount', 'quantity', 'rating']);
+  return (
+    <ul className="rows">
+      {Object.entries(stats ?? {}).map(([key, s]) => <li key={key}><b>{key}</b>: {s.count.toLocaleString()} values, {s.missing} missing, mean {Number(s.mean).toFixed(2)}</li>)}
+    </ul>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| columns | string[] | Up to 100 columns. Default the first 100. |
+| query | Query | Only these rows. |
+| options.unique | boolean | Count distinct values too. |
+| returns | { stats, loading, stale, error } | `stats` is a record from column key to its numbers. |
+
+- Use it for a profile of a file: show a row of numbers for each column the moment a file opens.
+- Narrowing the `query` recomputes the numbers for just those rows.
+
+- [useDataSummary](https://wuuster.github.io/koiwu/useDataSummary/)
+- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
+
+# useDataGroups
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataGroups/)
+
+A group-by: one result per distinct value of a column, with totals of other columns.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { useMemo } from 'react';
+import { useDataGroups, type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function UseDataGroupsDemo({ data }: { data: UseDataSource }) {
+  const spec = useMemo(() => ({ groupBy: 'city', measures: [{ column: 'amount', fn: 'sum' as const }], limit: 5 }), []);
+  const { groups } = useDataGroups(data, spec);
+  return (
+    <ol className="rows">
+      {(groups ?? []).map((group) => <li key={group.key}>{group.key}: ${Math.round(Number(group.values[0])).toLocaleString()} from {group.count.toLocaleString()} orders</li>)}
+    </ol>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| spec | { groupBy, measures?, limit? } | `measures` are `{ column, fn }` with `fn` of `count`, `sum`, `mean`, `min` or `max`. Memoise the object. |
+| query | Query | Only these rows. |
+| returns | { groups, truncated, loading, stale, error } | Each group has `key`, `count` and `values`, in the order of `measures`. |
+
+- `BarChart` and `DonutChart` are built on this. Use it directly for a leaderboard, a pivot or a list of top customers.
+- `truncated` says there were more groups than `limit`.
+
+- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
+- [useDataSummaries](https://wuuster.github.io/koiwu/useDataSummaries/)
+
+# useChartData
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useChartData/)
+
+The numbers behind a chart, without drawing one. Feed them to any chart library.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { useMemo } from 'react';
+import { useChartData, type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function UseChartDataDemo({ data }: { data: UseDataSource }) {
+  const spec = useMemo(() => ({ kind: 'histogram' as const, column: 'amount', bins: 8 }), []);
+  const { chart } = useChartData(data, spec);
+  if (chart?.kind !== 'histogram') return <p>Reading…</p>;
+  return (
+    <ol className="rows">
+      {chart.counts.map((count, i) => <li key={i}>{Math.round(chart.edges[i]!)} to {Math.round(chart.edges[i + 1]!)}: {count.toLocaleString()} orders</li>)}
+    </ol>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| spec | ChartSpec \| null | One of `{ kind: 'series', x, y, buckets }`, `{ kind: 'histogram', column, bins }`, `{ kind: 'scatter', x, y, limit }` or `{ kind: 'ohlc', time, open, high, low, close, volume?, bucket, timeZone }`. Memoise it. |
+| query | Query | Only these rows. |
+| returns | { chart, loading, stale, error } | `chart` has a `kind` and the numbers for it. |
+
+- The chart components of the UI package are built on this hook, so what they draw is exactly what you get.
+- A series has `points` (`x`, `y`, `bucket`) and the `buckets` with their ranges.
+
+- [useChartDataSet](https://wuuster.github.io/koiwu/useChartDataSet/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
+
+# useChartDataSet
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useChartDataSet/)
+
+Like `useChartData`, but for a list of charts, read together in one pass.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { useMemo } from 'react';
+import { useChartDataSet, type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function UseChartDataSetDemo({ data }: { data: UseDataSource }) {
+  const specs = useMemo(
+    () => [
+      { kind: 'histogram' as const, column: 'amount', bins: 10 },
+      { kind: 'series' as const, x: 'date', y: 'amount', buckets: 12 },
+    ],
+    [],
+  );
+  const { charts } = useChartDataSet(data, specs);
+  return <p>{charts ? charts.map((chart) => chart.kind).join(' and ') + ' were computed in one pass.' : 'Reading…'}</p>;
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| specs | ChartSpec[] | The charts. Memoise the array. |
+| query | Query | Only these rows. |
+| returns | { charts, loading, stale, error } | `charts` is in the order of `specs`. |
+
+- A dashboard of eight charts over a large file reads it once, not eight times.
+
+- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
+- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
+
+# useSavedView
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useSavedView/)
+
+Remembers how someone had the table set up, so it is the same when they come back.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { DataTable } from '@koiwu/react-hooklink-ui/table';
+import { useDataViewState, useSavedView, type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function UseSavedViewDemo({ data }: { data: UseDataSource }) {
+  const state = useDataViewState({ pageSize: 5 });
+  const saved = useSavedView(state, { key: 'docs-saved-view-demo', search: true });
+  return (
+    <div className="stack">
+      <div className="row">
+        <button onClick={() => state.toggleSort('amount')}>Sort by amount</button>
+        <button onClick={saved.save}>Save</button>
+        <button onClick={() => saved.restore()} disabled={!saved.saved}>Restore</button>
+        <button onClick={saved.clear} disabled={!saved.saved}>Forget</button>
+      </div>
+      <p role="status" className="lnote">{saved.saved ? 'A view is saved in this browser.' : 'Nothing saved.'} Sort: <code>{JSON.stringify(state.sort)}</code></p>
+      <DataTable data={data} state={state} label="Orders" toolbar={false} />
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| state | UseDataViewState | The view to save. |
+| options.key | string | Where to keep it. |
+| options.storage | ViewStorage \| null | Default `localStorage`. Pass your own, or `null` to disable. |
+| options.filterColumns | string[] | Only keep filters on these columns. |
+| options.search | boolean | Keep the search text. |
+| options.autoSave | number \| false | Save this many milliseconds after each change. |
+| returns | { saved, save, restore, clear } | Call them from buttons. |
+
+- Restore only after the file has been opened, so the filters refer to columns that exist.
+- Do not save a search or filter that holds private data unless the storage is private to the person.
+
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+
+# useDataHistory
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataHistory/)
+
+Edit cells and undo them. The edits are kept by the engine as patches; the file on disk is never changed.
+
+Import from @koiwu/react-hooklink-data/react
+
+```tsx
+import { useDataHistory, useDataView, type UseDataSource } from '@koiwu/react-hooklink-data/react';
+
+export function UseDataHistoryDemo({ data }: { data: UseDataSource }) {
+  const history = useDataHistory(data);
+  const view = useDataView(data, {}, { offset: 0, limit: 1, columns: ['id', 'quantity'] });
+  const row = view.rows[0];
+  return (
+    <div className="row">
+      <span>Order {row?.cells[0]}: quantity <b>{row?.cells[1]}</b></span>
+      <button disabled={!row || history.busy} onClick={() => row && void history.apply([{ row: row.row, column: 'quantity', value: String(Number(row.cells[1]) + 1), expected: row.cells[1] }])}>+1</button>
+      <button disabled={!history.canUndo} onClick={() => void history.undo()}>Undo</button>
+      <button disabled={!history.canRedo} onClick={() => void history.redo()}>Redo</button>
+    </div>
+  );
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| data | UseDataSource | From `useDataSource`. |
+| returns | { count, canUndo, canRedo, busy, apply, undo, redo } | `apply(patches)` takes `{ row, column, value, expected? }`. |
+
+- `expected` makes an edit safe: if the cell is no longer what you thought, the patch is refused instead of overwriting someone else's change.
+- Export the edited data with the table's Export button, or from `data.source.export`.
+- `DataTable` with `editable` uses this hook for its undo and redo.
+
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)

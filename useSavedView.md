@@ -1,6 +1,6 @@
 # useSavedView
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useSavedView/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useSavedView/)
 
 Remembers how someone had the table set up, so it is the same when they come back.
 
@@ -41,5 +41,5 @@ export function UseSavedViewDemo({ data }: { data: UseDataSource }) {
 - Restore only after the file has been opened, so the filters refer to columns that exist.
 - Do not save a search or filter that holds private data unless the storage is private to the person.
 
-- [useDataViewState](https://wuuster.github.io/hooklink-demo/useDataViewState/)
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)

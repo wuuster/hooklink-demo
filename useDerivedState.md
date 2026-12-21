@@ -1,6 +1,6 @@
 # useDerivedState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDerivedState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDerivedState/)
 
 A component that needs only part of a global value, such as a count of the items in a cart, and should render only when that part changes.
 
@@ -80,5 +80,5 @@ export default function DerivedStateDemo() {
 
 - If the selector builds a new object or array, pass the fourth argument that says when two results are equal.
 
-- [useGlobalState](https://wuuster.github.io/hooklink-demo/useGlobalState/)
-- [createSelectableContext](https://wuuster.github.io/hooklink-demo/createSelectableContext/)
+- [useGlobalState](https://wuuster.github.io/koiwu/useGlobalState/)
+- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)

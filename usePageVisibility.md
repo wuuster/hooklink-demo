@@ -1,6 +1,6 @@
 # usePageVisibility
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/usePageVisibility/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePageVisibility/)
 
 Pausing animation, polling or video while the tab is hidden.
 
@@ -35,5 +35,5 @@ export default function PageVisibilityDemo() {
 
 - It is `false` while the tab is hidden, for example to pause work.
 
-- [useInterval](https://wuuster.github.io/hooklink-demo/useInterval/)
-- [useIdle](https://wuuster.github.io/hooklink-demo/useIdle/)
+- [useInterval](https://wuuster.github.io/koiwu/useInterval/)
+- [useIdle](https://wuuster.github.io/koiwu/useIdle/)

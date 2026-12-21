@@ -1,6 +1,6 @@
 # createStrictContext
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/createStrictContext/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createStrictContext/)
 
 A context that must always have a provider, so forgetting it fails loudly in development instead of giving `undefined`.
 
@@ -67,4 +67,4 @@ export default function StrictContextDemo() {
 
 - It returns `[Provider, useValue]`, fully typed.
 
-- [createSelectableContext](https://wuuster.github.io/hooklink-demo/createSelectableContext/)
+- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)

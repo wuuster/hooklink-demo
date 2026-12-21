@@ -1,6 +1,6 @@
 # StateSwitch
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/StateSwitch/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/StateSwitch/)
 
 A switch with more than two states, such as Off, Auto and On.
 
@@ -36,5 +36,5 @@ export function StateSwitchDemo() {
 - The `switch` role has only on and off, so this is a labelled group of radio buttons drawn as a track. Arrow keys move between states and Tab leaves the group in one step.
 - The thumb is placed by CSS from `data-count` and `data-index`: no inline style and no measuring. With reduced motion it jumps instead of sliding.
 
-- [Switch](https://wuuster.github.io/hooklink-demo/Switch/)
-- [RadioGroup](https://wuuster.github.io/hooklink-demo/RadioGroup/)
+- [Switch](https://wuuster.github.io/koiwu/Switch/)
+- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)

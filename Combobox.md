@@ -1,6 +1,6 @@
 # Combobox
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Combobox/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Combobox/)
 
 Filter a list as you type and choose a match with the keyboard or pointer. Use a Select for short, fixed lists.
 
@@ -38,5 +38,5 @@ export function ComboboxDemo() {
 - Store the selected option’s `value` with `onValueChange`. Use `onInputChange` for the search text, which can change before a selection is made.
 - When the field is left, text equal to an option's label counts as choosing it. Other text goes back to the chosen option, unless `allowCustom` is set.
 
-- [Select](https://wuuster.github.io/hooklink-demo/Select/)
-- [SearchField](https://wuuster.github.io/hooklink-demo/SearchField/)
+- [Select](https://wuuster.github.io/koiwu/Select/)
+- [SearchField](https://wuuster.github.io/koiwu/SearchField/)

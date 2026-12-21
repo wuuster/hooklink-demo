@@ -1,6 +1,6 @@
 # BarChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/BarChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/BarChart/)
 
 Group a column and measure another: total, average, count, smallest or largest. The engine does the sums, so a million rows draw as fast as a hundred.
 
@@ -30,6 +30,6 @@ export function BarChartDemo({ data }: { data: UseDataSource }) {
 - Every chart has a “View as table” button that swaps the drawing for a real table of the same numbers.
 - Bars can be reached with Tab and arrow keys, and each says its name and value. Colour is never the only way to tell series apart.
 
-- [DonutChart](https://wuuster.github.io/hooklink-demo/DonutChart/)
-- [Histogram](https://wuuster.github.io/hooklink-demo/Histogram/)
-- [useDataGroups](https://wuuster.github.io/hooklink-demo/useDataGroups/)
+- [DonutChart](https://wuuster.github.io/koiwu/DonutChart/)
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
+- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)

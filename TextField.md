@@ -1,6 +1,6 @@
 # TextField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/TextField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/TextField/)
 
 The everyday input. It draws a label, the input, a hint and an error message, and connects them so a screen reader reads all four.
 
@@ -37,7 +37,7 @@ export function TextFieldDemo() {
 - Set `autoComplete` for names, emails and addresses. It helps password managers and is required to meet WCAG 1.3.5 on such fields.
 - The error appears under the field and is announced when it changes. Focus moves to the first invalid field after a failed submit.
 
-- [PasswordField](https://wuuster.github.io/hooklink-demo/PasswordField/)
-- [TextArea](https://wuuster.github.io/hooklink-demo/TextArea/)
-- [Field](https://wuuster.github.io/hooklink-demo/Field/)
-- [ErrorSummary](https://wuuster.github.io/hooklink-demo/ErrorSummary/)
+- [PasswordField](https://wuuster.github.io/koiwu/PasswordField/)
+- [TextArea](https://wuuster.github.io/koiwu/TextArea/)
+- [Field](https://wuuster.github.io/koiwu/Field/)
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)

@@ -1,6 +1,6 @@
 # Pagination
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Pagination/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Pagination/)
 
 Links to pages, which collapse with a gap when there are many.
 
@@ -33,5 +33,5 @@ export function PaginationDemo() {
 - It is a `<nav>`. The current page has `aria-current="page"`. Previous on the first page and Next on the last use `aria-disabled` and stay focusable, so focus is not lost.
 - Give it `href` when each page is a place a person might share or reload. Use `onPageChange` for in-page paging, as the table does.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [Steps](https://wuuster.github.io/hooklink-demo/Steps/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [Steps](https://wuuster.github.io/koiwu/Steps/)

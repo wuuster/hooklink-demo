@@ -1,6 +1,6 @@
 # Dashboard
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/dashboard/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/dashboard/)
 
 Stat cards, charts and a table that narrow together, on a sample you can grow to 500,000 rows or on a file of your own.
 

@@ -1,6 +1,6 @@
 # SearchField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/SearchField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/SearchField/)
 
 A search box. The clear button appears only when there is something to clear, and Escape does the same.
 
@@ -36,6 +36,6 @@ export function SearchFieldDemo() {
 - The clear button puts focus back in the field, so a keyboard user can keep typing.
 - For filtering a table as the person types, bind `value` to state and pass it to the data table's search. The table already has its own search box.
 
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
-- [Combobox](https://wuuster.github.io/hooklink-demo/Combobox/)
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [Combobox](https://wuuster.github.io/koiwu/Combobox/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)

@@ -1,6 +1,6 @@
 # useDataSummary
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataSummary/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSummary/)
 
 The numbers for one column: how many values, how many are missing, the smallest, the largest, the mean and the sum.
 
@@ -28,5 +28,5 @@ export function UseDataSummaryDemo({ data }: { data: UseDataSource }) {
 - Values come back as text (`"1090236.91"`), so large and precise numbers are not damaged on the way.
 - For several columns at once use `useDataSummaries`: one pass over the file instead of many.
 
-- [useDataSummaries](https://wuuster.github.io/hooklink-demo/useDataSummaries/)
-- [StatCard](https://wuuster.github.io/hooklink-demo/StatCard/)
+- [useDataSummaries](https://wuuster.github.io/koiwu/useDataSummaries/)
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)

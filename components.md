@@ -1,6 +1,6 @@
 # Form components
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/components/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/components/)
 
 Plain HTML elements, one stylesheet you can override, and no dependencies besides React and the hooks package.
 

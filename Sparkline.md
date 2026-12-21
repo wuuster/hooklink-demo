@@ -1,6 +1,6 @@
 # Sparkline
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Sparkline/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Sparkline/)
 
 A one-line chart with no axes, small enough for a card, a list item or a table cell.
 
@@ -30,5 +30,5 @@ export function SparklineDemo({ data }: { data: UseDataSource }) {
 - Give each sparkline its own `useDataViewState` with a filter to draw one line per category.
 - It has no visible text, so its label says what it shows and its range: “Books revenue over time”.
 
-- [StatCard](https://wuuster.github.io/hooklink-demo/StatCard/)
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)

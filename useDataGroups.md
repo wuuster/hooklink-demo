@@ -1,6 +1,6 @@
 # useDataGroups
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataGroups/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataGroups/)
 
 A group-by: one result per distinct value of a column, with totals of other columns.
 
@@ -31,5 +31,5 @@ export function UseDataGroupsDemo({ data }: { data: UseDataSource }) {
 - `BarChart` and `DonutChart` are built on this. Use it directly for a leaderboard, a pivot or a list of top customers.
 - `truncated` says there were more groups than `limit`.
 
-- [BarChart](https://wuuster.github.io/hooklink-demo/BarChart/)
-- [useDataSummaries](https://wuuster.github.io/hooklink-demo/useDataSummaries/)
+- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
+- [useDataSummaries](https://wuuster.github.io/koiwu/useDataSummaries/)

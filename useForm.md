@@ -1,6 +1,6 @@
 # useForm
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useForm/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useForm/)
 
 A form with validation and a submit, where you keep your own markup. It keeps state outside React, so typing in one field renders only the component that reads it.
 
@@ -235,8 +235,8 @@ export default function FormDemo() {
 - Nothing about a value or a message is sent to the inspector.
 - For ready-made inputs bound to a form, see the components in `@koiwu/react-hooklink-ui`.
 
-- [useField](https://wuuster.github.io/hooklink-demo/useField/)
-- [useFieldArray](https://wuuster.github.io/hooklink-demo/useFieldArray/)
-- [useFormState](https://wuuster.github.io/hooklink-demo/useFormState/)
-- [useMultiStepForm](https://wuuster.github.io/hooklink-demo/useMultiStepForm/)
-- [useAutoSave](https://wuuster.github.io/hooklink-demo/useAutoSave/)
+- [useField](https://wuuster.github.io/koiwu/useField/)
+- [useFieldArray](https://wuuster.github.io/koiwu/useFieldArray/)
+- [useFormState](https://wuuster.github.io/koiwu/useFormState/)
+- [useMultiStepForm](https://wuuster.github.io/koiwu/useMultiStepForm/)
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)

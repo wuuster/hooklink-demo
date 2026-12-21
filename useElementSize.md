@@ -1,6 +1,6 @@
 # useElementSize
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useElementSize/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useElementSize/)
 
 A chart or canvas that must fit the box it sits in.
 
@@ -44,5 +44,5 @@ export default function ElementSizeDemo() {
 - The size includes the border.
 - Put the returned `ref` on the element you want to measure.
 
-- [useWindowSize](https://wuuster.github.io/hooklink-demo/useWindowSize/)
-- [useElement](https://wuuster.github.io/hooklink-demo/useElement/)
+- [useWindowSize](https://wuuster.github.io/koiwu/useWindowSize/)
+- [useElement](https://wuuster.github.io/koiwu/useElement/)

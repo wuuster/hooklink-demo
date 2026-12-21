@@ -1,6 +1,6 @@
 # usePersistedState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/usePersistedState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePersistedState/)
 
 Saved state in a place of your choice, such as a test double, an in-memory store or a storage you wrap.
 
@@ -67,5 +67,5 @@ export default function PersistedStateDemo() {
 - The storage needs `getItem`, `setItem` and `removeItem`, and must work without waiting.
 - Declare the storage outside the component, or memoize it.
 
-- [useLocalStorage](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
-- [useSessionStorage](https://wuuster.github.io/hooklink-demo/useSessionStorage/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [useSessionStorage](https://wuuster.github.io/koiwu/useSessionStorage/)

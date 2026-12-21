@@ -1,6 +1,6 @@
 # useTimeout
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useTimeout/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useTimeout/)
 
 Doing something once after a delay, such as hiding a message.
 
@@ -35,5 +35,5 @@ export default function TimeoutDemo() {
 - Pass `null` as the delay to cancel.
 - A new function does not restart the timer; only a new delay does.
 
-- [useInterval](https://wuuster.github.io/hooklink-demo/useInterval/)
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
+- [useInterval](https://wuuster.github.io/koiwu/useInterval/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)

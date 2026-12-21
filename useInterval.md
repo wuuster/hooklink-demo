@@ -1,6 +1,6 @@
 # useInterval
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useInterval/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useInterval/)
 
 Doing something again and again, such as a clock or polling.
 
@@ -38,5 +38,5 @@ export default function IntervalDemo() {
 - Pass `null` as the delay to pause.
 - Pause it while the tab is hidden with `usePageVisibility` if the work is not needed there.
 
-- [useTimeout](https://wuuster.github.io/hooklink-demo/useTimeout/)
-- [usePageVisibility](https://wuuster.github.io/hooklink-demo/usePageVisibility/)
+- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)

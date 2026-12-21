@@ -1,6 +1,6 @@
 # useDataSource
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataSource/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSource/)
 
 The hook everything else starts from. Give it `File` objects and it reads them in a worker, so the page stays responsive on a file of 100 MB or more.
 
@@ -37,6 +37,6 @@ export function UseDataSourceDemo({ data }: { data: UseDataSource }) {
 - Pass `null` or an empty list and nothing starts. Pass new files and the old source is disposed, with the new one reported as `switching`.
 - The file never leaves the browser: nothing is uploaded.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [useDataView](https://wuuster.github.io/hooklink-demo/useDataView/)
-- [FileDrop](https://wuuster.github.io/hooklink-demo/FileDrop/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataView](https://wuuster.github.io/koiwu/useDataView/)
+- [FileDrop](https://wuuster.github.io/koiwu/FileDrop/)

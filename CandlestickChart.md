@@ -1,6 +1,6 @@
 # CandlestickChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/CandlestickChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CandlestickChart/)
 
 Open, high, low, close and volume, one candle for each day, week or month.
 
@@ -31,5 +31,5 @@ export function CandlestickChartDemo() {
 - A candle's open is the earliest row's open and its close the latest row's close in the period, so rows must be in time order.
 - A falling candle is hollow, so up and down differ by shape as well as colour.
 
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
-- [useChartData](https://wuuster.github.io/hooklink-demo/useChartData/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [useChartData](https://wuuster.github.io/koiwu/useChartData/)

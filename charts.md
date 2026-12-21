@@ -1,6 +1,6 @@
 # Charts
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/charts/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/charts/)
 
 Eight charts, a stat card, and a shared view that links them to the table. Drawn as SVG from numbers the worker has already reduced, so a chart of a 100 MB file is as light as a chart of a small one.
 

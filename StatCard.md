@@ -1,6 +1,6 @@
 # StatCard
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/StatCard/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/StatCard/)
 
 One number that matters, with an optional trend beneath it.
 
@@ -33,5 +33,5 @@ export function StatCardDemo({ data }: { data: UseDataSource }) {
 - The number is computed from the matching rows, so with a shared `state` it changes as filters change.
 - Missing values are not drawn as zeroes. A note says how many rows had no value.
 
-- [Sparkline](https://wuuster.github.io/hooklink-demo/Sparkline/)
-- [useDataSummary](https://wuuster.github.io/hooklink-demo/useDataSummary/)
+- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+- [useDataSummary](https://wuuster.github.io/koiwu/useDataSummary/)

@@ -1,6 +1,6 @@
 # useStateMachine
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useStateMachine/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useStateMachine/)
 
 A flow with a few named states, such as idle, loading, success and failed, where some moves must be impossible.
 
@@ -71,5 +71,5 @@ export default function StateMachineDemo() {
 - An event the current state does not handle is ignored, which is the point.
 - The definition is read once. Declare it outside the component, with `as const`.
 
-- [useBoolean](https://wuuster.github.io/hooklink-demo/useBoolean/)
-- [useAsync](https://wuuster.github.io/hooklink-demo/useAsync/)
+- [useBoolean](https://wuuster.github.io/koiwu/useBoolean/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)

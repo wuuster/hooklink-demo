@@ -1,6 +1,6 @@
 # useLocalStorage
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useLocalStorage/)
 
 A choice that should survive a reload and show up in every open tab: a theme, a sidebar width, a dismissed banner.
 
@@ -41,6 +41,6 @@ export default function LocalStorageDemo() {
 - If the browser refuses to save, the change stays in memory until the page closes.
 - Never keep secrets here: any script on the page can read `localStorage`.
 
-- [useSessionStorage](https://wuuster.github.io/hooklink-demo/useSessionStorage/)
-- [usePersistedState](https://wuuster.github.io/hooklink-demo/usePersistedState/)
-- [useCookie](https://wuuster.github.io/hooklink-demo/useCookie/)
+- [useSessionStorage](https://wuuster.github.io/koiwu/useSessionStorage/)
+- [usePersistedState](https://wuuster.github.io/koiwu/usePersistedState/)
+- [useCookie](https://wuuster.github.io/koiwu/useCookie/)

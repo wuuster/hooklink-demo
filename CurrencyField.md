@@ -1,6 +1,6 @@
 # CurrencyField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/CurrencyField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CurrencyField/)
 
 An amount of money. It is held as text such as `"12.50"`, so no cent is lost to rounding.
 
@@ -38,5 +38,5 @@ export function CurrencyFieldDemo() {
 - The decimal places are written in when the field is left: `12.5` becomes `12.50`. Yen has none.
 - Only digits and the separator can be typed, so the value is always one that can be parsed.
 
-- [NumberField](https://wuuster.github.io/hooklink-demo/NumberField/)
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
+- [NumberField](https://wuuster.github.io/koiwu/NumberField/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)

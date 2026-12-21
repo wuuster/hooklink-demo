@@ -1,6 +1,6 @@
 # useDataView
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataView/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataView/)
 
 Rows on demand. Ask for a window (offset and limit) and a query, and get those rows and the total.
 
@@ -33,6 +33,6 @@ export function UseDataViewDemo({ data }: { data: UseDataSource }) {
 - `loading` and `stale` tell you a new answer is on its way, so you can dim the old rows instead of flashing empty.
 - `partial` is true while the file is still being read: the rows come from its beginning only.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [useDataViewState](https://wuuster.github.io/hooklink-demo/useDataViewState/)
-- [useDataSource](https://wuuster.github.io/hooklink-demo/useDataSource/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)

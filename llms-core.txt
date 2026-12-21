@@ -1,0 +1,4402 @@
+# Getting started
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/getting-started/)
+
+Start with one toggle in a React 18 or 19 app. Try the example here before adding it to your project.
+
+## 1. Install the core package
+
+```sh
+npm install @koiwu/react-hooklink@1.2.0
+```
+
+## 2. Add a toggle
+
+Save this as `Details.tsx` and render `<Details />` in your app. In a React Server Components project, add `"use client"` above the imports.
+
+### Details
+
+```tsx
+import { useBoolean } from '@koiwu/react-hooklink';
+
+export default function Details() {
+  const { value: open, toggle } = useBoolean();
+  return (
+    <>
+      <button aria-expanded={open} onClick={toggle}>
+        {open ? 'Hide details' : 'Show details'}
+      </button>
+      {open && <p>Built with Hooklink 1.2</p>}
+    </>
+  );
+}
+```
+
+## 3. Choose the next step
+
+Use Core for your own markup. Add UI to use ready-made controls. Add Data to query files locally, with or without UI.
+
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+- [Form components](https://wuuster.github.io/koiwu/components/)
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Charts](https://wuuster.github.io/koiwu/charts/)
+- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
+
+# Recipes
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/recipes/)
+
+Three editable examples for common interactions. Each one uses the core package alone.
+
+## Filter a directory
+
+Update the text immediately and debounce only the filter. Type “a”, then toggle Active only to hide Alex.
+
+### Directory
+
+```tsx
+import { useState } from 'react';
+import { useDebounce, useBoolean } from '@koiwu/react-hooklink';
+
+export default function Directory() {
+  const [text, setText] = useState('');
+  const query = useDebounce(text, 300);
+  const { value: active, toggle } = useBoolean();
+  const people = ['Kai', 'Ana', 'Rosa', 'Alex'];
+  const matches = people.filter(name =>
+    (!active || name !== 'Alex') &&
+    name.toLowerCase().includes(query.toLowerCase())
+  );
+  return <>
+    <input type="search" aria-label="Filter names"
+      value={text} onChange={e => setText(e.target.value)} />
+    <button aria-pressed={active} onClick={toggle}>Active only</button>
+    <p aria-live="polite">{matches.join(', ') || 'No matches'}</p>
+  </>;
+}
+```
+
+## Save one setting
+
+Watch the city field and send only its value. This example simulates saving in memory. A manual flush still runs with automatic saves disabled.
+
+### Preferences
+
+```tsx
+import { useForm, useWatch, useAutoSave } from '@koiwu/react-hooklink';
+
+export default function Preferences() {
+  const form = useForm({ initialValues: { city: 'Oakland' } });
+  const city = useWatch(form, 'city');
+  const { status, flush } = useAutoSave(city, async (value, signal) => {
+    // Simulate a request. Replace with your API call and pass signal.
+    await new Promise(resolve => setTimeout(resolve, 500));
+    if (signal.aborted) return;
+    console.log('Saved city', value);
+  }, { delay: 700 });
+  return <>
+    <label>City <input {...form.field('city')} /></label>
+    <button onClick={() => void flush()}>Save now</button>
+    <p role="status">{status}</p>
+  </>;
+}
+```
+
+## Dismiss a filter panel
+
+Keep the trigger and panel inside the same outside-click boundary. Press Escape to close the panel.
+
+### Filters
+
+```tsx
+import { useBoolean, useClickOutside, useKeyStroke } from '@koiwu/react-hooklink';
+
+export default function Filters() {
+  const open = useBoolean();
+  const ref = useClickOutside<HTMLDivElement>(open.setFalse);
+  useKeyStroke('esc', open.setFalse);
+  return <div ref={ref}>
+    <button aria-expanded={open.value} onClick={open.toggle}>Filters</button>
+    {open.value && <label><input type="checkbox" /> In stock</label>}
+  </div>;
+}
+```
+
+# Choosing a hook
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/compare/)
+
+Start with the behavior you need. Follow a hook name to test it with a live example.
+
+| When you need to… | Choose | The difference |
+| --- | --- | --- |
+| Wait for typing to stop | useDebounce | Only the settled value moves forward. Useful for search. |
+| Sample continuous motion | useThrottle | Get periodic updates while scroll or pointer events keep arriving. |
+| Display a form value | useWatch | Subscribe to a value without binding an input. |
+| Bind an input and its error | useField | Read one field and get the props that connect it to a control. |
+| Detect unsaved edits | useDirtyState | Compare against a saved baseline. This does not send changes. |
+| Schedule a save | useAutoSave | Provide your own save function and use flush for an explicit save. |
+| Keep a setting across visits | useLocalStorage | Persists locally until removed. Avoid storing sensitive values. |
+| Keep a setting in one tab | useSessionStorage | The session lasts across reloads within the tab. |
+| Catch a missing provider | createStrictContext | Report a configuration error when the provider is absent. |
+| Subscribe to part of a shared value | createSelectableContext | Select a stable slice so unrelated context updates can skip the consumer. |
+| Keep Tab inside a custom modal | useFocusTrap | Contain keyboard focus. Prefer a native modal dialog when practical. |
+| Return focus to the opener | useRestoreFocus | Restore focus when the panel closes. Pair with containment for custom modals. |
+
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Benchmarks](https://wuuster.github.io/koiwu/benchmarks/)
+
+# Benchmarks
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/benchmarks/)
+
+Measure rendering and file processing on this device. Compare those results with build-time bundle sizes.
+
+## JavaScript per import
+
+Each row is a separate production Vite build with React external, minification enabled and gzip level 9. Each includes a small assignment to keep the import. Shared helpers make these numbers non-additive.
+
+| Core export | Gzipped JavaScript |
+| --- | --- |
+| useBoolean | 317 B |
+| useDebounce | 144 B |
+| createSelectableContext | 690 B |
+| useFocusTrap | 1,663 B |
+| useForm | 5,653 B |
+| useAutoSave | 1,038 B |
+| All core exports | 16,093 B |
+
+# Versions & migration
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/versions/)
+
+The live examples use core 1.2.0. Download a tagged README to check the API your project uses.
+
+- [1.2.0](https://wuuster.github.io/koiwu/versions/1.2.0.md)
+- [1.1.0](https://wuuster.github.io/koiwu/versions/1.1.0.md)
+- [1.0.1](https://wuuster.github.io/koiwu/versions/1.0.1.md)
+- [1.0.0](https://wuuster.github.io/koiwu/versions/1.0.0.md)
+
+## Upgrade from 1.0 or 1.1
+
+```sh
+npm install @koiwu/react-hooklink@1.2.0
+```
+
+- Keep your current named imports. Core 1.1 added accessibility hooks and 1.2 added form hooks. Both support React 18 and 19.
+- If you tested an early form preview, remove the `draft` option. Released `useForm` holds values in memory. Choose the fields and storage destination yourself if using `useAutoSave`.
+- UI and Data are optional packages at 0.1.0. Pin those versions if you need the APIs shown here. Recheck imports, styles and bundler support for the worker before upgrading.
+
+- [What's new in 1.2](https://wuuster.github.io/koiwu/whats-new/)
+- [Changelog](https://wuuster.github.io/koiwu/changelog/)
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+
+# What's new in 1.2
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/whats-new/)
+
+Start with the core hooks for your own forms. Add UI for ready-made controls, or combine UI and data for interactive tables and charts.
+
+## The three packages
+
+| Package | Version | What it is for |
+| --- | --- | --- |
+| `@koiwu/react-hooklink` | 1.2.0 | Nine form hooks, including `useForm`, plus the `FormPathError` class. |
+| `@koiwu/react-hooklink-ui` | 0.1.0 | Accessible form components, a data table, and charts. |
+| `@koiwu/react-hooklink-data` | 0.1.0 | An engine that opens CSV, TSV, NDJSON and JSON files of 100 MB or more in a Web Worker. |
+
+Core is stable at 1.2.0. The UI and data packages each start at 0.1.0 and their APIs may change. Install only the packages your app uses.
+
+## Install for your use case
+
+For hooks and custom form markup in a React 18 or 19 project, install core.
+
+```tsx
+npm install @koiwu/react-hooklink
+```
+
+For prebuilt fields, add UI and import the forms stylesheet once in your app.
+
+```tsx
+npm install @koiwu/react-hooklink-ui
+```
+
+```tsx
+import { Combobox } from '@koiwu/react-hooklink-ui/forms';
+import '@koiwu/react-hooklink-ui/forms.css';
+```
+
+For tables and charts, add `@koiwu/react-hooklink-data` alongside core and UI. The chart and table guides show the imports for each.
+
+## Form hooks
+
+Use `useForm` for values, validation and submission. Put `useField` in a child component to subscribe to a single typed path such as `address.city`. For schema validation, pass a Standard Schema library such as Zod, Valibot or ArkType.
+
+- `useForm`, `useField`, `useFieldArray`, `useWatch` and `useFormState`
+- `useValidation`, `useDirtyState`, `useAutoSave` and `useMultiStepForm`, which work without a form
+- `FormPathError`, for paths that would write somewhere unsafe
+
+Form state stays in memory. Hooklink 1.2 does not persist drafts automatically. For autosave, choose which fields to send, pass them to `useAutoSave` and supply your own save function.
+
+## Accessibility testing
+
+The components are checked with axe (including colour contrast and target size) in Chromium, Firefox and WebKit, in light and dark, and with automated keyboard tests. That is not a claim of conformance: automated checks find only some problems, and the page they sit in decides the rest.
+
+## Where to go next
+
+- [Form components](https://wuuster.github.io/koiwu/components/)
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Charts](https://wuuster.github.io/koiwu/charts/)
+- [Dashboard](https://wuuster.github.io/koiwu/dashboard/)
+- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
+- [Changelog](https://wuuster.github.io/koiwu/changelog/)
+
+# Changelog
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/changelog/)
+
+Every release of the core package since the first, newest first, with the packages that joined it in 1.2.
+
+# Debounce a search input in React
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/debounce-search-input/)
+
+Keep the input immediate and delay only the work that follows it.
+
+### CitySearch
+
+```tsx
+import { useState } from 'react';
+import { useDebounce } from '@koiwu/react-hooklink';
+
+const cities = ['Accra', 'Boston', 'Cairo', 'Denver', 'Lagos', 'Lima'];
+
+export function CitySearch() {
+  const [text, setText] = useState('');
+  const query = useDebounce(text, 300);
+  const found = cities.filter((city) => city.toLowerCase().includes(query.toLowerCase()));
+
+  return (
+    <>
+      <label>
+        Search cities
+        <input type="search" value={text} onChange={(event) => setText(event.target.value)} />
+      </label>
+      <ul>
+        {found.map((city) => (
+          <li key={city}>{city}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+```
+
+The input holds `text`, so it never lags. The list reads `query`, which changes 300 ms after the last keystroke. Pass a primitive or memoized value: a new object on every render never settles.
+
+To check what is typed against a server, use useValidation instead: it also aborts the old request and never shows an old answer.
+
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+
+# Validate a React form with Zod
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/validate-form-zod/)
+
+Give useForm a schema. It accepts anything that follows Standard Schema, so Zod needs no adapter.
+
+```sh
+npm install @koiwu/react-hooklink zod
+```
+
+```tsx
+import { useForm } from '@koiwu/react-hooklink';
+import { z } from 'zod';
+
+const schema = z.object({
+  email: z.email('Enter an email address'),
+  name: z.string().min(2, 'Use at least 2 characters'),
+});
+
+export function SignUp() {
+  const form = useForm({
+    initialValues: { email: '', name: '' },
+    schema,
+    onSubmit: (values) => console.log(values),
+  });
+
+  return (
+    <form {...form.formProps}>
+      <label>
+        Name
+        <input {...form.field('name')} />
+      </label>
+      <p {...form.errorProps('name')}>{form.errors.name}</p>
+      <label>
+        Email
+        <input type="email" {...form.field('email')} />
+      </label>
+      <p {...form.errorProps('email')}>{form.errors.email}</p>
+      <button type="submit">Sign up</button>
+    </form>
+  );
+}
+```
+
+Spread `form.formProps` on the form. `form.field` ties each input to its message with `aria-describedby`, and a submit that fails focuses the first invalid field. `onSubmit` receives the schema output type.
+
+- [Hooklink forms or React Hook Form?](https://wuuster.github.io/koiwu/vs-react-hook-form/)
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+
+# Developer tools: the inspector
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/inspector/)
+
+Hooks that hold a value can report it. Nothing is collected until something calls `inspector.enable()`.
+
+`inspector.entries()` lists each one’s `hook`, `label` and `value`. It only reports: values are copies, so nothing done to them reaches your app.
+
+While it is on, those copies hold whatever your hooks do, cookies and saved data included, so call `enable()` only in development.
+
+```tsx
+import { useBoolean } from '@koiwu/react-hooklink';
+
+export function Menu() {
+  const open = useBoolean(false, { label: 'menu open' });
+
+  return <button onClick={open.toggle}>{open.value ? 'Close' : 'Menu'}</button>;
+}
+```
+
+`inspector` and `InspectEntry` may change in any release.
+
+# Contribute to Hooklink
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/contribute/)
+
+Bug reports, docs fixes and ideas are welcome.
+
+- [Report a bug](https://github.com/wuuster/koiwu/issues/new?template=bug.yml)
+- [Fix or flag a docs page](https://github.com/wuuster/koiwu/issues/new?template=docs.yml)
+- [Suggest a feature](https://github.com/wuuster/koiwu/issues/new?template=feature.yml)
+- [Read the contributing guide](https://github.com/wuuster/koiwu/blob/master/CONTRIBUTING.md) for setup, tests and how the docs are built
+
+## What is next
+
+1.3 puts docs for coding agents inside each package. 1.4 and 1.5 look at serving those docs to agents over MCP. Plans can change.
+
+# Hooklink forms or React Hook Form?
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/vs-react-hook-form/)
+
+React Hook Form is mature, widely used and has a large ecosystem. If it already serves your app, keep it.
+
+## Choose React Hook Form when
+
+- You want a long track record, many examples and answers, and integrations from UI libraries.
+- You prefer uncontrolled inputs registered on the DOM as the default.
+- Your project already depends on it: switching forms libraries rarely pays for itself.
+
+## Consider useForm when
+
+- You already use Hooklink hooks and want forms from the same package.
+- You want to pass a Standard Schema, such as Zod, straight to the hook.
+- You want error messages tied to inputs and focus on the first invalid field without wiring it yourself.
+
+- [Validate a React form with Zod](https://wuuster.github.io/koiwu/validate-form-zod/)
+- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+
+# Hooklink DataTable or TanStack Table?
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/vs-tanstack-table/)
+
+TanStack Table is a mature headless table library: it manages the logic and you write every element.
+
+## Choose TanStack Table when
+
+- You need your own markup and design from the ground up.
+- You need features such as grouping or expanding rows that a ready-made table may not offer.
+- You use it across more than one framework.
+
+## Consider the Hooklink DataTable when
+
+- You want a working table with plain CSS you can edit.
+- The data is a large local file that should be read and sorted in a Web Worker.
+- Totals must be exact decimals.
+
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Open a large CSV in the browser](https://wuuster.github.io/koiwu/open-large-csv/)
+
+# useBoolean
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useBoolean/)
+
+Open and closed, on and off, shown and hidden: any two-state value, such as a menu, a dialog or a checkbox.
+
+Since 0.1.0
+
+A true/false value. Returns `value`, `setValue`, `setTrue`, `setFalse` and `toggle`.
+
+## API
+
+```ts
+function useBoolean(initialValue?: boolean | (() => boolean), options?: HookOptions): {
+    value: boolean;
+    setValue: Dispatch<SetStateAction<boolean>>;
+    setTrue: () => void;
+    setFalse: () => void;
+    toggle: () => void;
+};
+```
+
+```ts
+interface HookOptions {
+    /** A name for this value in developer tools. */
+    label?: string;
+}
+```
+
+## Example
+
+```tsx
+import { useBoolean } from '@koiwu/react-hooklink';
+
+export default function BooleanDemo() {
+  const active = useBoolean(true);
+
+  return (
+    <>
+      <button className="switch" role="switch" aria-label="Toggle value"
+        aria-checked={active.value} onClick={active.toggle}>
+        <span>{active.value ? 'ON' : 'OFF'}</span>
+      </button>
+      <output>value <span>=</span> <b>{String(active.value)}</b></output>
+    </>
+  );
+}
+```
+
+- The start can be `true`, `false` or a function that returns one.
+- For more than two states, `useStateMachine` keeps impossible moves out.
+
+- [useResettableState](https://wuuster.github.io/koiwu/useResettableState/)
+- [useStateMachine](https://wuuster.github.io/koiwu/useStateMachine/)
+
+# useObjectState
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useObjectState/)
+
+A group of related fields that change on their own, such as a filter panel or a settings form that does not need validation.
+
+Since 0.1.0
+
+State for a plain object. Updates are merged in, one level deep. Returns `[state, update, reset]`.
+
+## API
+
+```ts
+function useObjectState<T extends object>(initialValue: T | (() => T), options?: HookOptions): readonly [T, (changes: ObjectUpdate<T>) => void, () => void];
+```
+
+```ts
+interface HookOptions {
+    /** A name for this value in developer tools. */
+    label?: string;
+}
+
+type ObjectUpdate<T> = Partial<T> | ((current: T) => Partial<T>);
+```
+
+## Example
+
+```tsx
+import { useObjectState } from '@koiwu/react-hooklink';
+
+export default function ObjectStateDemo() {
+  const [user, updateUser, resetUser] = useObjectState({ name: 'Koi', age: 30 });
+
+  return (
+    <>
+      <input
+        aria-label="name"
+        placeholder="Name"
+        value={user.name}
+        onChange={(e) => updateUser({ name: e.target.value })}
+      />
+      <button onClick={() => updateUser((u) => ({ age: u.age + 1 }))}>Birthday</button>
+      <button onClick={resetUser}>Reset</button>
+      <p>{JSON.stringify(user)}</p>
+    </>
+  );
+}
+```
+
+- Updates merge one level deep. A nested object is replaced, not merged, so spread it yourself.
+- For validation, touched state and submit handling, use `useForm` instead.
+
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useResettableState](https://wuuster.github.io/koiwu/useResettableState/)
+
+# useArray
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useArray/)
+
+A list the user adds to and removes from, such as tags or a to-do list.
+
+Since 0.1.0
+
+State for a list. Returns `items`, `setItems`, `push`, `updateAt`, `removeAt`, `clear` and `reset`.
+
+## API
+
+```ts
+function useArray<T>(initialValue?: T[] | (() => T[]), options?: HookOptions): {
+    items: T[];
+    setItems: Dispatch<SetStateAction<T[]>>;
+    push: (...added: T[]) => void;
+    updateAt: (index: number, item: T) => void;
+    removeAt: (index: number) => void;
+    clear: () => void;
+    reset: () => void;
+};
+```
+
+```ts
+interface HookOptions {
+    /** A name for this value in developer tools. */
+    label?: string;
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useArray } from '@koiwu/react-hooklink';
+
+export default function ArrayDemo() {
+  const list = useArray(['apples', 'bread']);
+  const [text, setText] = useState('');
+
+  return (
+    <>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!text) return;
+          list.push(text);
+          setText('');
+        }}
+      >
+        <input
+          aria-label="new item"
+          placeholder="New item"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+        <button>Add</button>
+      </form>
+      <ul>
+        {list.items.map((item, i) => (
+          <li key={i}>
+            {item}{' '}
+            <button onClick={() => list.updateAt(i, item.toUpperCase())}>Shout</button>
+            <button onClick={() => list.removeAt(i)}>Remove</button>
+          </li>
+        ))}
+      </ul>
+      <button onClick={list.clear}>Clear</button>
+      <button onClick={list.reset}>Reset</button>
+    </>
+  );
+}
+```
+
+- `updateAt` and `removeAt` take an index, so keep your own ids if rows can be reordered.
+- For a list of form fields with messages that follow their rows, use `useFieldArray`.
+
+- [useFieldArray](https://wuuster.github.io/koiwu/useFieldArray/)
+- [useObjectState](https://wuuster.github.io/koiwu/useObjectState/)
+
+# useStateRef
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useStateRef/)
+
+A handler or timer that must read the value you just set, before React has rendered again.
+
+Since 0.1.0
+
+Like `useState`, plus a read-only ref that has the new value as soon as you set it. Returns `[state, setState, ref]`.
+
+## API
+
+```ts
+function useStateRef<T>(initialValue: T | (() => T), options?: HookOptions): StateRef<T>;
+```
+
+```ts
+interface HookOptions {
+    /** A name for this value in developer tools. */
+    label?: string;
+}
+
+type StateRef<T> = readonly [T, (action: SetStateAction<T>) => void, {
+    readonly current: T;
+}];
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useStateRef } from '@koiwu/react-hooklink';
+
+export default function StateRefDemo() {
+  const [count, setCount, countRef] = useStateRef(0);
+  const [log, setLog] = useState('Not clicked yet.');
+
+  return (
+    <>
+      <button
+        onClick={() => {
+          setCount(countRef.current + 1);
+          // The ref is already new. `count` still holds the value from this render.
+          setLog(`Ref is ${countRef.current}, this render still says ${count}.`);
+        }}
+      >
+        Count: {count}
+      </button>
+      <p>{log}</p>
+    </>
+  );
+}
+```
+
+- `ref.current` is read-only: set the value through `setState`.
+- Reading the ref during render is not what it is for; read the state there.
+
+- [useEventCallback](https://wuuster.github.io/koiwu/useEventCallback/)
+- [usePrevious](https://wuuster.github.io/koiwu/usePrevious/)
+
+# useResettableState
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useResettableState/)
+
+A value with a way back to where it started, such as a filter with a "Clear" button.
+
+Since 0.1.0
+
+Like `useState`, plus a way back. Returns `[value, setValue, reset]`.
+
+## API
+
+```ts
+function useResettableState<T>(initialValue: T | (() => T), options?: HookOptions): readonly [T, (action: SetStateAction<T>) => void, () => void];
+```
+
+```ts
+interface HookOptions {
+    /** A name for this value in developer tools. */
+    label?: string;
+}
+```
+
+## Example
+
+```tsx
+import { useResettableState } from '@koiwu/react-hooklink';
+
+export default function ResettableStateDemo() {
+  const [size, setSize, resetSize] = useResettableState(18);
+
+  return (
+    <>
+      <button onClick={() => setSize((s) => s + 2)}>Bigger</button>
+      <button onClick={() => setSize((s) => s - 2)}>Smaller</button>
+      <button onClick={resetSize}>Reset</button>
+      <p style={{ fontSize: size }}>Size: {size}px</p>
+    </>
+  );
+}
+```
+
+- `reset` returns to the initial value the hook was first given.
+- For a whole form, `form.reset()` clears values, messages and touched state together.
+
+- [useObjectState](https://wuuster.github.io/koiwu/useObjectState/)
+- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
+
+# usePrevious
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePrevious/)
+
+Comparing a value with the one before it: a number that went up or down, a tab that changed.
+
+Since 0.1.0
+
+The value from before the latest change, or `undefined` before any change. Pass a primitive or memoized value.
+
+## API
+
+```ts
+function usePrevious<T>(value: T): T | undefined;
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { usePrevious } from '@koiwu/react-hooklink';
+
+export default function PreviousDemo() {
+  const [count, setCount] = useState(0);
+  const before = usePrevious(count);
+
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>Add one</button>
+      <button onClick={() => setCount(count + 10)}>Add ten</button>
+      <p>Now: {count}. Before: {before ?? 'nothing yet'}.</p>
+    </>
+  );
+}
+```
+
+- It is `undefined` until the value has changed once.
+- Pass a primitive or a memoized value, or every render looks like a change.
+
+- [useStateRef](https://wuuster.github.io/koiwu/useStateRef/)
+- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
+
+# useGlobalState
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useGlobalState/)
+
+A small value several distant components share, with no provider to set up: a theme, a signed-in name, a cart count.
+
+Since 0.1.0
+
+Like `useState`, shared by every component that uses the same key. The first initial value to reach the screen wins, so give each key one initial value and one type. The value lasts until the page reloads.
+
+## API
+
+```ts
+function useGlobalState<T>(key: string, initialValue: T | (() => T)): readonly [T, (action: SetStateAction<T>) => void];
+```
+
+## Example
+
+```tsx
+import { useGlobalState } from '@koiwu/react-hooklink';
+
+function CartButton() {
+  const [, setCart] = useGlobalState('cart', 0);
+  return <button onClick={() => setCart((n) => n + 1)}>Add to cart</button>;
+}
+
+function CartBadge() {
+  const [cart] = useGlobalState('cart', 0);
+  return <p>Items in cart: {cart}</p>;
+}
+
+export default function GlobalStateDemo() {
+  return (
+    <>
+      <CartButton />
+      <CartBadge />
+    </>
+  );
+}
+```
+
+- The first initial value to reach the screen wins, so give each key one initial value and one type.
+- It lasts until the page reloads. To keep it, use `useLocalStorage`.
+
+- [useDerivedState](https://wuuster.github.io/koiwu/useDerivedState/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
+
+# useDerivedState
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDerivedState/)
+
+A component that needs only part of a global value, such as a count of the items in a cart, and should render only when that part changes.
+
+Since 0.1.0
+
+Reads something computed from a `useGlobalState` value and re-renders only when that result changes. Returns `[result, setValue]`, where `setValue` replaces the whole value. If the selector builds a new object or array, pass a fourth argument that says when two results are equal.
+
+## API
+
+```ts
+function useDerivedState<E, R>(key: string, initialValue: [], selector: (value: E[]) => R, isEqual?: (previous: R, next: R) => boolean): readonly [R, (action: SetStateAction<E[]>) => void];
+function useDerivedState<T, R>(key: string, initialValue: T | (() => T), selector: (value: T) => R, isEqual?: (previous: R, next: R) => boolean): readonly [R, (action: SetStateAction<T>) => void];
+```
+
+## Example
+
+```tsx
+import { useEffect, useRef } from 'react';
+import { useDerivedState, useGlobalState } from '@koiwu/react-hooklink';
+
+function useRenderStamp() {
+  const ref = useRef<HTMLElement>(null);
+  const renders = useRef(0);
+  useEffect(() => {
+    renders.current++;
+    if (ref.current) ref.current.textContent = `Renders: ${renders.current}`;
+  });
+  return ref;
+}
+
+function AddFruit() {
+  // Selects nothing, so changing the basket never renders this button again.
+  const [, setBasket] = useDerivedState('basket', [], (_items: string[]) => null);
+  const stamp = useRenderStamp();
+
+  return (
+    <div className="row">
+      <button onClick={() => setBasket((items) => [...items, 'fig'])}>Add a fig</button>
+      <button onClick={() => setBasket([])}>Empty</button> <small ref={stamp} />
+    </div>
+  );
+}
+
+function BasketLight() {
+  // Renders only when the basket turns empty or stops being empty.
+  const [hasItems] = useDerivedState('basket', [], (items: string[]) => items.length > 0);
+  const stamp = useRenderStamp();
+
+  return (
+    <p>
+      Basket: {hasItems ? 'has items' : 'empty'} <small ref={stamp} />
+    </p>
+  );
+}
+
+function BasketCount() {
+  const [items] = useGlobalState<string[]>('basket', []);
+  const stamp = useRenderStamp();
+
+  return (
+    <p>
+      Items: {items.length} <small ref={stamp} />
+    </p>
+  );
+}
+
+export default function DerivedStateDemo() {
+  return (
+    <>
+      <AddFruit />
+      <BasketLight />
+      <BasketCount />
+    </>
+  );
+}
+```
+
+- If the selector builds a new object or array, pass the fourth argument that says when two results are equal.
+
+- [useGlobalState](https://wuuster.github.io/koiwu/useGlobalState/)
+- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
+
+# useStateMachine
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useStateMachine/)
+
+A flow with a few named states, such as idle, loading, success and failed, where some moves must be impossible.
+
+Since 0.1.0
+
+State that changes only along the transitions you list. Returns `state`, `send`, `can` and `reset`. An event the current state does not handle is ignored. The definition is read once; if you declare it outside the component, add `as const`.
+
+## API
+
+```ts
+function useStateMachine<const T extends States<T>>(definition: {
+    readonly initial: keyof T & string;
+    readonly states: T;
+}, options?: HookOptions): StateMachine<T>;
+```
+
+```ts
+type States<T> = Record<keyof T, Partial<Record<string, keyof T & string>>>;
+
+interface HookOptions {
+    /** A name for this value in developer tools. */
+    label?: string;
+}
+
+interface StateMachine<T> {
+    state: keyof T & string;
+    /** Moves on, if the current state handles `event`. Otherwise does nothing. */
+    send: (event: EventName<T>) => void;
+    /** Whether the current state handles `event`. */
+    can: (event: EventName<T>) => boolean;
+    /** Returns to the initial state. */
+    reset: () => void;
+}
+
+type EventName<T> = {
+    [K in keyof T]: keyof T[K] & string;
+}[keyof T];
+```
+
+## Example
+
+```tsx
+import { useStateMachine } from '@koiwu/react-hooklink';
+
+const player = {
+  initial: 'stopped',
+  states: {
+    stopped: { play: 'playing' },
+    playing: { pause: 'paused', stop: 'stopped' },
+    paused: { play: 'playing', stop: 'stopped' },
+  },
+} as const;
+
+export default function StateMachineDemo() {
+  const { state, send, can } = useStateMachine(player);
+
+  return (
+    <>
+      <button onClick={() => send('play')} disabled={!can('play')}>Play</button>
+      <button onClick={() => send('pause')} disabled={!can('pause')}>Pause</button>
+      <button onClick={() => send('stop')} disabled={!can('stop')}>Stop</button>
+      <p>State: {state}</p>
+    </>
+  );
+}
+```
+
+- An event the current state does not handle is ignored, which is the point.
+- The definition is read once. Declare it outside the component, with `as const`.
+
+- [useBoolean](https://wuuster.github.io/koiwu/useBoolean/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+
+# useLocalStorage
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useLocalStorage/)
+
+A choice that should survive a reload and show up in every open tab: a theme, a sidebar width, a dismissed banner.
+
+Since 0.1.0
+
+Like `useState`, saved in `localStorage` as JSON and kept in step across components and tabs. Returns `[value, setValue, remove]`. The initial value is used when nothing is saved or the saved text is not valid JSON. The shape of saved data is not checked. If the browser refuses a save or a removal, the change stays in memory until something newer is saved, and is lost when the page closes. A refused removal only hides the value on this page: it is still saved in the browser and comes back after a reload, so do not take a cleared screen as proof that something was deleted.
+
+Values come back as JSON leaves them: a `Date` returns as a string, and a `Map` or `Set` as an empty object.
+
+## API
+
+```ts
+function useLocalStorage<T>(key: string, initialValue: T): StoredState<T>;
+```
+
+```ts
+type StoredState<T> = readonly [T, (action: SetStateAction<T>) => void, () => void];
+```
+
+## Example
+
+```tsx
+import { useLocalStorage } from '@koiwu/react-hooklink';
+
+export default function LocalStorageDemo() {
+  const [visits, setVisits, forgetVisits] = useLocalStorage('hooklink-tour-visits', 0);
+
+  return (
+    <>
+      <button onClick={() => setVisits((n) => n + 1)}>Saved count: {visits}</button>
+      <button onClick={forgetVisits}>Forget</button>
+    </>
+  );
+}
+```
+
+- Values are saved as JSON, and their shape is not checked when read back.
+- If the browser refuses to save, the change stays in memory until the page closes.
+- Never keep secrets here: any script on the page can read `localStorage`.
+
+- [useSessionStorage](https://wuuster.github.io/koiwu/useSessionStorage/)
+- [usePersistedState](https://wuuster.github.io/koiwu/usePersistedState/)
+- [useCookie](https://wuuster.github.io/koiwu/useCookie/)
+
+# useSessionStorage
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useSessionStorage/)
+
+The same as `useLocalStorage`, for a value that should be forgotten when the tab closes.
+
+Since 1.0.0
+
+Like `useLocalStorage`, but the value lasts only as long as the browser tab.
+
+## API
+
+```ts
+function useSessionStorage<T>(key: string, initialValue: T): StoredState<T>;
+```
+
+```ts
+type StoredState<T> = readonly [T, (action: SetStateAction<T>) => void, () => void];
+```
+
+## Example
+
+```tsx
+import { useSessionStorage } from '@koiwu/react-hooklink';
+
+export default function SessionStorageDemo() {
+  const [step, setStep, forgetStep] = useSessionStorage('hooklink-docs-step', 1);
+
+  return (
+    <>
+      <button onClick={() => setStep((s) => s + 1)}>Next step</button>
+      <button onClick={forgetStep}>Start over</button>
+      <p>Step {step}</p>
+    </>
+  );
+}
+```
+
+- Each tab has its own copy, so tabs do not stay in step.
+
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [usePersistedState](https://wuuster.github.io/koiwu/usePersistedState/)
+
+# usePersistedState
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePersistedState/)
+
+Saved state in a place of your choice, such as a test double, an in-memory store or a storage you wrap.
+
+Since 1.0.0
+
+Like `useLocalStorage`, with a storage of your choice: anything with `getItem`, `setItem` and `removeItem` that works without waiting. Declare it outside the component, or keep it in `useMemo` if it depends on props. A new key or a new storage starts from the initial value passed with it. `window.localStorage` and `window.sessionStorage` passed in are treated as the very ones `useLocalStorage` and `useSessionStorage` use. Keep the provider, and an initial value that is an object, outside the component: written inline, each render makes a new one, so until something is saved the value is a new object on every render.
+
+## API
+
+```ts
+function usePersistedState<T>(key: string, initialValue: T, options?: PersistedStateOptions): StoredState<T>;
+```
+
+```ts
+interface PersistedStateOptions {
+    /**
+     * Where to keep the value. Defaults to `localStorage`. Declare your own
+     * provider outside the component, so it stays the same object.
+     */
+    storage?: StorageProvider;
+}
+
+/** Anywhere text can be kept by key. `localStorage` and `sessionStorage` fit. */
+interface StorageProvider {
+    getItem(key: string): string | null;
+    setItem(key: string, value: string): void;
+    removeItem(key: string): void;
+}
+
+type StoredState<T> = readonly [T, (action: SetStateAction<T>) => void, () => void];
+```
+
+## Example
+
+```tsx
+import { usePersistedState, type StorageProvider } from '@koiwu/react-hooklink';
+
+/** Any object with these three methods works. This one lives in memory. */
+const memory = new Map<string, string>();
+const memoryStorage: StorageProvider = {
+  getItem: (key) => memory.get(key) ?? null,
+  setItem: (key, value) => void memory.set(key, value),
+  removeItem: (key) => void memory.delete(key),
+};
+
+export default function PersistedStateDemo() {
+  const [draft, setDraft, discard] = usePersistedState('draft', '', { storage: memoryStorage });
+
+  return (
+    <>
+      <input
+        aria-label="draft"
+        placeholder="Write a draft"
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+      />
+      <button onClick={discard}>Discard</button>
+      <p>Saved: {draft || '(nothing)'}</p>
+    </>
+  );
+}
+```
+
+- The storage needs `getItem`, `setItem` and `removeItem`, and must work without waiting.
+- Declare the storage outside the component, or memoize it.
+
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [useSessionStorage](https://wuuster.github.io/koiwu/useSessionStorage/)
+
+# useURLState
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useURLState/)
+
+A view the user may want to share or bookmark: a selected tab, a search term, a page number.
+
+Since 1.0.0
+
+State kept in a query parameter such as `?tab=billing`, so it can be shared as a link. Returns `[value, setValue, remove]`. Values are strings. Pass `{ push: true }` to make each change a history entry. Changes a router makes itself show up on its next render.
+
+## API
+
+```ts
+function useURLState(key: string, initialValue?: string, options?: URLStateOptions): readonly [string, (action: SetStateAction<string>) => void, () => void];
+```
+
+```ts
+interface URLStateOptions {
+    /** Add a history entry for each change, so Back undoes it. */
+    push?: boolean;
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useURLState } from '@koiwu/react-hooklink';
+
+export default function URLStateDemo() {
+  const [plan, setPlan, removePlan] = useURLState('plan', 'free');
+  const [address, setAddress] = useState('');
+
+  return (
+    <>
+      <button onClick={() => setPlan('free')} aria-pressed={plan === 'free'}>Free</button>
+      <button onClick={() => setPlan('pro')} aria-pressed={plan === 'pro'}>Pro</button>
+      <button onClick={removePlan}>Remove</button>
+      <p>Plan: {plan}</p>
+      <button onClick={() => setAddress(window.location.search || '(no query)')}>Read the address</button>
+      <p>{address}</p>
+    </>
+  );
+}
+```
+
+- Values are strings, so parse numbers and lists yourself.
+- Pass `{ push: true }` so each change is a history entry and Back undoes it.
+
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+
+# useCookie
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useCookie/)
+
+A small value the server also needs to read, such as a language choice.
+
+Since 0.1.0
+
+Reads, sets and removes a cookie. Returns `[value, set, remove]`. Options for `set` are `maxAge` (seconds), `path`, `domain`, `sameSite` and `secure`. To remove a cookie, pass the same `path` and `domain` you set it with.
+
+Changes made through the hook update every component using it. `HttpOnly` cookies are invisible to JavaScript, so this is not for auth tokens.
+
+Where cookies are blocked, the value stays `undefined`. Setting or removing throws if the name, path, domain or `sameSite` contains `;` or a control character, or the name contains `=`. Setting also throws on a `maxAge` that cannot be written as whole seconds, such as `NaN` or `Infinity`; a fraction is rounded down.
+
+## API
+
+```ts
+function useCookie(name: string, serverValue?: string): readonly [
+    string | undefined,
+    (value: string, options?: CookieOptions) => void,
+    (options?: CookieOptions) => void
+];
+```
+
+```ts
+interface CookieOptions {
+    /** Lifetime in seconds, rounded down. Without it the cookie ends with the browser session. */
+    maxAge?: number;
+    /** Defaults to `/`. */
+    path?: string;
+    domain?: string;
+    /** Defaults to `Lax`. `None` also turns `secure` on. */
+    sameSite?: 'Strict' | 'Lax' | 'None';
+    /** Send over HTTPS only. */
+    secure?: boolean;
+}
+```
+
+## Example
+
+```tsx
+import { useCookie } from '@koiwu/react-hooklink';
+
+function LanguageControls({ language, choose, clear }: {
+  language?: string;
+  choose: (language: string) => void;
+  clear: () => void;
+}) {
+  return (
+    <>
+      <button onClick={() => choose('en')}>English</button>
+      <button onClick={() => choose('fr')}>French</button>
+      <button onClick={clear}>Clear</button>
+      <p aria-live="polite">Language: {language ?? 'not set'}</p>
+    </>
+  );
+}
+
+export default function CookieDemo() {
+  const [language, setLanguage, removeLanguage] = useCookie('hooklink-tour-language');
+
+  return (
+    <>
+      <LanguageControls
+        language={language}
+        choose={value => setLanguage(value, { maxAge: 86400 })}
+        clear={() => removeLanguage()}
+      />
+    </>
+  );
+}
+```
+
+- `HttpOnly` cookies are invisible to JavaScript, so this is not for sign-in tokens.
+- To remove a cookie, pass the same `path` and `domain` it was set with.
+- It refuses a name, path or domain that would add attributes of its own.
+
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [useURLState](https://wuuster.github.io/koiwu/useURLState/)
+
+# useDebounce
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDebounce/)
+
+Waiting for typing to stop before searching or saving.
+
+Since 0.1.0
+
+Returns a value once it has stopped changing for the given time. Pass a primitive or memoized value: a new object on every render never settles.
+
+## API
+
+```ts
+function useDebounce<T>(value: T, delay: number): T;
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useDebounce } from '@koiwu/react-hooklink';
+
+export default function DebounceDemo() {
+  const [text, setText] = useState('');
+  const settled = useDebounce(text, 300);
+
+  return (
+    <>
+      <input
+        aria-label="debounce"
+        placeholder="Type here"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <p>Settled value: {settled || '(empty)'}</p>
+    </>
+  );
+}
+```
+
+- Pass a primitive or memoized value: a new object on every render never settles.
+- To limit how often something changes instead of waiting for quiet, use `useThrottle`.
+
+- [useThrottle](https://wuuster.github.io/koiwu/useThrottle/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
+
+# useThrottle
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useThrottle/)
+
+A value that changes very fast, such as a scroll position or a slider, where you want updates now and then, not only at the end.
+
+Since 1.0.0
+
+Follows a value, but changes at most once per interval. The latest value always arrives. Pass a primitive or memoized value.
+
+## API
+
+```ts
+function useThrottle<T>(value: T, interval: number): T;
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useThrottle } from '@koiwu/react-hooklink';
+
+export default function ThrottleDemo() {
+  const [value, setValue] = useState(20);
+  const slow = useThrottle(value, 500);
+
+  return (
+    <>
+      <input
+        type="range"
+        aria-label="value"
+        value={value}
+        onChange={(e) => setValue(Number(e.target.value))}
+      />
+      <p>Now: {value}</p>
+      <p>Throttled: {slow}</p>
+    </>
+  );
+}
+```
+
+- The latest value always arrives, even if it falls between two intervals.
+
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useScroll](https://wuuster.github.io/koiwu/useScroll/)
+
+# useTimeout
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useTimeout/)
+
+Doing something once after a delay, such as hiding a message.
+
+Since 0.1.0
+
+Runs a function once after a delay. Pass `null` to cancel. A new function does not restart the timer.
+
+## API
+
+```ts
+function useTimeout(callback: () => void, delay: number | null): void;
+```
+
+## Example
+
+```tsx
+import { useBoolean, useTimeout } from '@koiwu/react-hooklink';
+
+export default function TimeoutDemo() {
+  const toast = useBoolean();
+  useTimeout(toast.setFalse, toast.value ? 2000 : null);
+
+  return (
+    <>
+      <button onClick={toast.setTrue}>Save</button>
+      <p>{toast.value ? 'Saved!' : 'Nothing to show.'}</p>
+    </>
+  );
+}
+```
+
+- Pass `null` as the delay to cancel.
+- A new function does not restart the timer; only a new delay does.
+
+- [useInterval](https://wuuster.github.io/koiwu/useInterval/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+
+# useInterval
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useInterval/)
+
+Doing something again and again, such as a clock or polling.
+
+Since 0.1.0
+
+Runs a function repeatedly. Pass `null` to pause.
+
+## API
+
+```ts
+function useInterval(callback: () => void, delay: number | null): void;
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useBoolean, useInterval } from '@koiwu/react-hooklink';
+
+export default function IntervalDemo() {
+  const [seconds, setSeconds] = useState(0);
+  const running = useBoolean(true);
+  useInterval(() => setSeconds((s) => s + 1), running.value ? 1000 : null);
+
+  return (
+    <>
+      <button onClick={running.toggle}>{running.value ? 'Pause' : 'Resume'}</button>
+      <button onClick={() => setSeconds(0)}>Reset</button>
+      <p>{seconds} seconds</p>
+    </>
+  );
+}
+```
+
+- Pass `null` as the delay to pause.
+- Pause it while the tab is hidden with `usePageVisibility` if the work is not needed there.
+
+- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
+
+# useEventCallback
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useEventCallback/)
+
+A handler you pass to an effect or a child that must keep its identity yet read the latest props and state.
+
+Since 0.1.0
+
+A function that keeps the same identity but always sees the latest values. Call it from event handlers and effects, not during render.
+
+## API
+
+```ts
+function useEventCallback<Args extends unknown[], Result>(callback: (...args: Args) => Result): (...args: Args) => Result;
+```
+
+## Example
+
+```tsx
+import { memo, useEffect, useRef, useState } from 'react';
+import { useEventCallback } from '@koiwu/react-hooklink';
+
+const SendButton = memo(function SendButton({ onSend }: { onSend: () => void }) {
+  // Counts the different `onSend` functions received. It should stay at 1.
+  const seen = useRef(new Set<() => void>());
+  const label = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    seen.current.add(onSend);
+    if (label.current) label.current.textContent = String(seen.current.size);
+  }, [onSend]);
+
+  return (
+    <>
+      <button onClick={onSend}>Send</button>
+      <p>
+        Different functions this button has received: <span ref={label} />
+      </p>
+    </>
+  );
+});
+
+export default function EventCallbackDemo() {
+  const [text, setText] = useState('');
+  const [sent, setSent] = useState('');
+  const send = useEventCallback(() => setSent(text));
+
+  return (
+    <>
+      <input
+        aria-label="message"
+        placeholder="Message"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <SendButton onSend={send} />
+      <p>Last sent: {sent || '(nothing)'}</p>
+    </>
+  );
+}
+```
+
+- Call it from event handlers and effects, not during render.
+
+- [useStateRef](https://wuuster.github.io/koiwu/useStateRef/)
+- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
+
+# useElement
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useElement/)
+
+You need the DOM node itself in state, so a hook or an effect runs when it appears.
+
+Since 0.1.0
+
+A callback ref that keeps the DOM node in state, so your component knows when the node appears. Use it wherever another hook asks for an element.
+
+## API
+
+```ts
+function useElement<T extends Element = HTMLElement>(): readonly [
+    T | null,
+    (node: T | null) => void
+];
+```
+
+## Example
+
+```tsx
+import { useEffect } from 'react';
+import { useBoolean, useElement } from '@koiwu/react-hooklink';
+
+export default function ElementDemo() {
+  const editing = useBoolean();
+  const [input, inputRef] = useElement<HTMLInputElement>();
+
+  useEffect(() => input?.focus(), [input]);
+
+  return (
+    <>
+      {editing.value ? (
+        <>
+          <input aria-label="rename" ref={inputRef} />
+          <button onClick={editing.setFalse}>Done</button>
+        </>
+      ) : (
+        <button onClick={editing.setTrue}>Rename</button>
+      )}
+    </>
+  );
+}
+```
+
+- It is a callback ref: pass it as the `ref` of an element.
+- A `null` node means "not there yet", and hooks that take an element wait for it.
+
+- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
+- [useElementSize](https://wuuster.github.io/koiwu/useElementSize/)
+- [useClickOutside](https://wuuster.github.io/koiwu/useClickOutside/)
+
+# useElementSize
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useElementSize/)
+
+A chart or canvas that must fit the box it sits in.
+
+Since 1.0.0
+
+The size of an element, border included. Returns `ref`, `width` and `height`.
+
+## API
+
+```ts
+function useElementSize<T extends Element = HTMLElement>(): Size & {
+    ref: (node: T | null) => void;
+};
+```
+
+```ts
+interface Size {
+    width: number;
+    height: number;
+}
+```
+
+## Example
+
+```tsx
+import { useElementSize } from '@koiwu/react-hooklink';
+
+export default function ElementSizeDemo() {
+  const { ref, width, height } = useElementSize<HTMLDivElement>();
+
+  return (
+    <>
+      <div ref={ref} className="pad resizable">
+        {Math.round(width)} × {Math.round(height)}
+      </div>
+    </>
+  );
+}
+```
+
+- The size includes the border.
+- Put the returned `ref` on the element you want to measure.
+
+- [useWindowSize](https://wuuster.github.io/koiwu/useWindowSize/)
+- [useElement](https://wuuster.github.io/koiwu/useElement/)
+
+# useWindowSize
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useWindowSize/)
+
+Choosing between layouts in code, or sizing something to the whole window.
+
+Since 1.0.0
+
+The size of the window. Returns `width` and `height`.
+
+## API
+
+```ts
+function useWindowSize(): Size;
+```
+
+```ts
+interface Size {
+    width: number;
+    height: number;
+}
+```
+
+## Example
+
+```tsx
+import { useWindowSize } from '@koiwu/react-hooklink';
+
+export default function WindowSizeDemo() {
+  const { width, height } = useWindowSize();
+
+  return (
+    <>
+      <p>Width: {width}px</p>
+      <p>Height: {height}px</p>
+    </>
+  );
+}
+```
+
+- Prefer CSS media queries for layout; use this when the size itself changes what you render.
+
+- [useElementSize](https://wuuster.github.io/koiwu/useElementSize/)
+- [useMediaQuery](https://wuuster.github.io/koiwu/useMediaQuery/)
+
+# useEventListener
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useEventListener/)
+
+Listening to `window`, `document` or an element without writing the add and remove yourself.
+
+Since 0.1.0
+
+Adds an event listener and removes it for you. Leave the target out to listen on `window`, or pass an element from `useElement`. A `null` target means "not there yet". A fourth argument takes the usual `addEventListener` options, `signal` included.
+
+## API
+
+```ts
+function useEventListener<K extends keyof WindowEventMap>(type: K, handler: (event: WindowEventMap[K]) => void, target?: Window | null, options?: AddEventListenerOptions): void;
+function useEventListener<K extends keyof DocumentEventMap>(type: K, handler: (event: DocumentEventMap[K]) => void, target: Document | null, options?: AddEventListenerOptions): void;
+function useEventListener<K extends keyof HTMLElementEventMap>(type: K, handler: (event: HTMLElementEventMap[K]) => void, target: HTMLElement | null, options?: AddEventListenerOptions): void;
+function useEventListener(type: string, handler: (event: Event) => void, target: EventTarget | null | undefined, options?: AddEventListenerOptions): void;
+```
+
+## Example
+
+```tsx
+import { useEffect, useState } from 'react';
+import { useElement, useEventListener } from '@koiwu/react-hooklink';
+
+export default function EventListenerDemo() {
+  const [width, setWidth] = useState<number>();
+  useEffect(() => setWidth(window.innerWidth), []);
+  useEventListener('resize', () => setWidth(window.innerWidth));
+
+  const [pad, padRef] = useElement<HTMLDivElement>();
+  const [point, setPoint] = useState('Move over the box.');
+  useEventListener(
+    'pointermove',
+    (e) => setPoint(`${Math.round(e.offsetX)}, ${Math.round(e.offsetY)}`),
+    pad,
+  );
+
+  return (
+    <>
+      <p>Window width: {width ?? '…'}px</p>
+      <div ref={padRef} className="pad">
+        {point}
+      </div>
+    </>
+  );
+}
+```
+
+- Leave the target out to listen on `window`.
+- The `signal` option of `addEventListener` is supported.
+
+- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
+- [useElement](https://wuuster.github.io/koiwu/useElement/)
+
+# useClickOutside
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useClickOutside/)
+
+Closing a menu, popover or dropdown when the user presses elsewhere.
+
+Since 0.1.0
+
+Calls a function when the user presses outside an element. Put the returned ref on that element, and include the button that opens a menu inside it. Content rendered through a portal counts as outside.
+
+## API
+
+```ts
+function useClickOutside<T extends Element = HTMLElement>(handler: (event: PointerEvent) => void): (node: T | null) => void;
+```
+
+## Example
+
+```tsx
+import { useBoolean, useClickOutside } from '@koiwu/react-hooklink';
+
+export default function ClickOutsideDemo() {
+  const menu = useBoolean();
+  const ref = useClickOutside<HTMLDivElement>(menu.setFalse);
+
+  return (
+    <>
+      <div ref={ref} className="menu">
+        <button onClick={menu.toggle}>Menu</button>
+        {menu.value && (
+          <ul>
+            <li>Profile</li>
+            <li>Settings</li>
+          </ul>
+        )}
+      </div>
+    </>
+  );
+}
+```
+
+- Include the button that opens it inside the same element, or the opening press closes it again.
+- Content rendered through a portal counts as outside.
+
+- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+
+# useKeyStroke
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useKeyStroke/)
+
+Keyboard shortcuts such as `Esc` to close, `/` to search or `mod+s` to save.
+
+Since 0.1.0
+
+Calls a function when a key or combination is pressed, such as `'esc'`, `'ctrl+k'` or `['mod+s', '?']`. `mod` means Ctrl or Cmd. Options are `target`, `preventDefault` and `ignoreInputs`.
+
+## API
+
+```ts
+function useKeyStroke(keys: string | readonly string[], handler: (event: KeyboardEvent) => void, { target, preventDefault, ignoreInputs }?: KeyStrokeOptions): void;
+```
+
+```ts
+interface KeyStrokeOptions {
+    /** Where to listen. Defaults to `window`; `null` turns the shortcut off. */
+    target?: EventTarget | null;
+    /** Stop the browser's own action, such as Ctrl+S opening "Save page". */
+    preventDefault?: boolean;
+    /** Do nothing while the user is typing in a text field. */
+    ignoreInputs?: boolean;
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useKeyStroke } from '@koiwu/react-hooklink';
+
+export default function KeyStrokeDemo() {
+  const [last, setLast] = useState('none yet');
+  useKeyStroke('mod+k', () => setLast('Ctrl/Cmd + K'), { preventDefault: true });
+  useKeyStroke('?', () => setLast('?'), { ignoreInputs: true });
+  useKeyStroke('esc', () => setLast('Escape'));
+
+  return (
+    <>
+      <p>Last shortcut: {last}</p>
+      <input aria-label="shortcut test" placeholder="Type ? here" />
+    </>
+  );
+}
+```
+
+- `mod` is Ctrl on Windows and Linux and Cmd on a Mac.
+- Use `ignoreInputs` so typing a letter in a field does not trigger a shortcut.
+
+- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
+- [useClickOutside](https://wuuster.github.io/koiwu/useClickOutside/)
+
+# useScroll
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useScroll/)
+
+Showing a "back to top" button, a progress bar or a sticky header that reacts to scrolling.
+
+Since 0.1.0
+
+The scroll position of the page, or of an element. Updates at most every 100 ms; change that with the second argument.
+
+## API
+
+```ts
+function useScroll(target?: Element | null, throttleMs?: number): ScrollPosition;
+```
+
+```ts
+interface ScrollPosition {
+    x: number;
+    y: number;
+}
+```
+
+## Example
+
+```tsx
+import { useElement, useScroll } from '@koiwu/react-hooklink';
+
+export default function ScrollDemo() {
+  const page = useScroll();
+  const [panel, panelRef] = useElement<HTMLDivElement>();
+  const inside = useScroll(panel);
+
+  return (
+    <>
+      <p>
+        Page: {Math.round(page.y)}px. Box: {Math.round(inside.y)}px.
+      </p>
+      <div ref={panelRef} className="pad scroller" role="region" aria-label="Scrolling box" tabIndex={0}>
+        {Array.from({ length: 20 }, (_, i) => (
+          <div key={i}>Row {i + 1}</div>
+        ))}
+      </div>
+    </>
+  );
+}
+```
+
+- It updates at most every 100 ms by default; change that with the second argument.
+
+- [useThrottle](https://wuuster.github.io/koiwu/useThrottle/)
+- [useIntersectionObserver](https://wuuster.github.io/koiwu/useIntersectionObserver/)
+
+# useIntersectionObserver
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useIntersectionObserver/)
+
+Lazy loading, "load more" at the end of a list, or knowing which section is on screen.
+
+Since 1.0.0
+
+Whether an element is in view. Returns `ref`, `isIntersecting` and the latest `entry`. Options are `root`, `rootMargin` and `threshold`.
+
+## API
+
+```ts
+function useIntersectionObserver<T extends Element = HTMLElement>(options?: IntersectionOptions): {
+    ref: (node: T | null) => void;
+    isIntersecting: boolean;
+    entry: IntersectionObserverEntry | undefined;
+};
+```
+
+```ts
+interface IntersectionOptions {
+    /** The scrolling box to measure against. The screen by default. */
+    root?: Element | Document | null;
+    rootMargin?: string;
+    threshold?: number | number[];
+}
+```
+
+## Example
+
+```tsx
+import { useElement, useIntersectionObserver } from '@koiwu/react-hooklink';
+
+export default function IntersectionObserverDemo() {
+  const [box, boxRef] = useElement<HTMLDivElement>();
+  const { ref, isIntersecting } = useIntersectionObserver<HTMLDivElement>({ root: box, threshold: 0.6 });
+
+  return (
+    <>
+      <p>Marked row: {isIntersecting ? 'in view' : 'out of view'}</p>
+      <div ref={boxRef} className="pad scroller" role="region" aria-label="Rows to scroll" tabIndex={0}>
+        {Array.from({ length: 16 }, (_, i) =>
+          i === 11 ? (
+            <div key={i} ref={ref} className="marked">The marked row</div>
+          ) : (
+            <div key={i}>Row {i + 1}</div>
+          ),
+        )}
+      </div>
+    </>
+  );
+}
+```
+
+- Set `rootMargin` to start a moment before the element is really visible.
+
+- [useScroll](https://wuuster.github.io/koiwu/useScroll/)
+- [useElement](https://wuuster.github.io/koiwu/useElement/)
+
+# useMediaQuery
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useMediaQuery/)
+
+Reading any CSS media query in JavaScript, such as a dark preference or a narrow screen.
+
+Since 0.1.0
+
+Whether a CSS media query matches. The optional second argument is the answer to use during server rendering.
+
+## API
+
+```ts
+function useMediaQuery(query: string, serverValue?: boolean): boolean;
+```
+
+## Example
+
+```tsx
+import { useMediaQuery } from '@koiwu/react-hooklink';
+
+export default function MediaQueryDemo() {
+  const wide = useMediaQuery('(min-width: 768px)');
+  const dark = useMediaQuery('(prefers-color-scheme: dark)');
+
+  return (
+    <>
+      <p>Screen: {wide ? 'wide' : 'narrow'}</p>
+      <p>Theme: {dark ? 'dark' : 'light'}</p>
+    </>
+  );
+}
+```
+
+- The second argument is the answer used during server rendering.
+- For layout, plain CSS media queries are better; use this when the answer changes what you render.
+
+- [useReducedMotion](https://wuuster.github.io/koiwu/useReducedMotion/)
+- [useWindowSize](https://wuuster.github.io/koiwu/useWindowSize/)
+
+# useClipboard
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useClipboard/)
+
+A "Copy" button for a code sample, a link or an invite code.
+
+Since 1.0.0
+
+Copies text. Returns `copy`, `copied` (true for two seconds by default) and `error`, which describe the latest copy. Browsers allow this only on secure pages, usually in response to a click.
+
+## API
+
+```ts
+function useClipboard(resetAfter?: number): {
+    copy: (text: string) => Promise<boolean>;
+    copied: boolean;
+    error: unknown;
+};
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useClipboard } from '@koiwu/react-hooklink';
+
+export default function ClipboardDemo() {
+  const { copy, copied, error } = useClipboard();
+  const [text, setText] = useState('Hello from Hooklink');
+
+  return (
+    <>
+      <input aria-label="text to copy" value={text} onChange={(e) => setText(e.target.value)} />
+      <button onClick={() => copy(text)}>{copied ? 'Copied' : 'Copy'}</button>
+      {Boolean(error) && <p className="error">This browser did not allow copying.</p>}
+    </>
+  );
+}
+```
+
+- Browsers allow this only on secure pages, usually in response to a click.
+- `copied` turns back to `false` after two seconds by default; announce it for screen readers with `useAnnouncer`.
+
+- [useAnnouncer](https://wuuster.github.io/koiwu/useAnnouncer/)
+- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+
+# useIdle
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useIdle/)
+
+Signing someone out after inactivity, or pausing a slideshow.
+
+Since 1.0.0
+
+`true` once the user has done nothing for the given time (one minute by default).
+
+## API
+
+```ts
+function useIdle(timeout?: number): boolean;
+```
+
+## Example
+
+```tsx
+import { useIdle } from '@koiwu/react-hooklink';
+
+export default function IdleDemo() {
+  const idle = useIdle(3000);
+
+  return (
+    <>
+      <p>{idle ? 'You are idle.' : 'You are active.'}</p>
+    </>
+  );
+}
+```
+
+- The default is one minute; pass another time to change it.
+
+- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
+- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+
+# useOnlineStatus
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useOnlineStatus/)
+
+Showing an "offline" notice, or holding back requests until the browser is back online.
+
+Since 1.0.0
+
+Whether the browser believes it is online. `true` can still mean the network leads nowhere.
+
+## API
+
+```ts
+function useOnlineStatus(serverValue?: boolean): boolean;
+```
+
+## Example
+
+```tsx
+import { useOnlineStatus } from '@koiwu/react-hooklink';
+
+export default function OnlineStatusDemo() {
+  const online = useOnlineStatus();
+
+  return (
+    <>
+      <p>{online ? 'You are online.' : 'You are offline.'}</p>
+    </>
+  );
+}
+```
+
+- `true` can still mean the network leads nowhere; treat it as a hint, not proof.
+
+- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+
+# usePageVisibility
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePageVisibility/)
+
+Pausing animation, polling or video while the tab is hidden.
+
+Since 1.0.0
+
+`false` while the tab is hidden, for example to pause work.
+
+## API
+
+```ts
+function usePageVisibility(serverValue?: boolean): boolean;
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useInterval, usePageVisibility } from '@koiwu/react-hooklink';
+
+export default function PageVisibilityDemo() {
+  const visible = usePageVisibility();
+  const [seconds, setSeconds] = useState(0);
+  useInterval(() => setSeconds((s) => s + 1), visible ? 1000 : null);
+
+  return (
+    <>
+      <p>Seconds watched: {seconds}</p>
+    </>
+  );
+}
+```
+
+- It is `false` while the tab is hidden, for example to pause work.
+
+- [useInterval](https://wuuster.github.io/koiwu/useInterval/)
+- [useIdle](https://wuuster.github.io/koiwu/useIdle/)
+
+# useReducedMotion
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useReducedMotion/)
+
+Turning off or shortening animation for people who asked their system for less motion.
+
+Since 1.1.0
+
+`true` when the user has asked their system for less motion (`prefers-reduced-motion: reduce`). On the server it returns its argument, which is `true` by default: the page starts calm, and a visitor with no preference sees motion begin once it loads.
+
+## API
+
+```ts
+function useReducedMotion(serverValue?: boolean): boolean;
+```
+
+## Example
+
+```tsx
+import { useElement, useReducedMotion } from '@koiwu/react-hooklink';
+
+export default function ReducedMotionDemo() {
+  const reduced = useReducedMotion();
+  const [box, boxRef] = useElement<HTMLDivElement>();
+
+  const scrollTo = (top: number) => box?.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+
+  return (
+    <>
+      <p>
+        Reduced motion: <b>{reduced ? 'on, so it jumps' : 'off, so it glides'}</b>
+      </p>
+      <button onClick={() => scrollTo(box?.scrollHeight ?? 0)}>Go to the end</button>
+      <button onClick={() => scrollTo(0)}>Back to the start</button>
+      <div ref={boxRef} className="pad scroller" role="region" aria-label="Rows to scroll" tabIndex={0}>
+        {Array.from({ length: 30 }, (_, i) => (
+          <div key={i}>Row {i + 1}</div>
+        ))}
+      </div>
+    </>
+  );
+}
+```
+
+- It is `true` on the server, so a page starts calm and a visitor with no preference sees motion begin once it loads.
+- CSS can do the same with `@media (prefers-reduced-motion)`; use the hook when JavaScript runs the motion.
+
+- [useMediaQuery](https://wuuster.github.io/koiwu/useMediaQuery/)
+- [useScrollLock](https://wuuster.github.io/koiwu/useScrollLock/)
+
+# useScrollLock
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useScrollLock/)
+
+Stopping the page scrolling behind a modal or a full-screen menu.
+
+Since 1.1.0
+
+Stops the page scrolling while `locked` is `true` (the default), and keeps it from jumping sideways when the scrollbar goes. Scrolling inside the modal still works. Locks can overlap, and the page unlocks when the last one lets go. It does not support vertical writing modes, and has not been checked on iOS Safari, which handles page scrolling differently.
+
+## API
+
+```ts
+function useScrollLock(locked?: boolean): void;
+```
+
+## Example
+
+```tsx
+import { useBoolean, useScrollLock } from '@koiwu/react-hooklink';
+
+export default function ScrollLockDemo() {
+  const locked = useBoolean();
+  useScrollLock(locked.value);
+
+  return (
+    <>
+      <button aria-pressed={locked.value} onClick={locked.toggle}>
+        Lock page scrolling
+      </button>
+      <p>Page scrolling is {locked.value ? 'locked' : 'free'}.</p>
+      <div className="pad scroller" role="region" aria-label="Rows to scroll" tabIndex={0}>
+        {Array.from({ length: 20 }, (_, i) => (
+          <div key={i}>Row {i + 1}</div>
+        ))}
+      </div>
+    </>
+  );
+}
+```
+
+- Locks can overlap, and the page unlocks when the last one lets go.
+- It has not been checked on iOS Safari, which handles page scrolling differently, and it does not support vertical writing modes.
+
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)
+- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+
+# useRestoreFocus
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useRestoreFocus/)
+
+Putting focus back on the button that opened a dialog, menu or drawer when it closes.
+
+Since 1.1.0
+
+Returns focus to where it was when `active` turned on, once it turns off or the component unmounts, if that element is still on the page. The element is the one the user pressed or that had focus as `active` turned on: a press counts first, because Safari does not focus a button when it is clicked, and that only works if the hook is already mounted when the press happens. Pass `returnTo` when neither is right, such as for a menu opened with a shortcut. `preventScroll` stops the browser scrolling to the element, and `keepMovedFocus` leaves focus alone when the user has already moved it somewhere visible.
+
+## API
+
+```ts
+function useRestoreFocus(active?: boolean, options?: RestoreFocusOptions): void;
+```
+
+```ts
+interface RestoreFocusOptions {
+    /** Do not scroll the page when focus returns. */
+    preventScroll?: boolean;
+    /** Return focus here, whatever had it. For when the opener is not the focused element. */
+    returnTo?: HTMLElement | null;
+    /**
+     * Leave focus alone if the user already moved it somewhere else that is
+     * still on the page, for example by clicking another field to close a menu.
+     */
+    keepMovedFocus?: boolean;
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useBoolean, useEventListener, useKeyStroke, useRestoreFocus } from '@koiwu/react-hooklink';
+
+export default function RestoreFocusDemo() {
+  const open = useBoolean();
+  const [focused, setFocused] = useState('nothing yet');
+  useRestoreFocus(open.value);
+  useKeyStroke('esc', open.setFalse);
+  useEventListener('focusin', (event) => {
+    const element = event.target as HTMLElement;
+    setFocused(element.getAttribute('aria-label') ?? element.textContent ?? element.tagName);
+  });
+
+  return (
+    <>
+      <button onClick={open.setTrue}>Rename</button>
+      {open.value && (
+        <div role="dialog" aria-label="Rename" className="popover">
+          <input aria-label="New name" autoFocus />
+          <button onClick={open.setFalse}>Done</button>
+        </div>
+      )}
+      <p>Focus is on: {focused}</p>
+    </>
+  );
+}
+```
+
+- A press counts first, because Safari does not focus a button when it is clicked, so the hook must already be mounted when the press happens.
+- Pass `returnTo` when neither the pressed nor the focused element is the right place.
+
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)
+
+# useFocusTrap
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFocusTrap/)
+
+A custom modal or drawer where Tab must not leave. Prefer a native `<dialog>` when you can: it does this for you.
+
+Since 1.1.0
+
+Keeps Tab and Shift+Tab inside an element while `active` is `true`. Put the returned ref on the container. Focus moves in when it turns on, unless it is already inside (an `autoFocus` field stays focused), and goes back when it turns off. Set `initialFocus` to `'container'` or `false` to start somewhere else, `restoreFocus: false` to leave focus where it ends up, and `returnTo` to name where it goes back to.
+
+It copes with radio groups (only buttons with the same, non-empty `name` are a group), with the focused element being removed or disabled (focus moves to its neighbour), and with traps inside traps: only the newest one acts. Content that a modal opens into another part of the page, such as a select menu, counts as outside unless you mark it `data-hooklink-keep` or name it with `keep`. It does not enter shadow DOM or cross-origin frames, and it treats a positive `tabindex` as `0`. It does not close anything on Escape: use `useKeyStroke`.
+
+## API
+
+```ts
+function useFocusTrap<T extends HTMLElement = HTMLElement>(active?: boolean, { initialFocus, restoreFocus, returnTo, keep }?: FocusTrapOptions): (node: T | null) => void;
+```
+
+```ts
+interface FocusTrapOptions {
+    /**
+     * Where focus goes when the trap turns on: the first element Tab stops on
+     * (the default), the container itself, or nowhere (`false`). Focus that is
+     * already inside, such as an `autoFocus` element, is left where it is.
+     */
+    initialFocus?: 'first' | 'container' | false;
+    /** Return focus to where it was when the trap turns off. On by default. */
+    restoreFocus?: boolean;
+    /** Return focus here instead. See `useRestoreFocus`. */
+    returnTo?: HTMLElement | null;
+    /**
+     * A CSS selector for elements outside the container that still count as
+     * inside, such as a menu rendered into `body`. Anything marked
+     * `data-hooklink-keep` always does.
+     */
+    keep?: string;
+}
+```
+
+## Example
+
+```tsx
+import { useCallback, useId } from 'react';
+import { useBoolean, useFocusTrap, useInert, useKeyStroke, useScrollLock } from '@koiwu/react-hooklink';
+
+export default function FocusTrapDemo() {
+  const open = useBoolean();
+  const title = useId();
+  useScrollLock(open.value);
+  useKeyStroke('esc', open.setFalse);
+  const trap = useFocusTrap<HTMLDivElement>(open.value);
+  const inert = useInert<HTMLDivElement>(open.value);
+  const ref = useCallback(
+    (node: HTMLDivElement | null) => {
+      trap(node);
+      inert(node);
+    },
+    [trap, inert],
+  );
+
+  return (
+    <>
+      <button onClick={open.setTrue}>Delete file</button>
+      {open.value && (
+        <div ref={ref} className="backdrop">
+          <div role="dialog" aria-modal="true" aria-labelledby={title} className="modal">
+            <h2 id={title}>Delete this file?</h2>
+            <p>This cannot be undone.</p>
+            <div className="row">
+              <button onClick={open.setFalse}>Cancel</button>
+              <button className="danger" onClick={open.setFalse}>
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+```
+
+- Focus moves in when it turns on, unless it is already inside, so an `autoFocus` field stays focused.
+- It adds no ARIA of its own: label the dialog and set `aria-modal` yourself.
+- Content portaled out of the container counts as outside.
+
+- [useInert](https://wuuster.github.io/koiwu/useInert/)
+- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+- [useScrollLock](https://wuuster.github.io/koiwu/useScrollLock/)
+
+# useInert
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useInert/)
+
+Making the page behind a modal unreachable by pointer, keyboard and screen reader.
+
+Since 1.1.0
+
+Makes everything outside an element unreachable by pointer, keyboard and screen reader while `active` is `true`, using the browser's `inert` attribute. Put the returned ref on the modal. Only the content beside it is touched, never what it sits inside.
+
+Elements added behind the modal while it is open are made inert too. A pop-up that the modal opens into another part of the page, such as a menu, needs `data-hooklink-keep` or the `keep` option (a CSS selector) to stay usable; `observe: false` turns the watching off. Live regions made by `useAnnouncer` are always left alone. In a browser without `inert` this does nothing, so pair it with `useFocusTrap`.
+
+## API
+
+```ts
+function useInert<T extends HTMLElement = HTMLElement>(active?: boolean, { keep, observe }?: InertOptions): (node: T | null) => void;
+```
+
+```ts
+interface InertOptions {
+    /**
+     * A CSS selector for elements to leave alone, such as a pop-up rendered into
+     * `body` from inside the modal. Anything marked `data-hooklink-keep`, and the
+     * live regions made by `useAnnouncer`, are always left alone.
+     */
+    keep?: string;
+    /**
+     * Also make elements that are added behind the container later inert. On by
+     * default. Turn it off only if you cannot mark the pop-ups your modal opens.
+     */
+    observe?: boolean;
+}
+```
+
+## Example
+
+```tsx
+import { useId } from 'react';
+import { useBoolean, useInert, useKeyStroke, useRestoreFocus } from '@koiwu/react-hooklink';
+
+export default function InertDemo() {
+  const open = useBoolean();
+  const title = useId();
+  const ref = useInert<HTMLDivElement>(open.value);
+  useRestoreFocus(open.value);
+  useKeyStroke('esc', open.setFalse);
+
+  return (
+    <>
+      <button onClick={open.setTrue}>Open the panel</button>
+      {open.value && (
+        <div ref={ref} className="backdrop">
+          <div role="dialog" aria-modal="true" aria-labelledby={title} className="modal">
+            <h2 id={title}>Notifications</h2>
+            <p>You have no new notifications.</p>
+            <div className="row">
+              <button autoFocus onClick={open.setFalse}>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+```
+
+- Only the content beside the modal is touched, never what it sits inside.
+- A pop-up that the modal opens elsewhere on the page needs `data-hooklink-keep`, or the `keep` option.
+- It uses the browser's `inert` attribute; in a browser without it, pair it with `useFocusTrap`.
+
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+- [useAnnouncer](https://wuuster.github.io/koiwu/useAnnouncer/)
+
+# useAnnouncer
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAnnouncer/)
+
+Telling screen reader users about a change that moves no focus: "3 results", "Saved", "Item removed".
+
+Since 1.1.0
+
+Tells screen readers that something changed, such as "3 results" or "Saved", without moving focus. It returns a function that takes the message and, if it cannot wait, `'assertive'`. Messages that arrive close together are all added to the page, in order, and one sent twice is added twice, so a screen reader is offered each of them. What it speaks, and how, is up to the screen reader and its settings. Call it from an event handler or an ordinary effect. A message sent from a `useLayoutEffect` in a component below the hook is lost when React's `<Activity>` shows hidden content again, because that effect runs before the hook's own.
+
+The hidden regions it speaks through are added to the page when the component mounts, so they exist before the first message. Inside a modal, the rest of the page is out of reach of a screen reader: pass the element as `container` (for a native `<dialog>`, the dialog itself), and give that element child elements, not only text. It does nothing on the server.
+
+## API
+
+```ts
+function useAnnouncer({ container }?: AnnouncerOptions): (message: string, priority?: Priority) => void;
+```
+
+```ts
+interface AnnouncerOptions {
+    /**
+     * Where to put the live regions. The page's `body` by default. Inside a modal
+     * (a native `<dialog>` opened with `showModal()`, or a page made inert), the
+     * rest of the page is out of reach of a screen reader, so pass the modal
+     * element here. It should have other elements inside it, not only text, which
+     * React replaces whole.
+     */
+    container?: HTMLElement | null;
+}
+
+type Priority = 'polite' | 'assertive';
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useAnnouncer } from '@koiwu/react-hooklink';
+
+export default function AnnouncerDemo() {
+  const announce = useAnnouncer();
+  const [message, setMessage] = useState('3 results');
+  const [sent, setSent] = useState('nothing yet');
+
+  const send = (priority?: 'assertive') => {
+    announce(message, priority);
+    setSent(`${message} (${priority ?? 'polite'})`);
+  };
+
+  return (
+    <>
+      <input aria-label="Message" value={message} onChange={(e) => setMessage(e.target.value)} />
+      <button onClick={() => send()}>Announce</button>
+      <button onClick={() => send('assertive')}>Announce as alert</button>
+      <p>Sent: {sent}</p>
+    </>
+  );
+}
+```
+
+- Inside a native `<dialog>` or an inert page, pass the dialog as `container` so announcements stay reachable.
+- Messages that arrive close together are all kept, in order; what is spoken is up to the screen reader.
+- Call it from an event handler or effect, not during render.
+
+- [useClipboard](https://wuuster.github.io/koiwu/useClipboard/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)
+
+# useRovingTabIndex
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useRovingTabIndex/)
+
+A toolbar, tab list or menu: one Tab stop, with the arrow keys moving between the items.
+
+Since 1.1.0
+
+One Tab stop for a group, with the arrow keys moving between its items: a toolbar, a tab list or a menu. Spread `getContainerProps()` on the element around the items and `getItemProps(index)` on each item. It returns those two, and `activeIndex` and `setActiveIndex`.
+
+Options are `orientation` (`'horizontal'` by default, `'vertical'` or `'both'`), `loop` (on), `initialIndex` and `skipDisabled`. Home and End jump to the ends, and in a right-to-left page the horizontal arrows swap. A native `disabled` item, and one that is hidden (with `hidden`, `inert` or CSS such as `display: none`), is always skipped. An item marked `aria-disabled="true"` stays reachable, as a menu needs, unless you set `skipDisabled`, as a toolbar usually wants. The arrow keys are left alone inside text fields, selects and editable elements. The active item is tracked by its index: if it is removed, disabled or hidden, the next usable one takes over, so one item always stays tabbable. Give items the indices you pass to `getItemProps`, and keep them in the order they appear.
+
+## API
+
+```ts
+function useRovingTabIndex<T extends HTMLElement = HTMLElement>({ orientation, loop, initialIndex, skipDisabled, }?: RovingTabIndexOptions): RovingTabIndex<T>;
+```
+
+```ts
+interface RovingTabIndexOptions {
+    /** Which arrow keys move between items. Defaults to `'horizontal'`. */
+    orientation?: 'horizontal' | 'vertical' | 'both';
+    /** Go from the last item back to the first, and the reverse. On by default. */
+    loop?: boolean;
+    /** The item that Tab lands on first. Defaults to `0`. */
+    initialIndex?: number;
+    /**
+     * Also skip items marked `aria-disabled="true"`. Off by default, because a
+     * menu keeps them in reach so they can be read, while a toolbar usually skips
+     * them. An item with the native `disabled` attribute is always skipped.
+     */
+    skipDisabled?: boolean;
+}
+
+interface RovingTabIndex<T extends HTMLElement> {
+    /** The index of the item that Tab lands on. */
+    activeIndex: number;
+    /** Make another item the one Tab lands on. Does not move focus. */
+    setActiveIndex: (index: number) => void;
+    /** Props for the element around the items. */
+    getContainerProps: () => {
+        ref: (node: T | null) => void;
+        onKeyDown: (event: KeyboardEvent$1<HTMLElement>) => void;
+        'data-roving-container': '';
+    };
+    /** Props for the item at `index`. */
+    getItemProps: (index: number) => {
+        tabIndex: 0 | -1;
+        'data-roving-item': number;
+        onFocus: () => void;
+    };
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useRovingTabIndex } from '@koiwu/react-hooklink';
+
+export default function RovingTabIndexDemo() {
+  const [skip, setSkip] = useState(false);
+  const { getContainerProps, getItemProps, activeIndex } = useRovingTabIndex<HTMLDivElement>({ skipDisabled: skip });
+  const [pressed, setPressed] = useState('nothing yet');
+
+  return (
+    <>
+      <div role="toolbar" aria-label="Text formatting" className="row" {...getContainerProps()}>
+        <button {...getItemProps(0)} onClick={() => setPressed('Bold')}>
+          Bold
+        </button>
+        <button {...getItemProps(1)} onClick={() => setPressed('Italic')}>
+          Italic
+        </button>
+        <button {...getItemProps(2)} aria-disabled="true">
+          Underline
+        </button>
+        <button {...getItemProps(3)} disabled>
+          Strike
+        </button>
+        <button {...getItemProps(4)} onClick={() => setPressed('Link')}>
+          Link
+        </button>
+      </div>
+      <label>
+        <input type="checkbox" checked={skip} onChange={(e) => setSkip(e.target.checked)} /> Skip Underline
+        (aria-disabled)
+      </label>
+      <p>
+        Tab stop: item {activeIndex}. Pressed: {pressed}.
+      </p>
+    </>
+  );
+}
+```
+
+- Natively `disabled` items are always skipped. `aria-disabled` items stay focusable unless you set `skipDisabled`.
+- In a right-to-left page the horizontal arrows swap.
+- It returns prop getters, a new shape for this library: spread `getContainerProps()` and `getItemProps(index)`.
+
+- [useFocusVisible](https://wuuster.github.io/koiwu/useFocusVisible/)
+- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
+
+# useFocusVisible
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFocusVisible/)
+
+Showing a hint or drawing your own ring only when the browser would show a focus indicator.
+
+Since 1.1.0
+
+Whether the browser would show a focus indicator on an element right now, for what CSS `:focus-visible` cannot do, such as showing a hint or drawing your own ring. Put the returned `ref` on the element. It reads the browser's own answer when the element gains focus and when a key is pressed, so a click on a button gives `false`, a text field `true`, and a key press while the button has focus `true`. If the browser cannot evaluate `:focus-visible`, it returns `true`. Only the element itself counts, not what is inside it.
+
+## API
+
+```ts
+function useFocusVisible<T extends HTMLElement = HTMLElement>(): {
+    ref: (node: T | null) => void;
+    focusVisible: boolean;
+};
+```
+
+## Example
+
+```tsx
+import { useFocusVisible } from '@koiwu/react-hooklink';
+
+export default function FocusVisibleDemo() {
+  const { ref: buttonRef, focusVisible: buttonRing } = useFocusVisible<HTMLButtonElement>();
+  const { ref: fieldRef, focusVisible: fieldRing } = useFocusVisible<HTMLInputElement>();
+
+  return (
+    <>
+      <button ref={buttonRef}>{buttonRing ? 'Save (press Enter)' : 'Save'}</button>
+      <input ref={fieldRef} aria-label="Name" placeholder="Name" />
+      <p>
+        Button ring: {buttonRing ? 'shown' : 'hidden'}. Field ring: {fieldRing ? 'shown' : 'hidden'}.
+      </p>
+    </>
+  );
+}
+```
+
+- It reads the browser's own answer, so a click on a button gives `false` and a text field gives `true`.
+- When the browser cannot tell, it answers `true`: in doubt, show the ring.
+
+- [useRovingTabIndex](https://wuuster.github.io/koiwu/useRovingTabIndex/)
+- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+
+# useForm
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useForm/)
+
+A form with validation and a submit, where you keep your own markup. It keeps state outside React, so typing in one field renders only the component that reads it.
+
+Since 1.2.0
+
+Takes the initial values and, if you like, a schema, checks for single fields and an `onSubmit`. `form.field(path)` gives the props for an input: `name`, `id`, `value`, `onChange` (it takes an event or a value), `onBlur`, a `ref` (so a failed submit can focus the first invalid field in page order) and, while the field shows a message, `aria-invalid` and `aria-describedby`. Spread `form.errorProps(path)` on the element that shows the message, and `form.formProps` on the `<form>`.
+
+Details worth knowing:
+
+- **Checking order.** A field's own `validate` runs first, then the schema's issues for that field, then `validateAsync`, and only if the others found nothing. `fields` keys may use `*` for each item of a list: `'payments.*.amount'`.
+- **Late answers.** Each field's checks are numbered, and a late answer for an older value is dropped. A message you set by hand with `setError` while a check was running is kept: the check never replaces something newer than itself, whether it checks one field or the whole form, and while it stands the check (and so a submit) does not pass. A required-field message is shown for a field the values do not have yet, too. Submitting checks everything again and ignores earlier checks that are still running.
+- **Submitting.** One submit runs at a time. If a field is invalid, `onSubmit` is not called and the first invalid field gets focus. `onSubmit` may return `{ errors, formError }` to show what the server said. A server message appears only on a field that has not changed since the submit; messages for fields that changed are dropped and counted in `form.droppedErrors`, with a message for the form. If `onSubmit` throws, `form.submitError` holds what it threw. `signal` aborts when the form unmounts or is reset.
+- **Resetting.** `form.reset()` and `form.reset(values)` clear everything, and `form.resetField(path)` one field. New `initialValues` are ignored unless you pass `reinitialize: true`, which takes them in without overwriting fields that were edited.
+
+## API
+
+```ts
+function useForm<Input extends object, Output = Input>(options: FormOptions<Input, Output>): Form<Input>;
+```
+
+```ts
+interface FormOptions<Input extends object, Output = Input> {
+    initialValues: Input;
+    /** Any Standard Schema: Zod, Valibot, ArkType and others. Fields hold its input type; `onSubmit` gets its output type. */
+    schema?: StandardSchema<Input, Output>;
+    /**
+     * Checks for single fields, by path. Use `*` for each item of a list, as in `'payments.*.amount'`.
+     * A field's own checks run before the schema, and a sync message skips the async check.
+     */
+    fields?: Readonly<Record<string, FieldRules<Input>>>;
+    /** When a field is checked: `'blur'` (default; then on every change once it shows an error), `'change'` or `'submit'`. */
+    validateOn?: ValidateOn;
+    onSubmit?: (values: Output, context: {
+        signal: AbortSignal;
+    }) => void | SubmitResult | Promise<void | SubmitResult>;
+    /** Take new `initialValues` in when they change, keeping fields that were edited. Default: ignore them. */
+    reinitialize?: boolean;
+    messages?: FormMessages;
+    /** A name for this form in developer tools. Only counts are reported, never values or messages. */
+    label?: string;
+}
+
+interface StandardSchema<Input = unknown, Output = Input> {
+    readonly '~standard': {
+        readonly version: 1;
+        readonly vendor: string;
+        readonly validate: (value: unknown) => StandardResult<Output> | Promise<StandardResult<Output>>;
+        readonly types?: {
+            readonly input: Input;
+            readonly output: Output;
+        } | undefined;
+    };
+}
+
+type StandardResult<Output> = {
+    readonly value: Output;
+    readonly issues?: undefined;
+} | {
+    readonly issues: readonly StandardIssue[];
+};
+
+interface StandardIssue {
+    readonly message: string;
+    readonly path?: readonly (PropertyKey | {
+        readonly key: PropertyKey;
+    })[] | undefined;
+}
+
+interface FieldRules<Values = unknown> {
+    /** Checked first, and at once. Return a message when the value is not acceptable. */
+    validate?: (value: unknown, values: Values) => string | undefined | void;
+    /** Checked only when the other checks pass. Its `signal` is aborted when a newer check starts. */
+    validateAsync?: (value: unknown, values: Values, signal: AbortSignal) => Promise<string | undefined | void>;
+}
+
+type ValidateOn = 'change' | 'blur' | 'submit';
+
+interface SubmitResult {
+    /** Messages from the server, by field path. They show only where the field has not changed since the submit. */
+    errors?: Readonly<Record<string, string>>;
+    /** A message about the form as a whole. */
+    formError?: string;
+}
+
+interface FormMessages {
+    /** Shown when a check throws or rejects: a check that could not run never counts as passing. */
+    validationFailed?: string;
+    /** Shown when some server errors no longer apply because their fields changed. */
+    staleErrors?: (count: number) => string;
+}
+
+interface Form<Input extends object> {
+    /** The messages by field path, such as `errors['payments.0.amount']`. */
+    readonly errors: Readonly<Record<string, string>>;
+    readonly submitting: boolean;
+    readonly submitCount: number;
+    /** A message about the form as a whole. */
+    readonly formError: string | undefined;
+    /** What `onSubmit` threw, if it threw. */
+    readonly submitError: unknown;
+    /** Server messages left out because their fields changed after the submit. */
+    readonly droppedErrors: number;
+    /** Spread on the `<form>`. */
+    readonly formProps: {
+        onSubmit: (event?: FormEvent) => void;
+        noValidate: true;
+    };
+    /**
+     * Props for an input. The component that calls this renders again when the fields it
+     * reads change, so use `useField` in a small component for large forms.
+     */
+    field: <P extends Path<Input>>(path: P, options?: FieldOptions) => FieldProps;
+    /** Spread on the element that shows the field's message. It is the target of the input's `aria-describedby`. */
+    errorProps: (path: Path<Input>) => ErrorProps;
+    getValues: () => Input;
+    getValue: <P extends Path<Input>>(path: P) => PathValue<Input, P>;
+    setValue: <P extends Path<Input>>(path: P, value: PathValue<Input, P>) => void;
+    setError: (path: Path<Input>, message: string | undefined) => void;
+    /** Checks the given fields, or all of them, and focuses the first invalid one. Resolves to whether all passed. */
+    validate: (paths?: readonly Path<Input>[]) => Promise<boolean>;
+    /** Checks everything, then calls `onSubmit`. One submit runs at a time. Resolves to whether it went through. */
+    submit: () => Promise<boolean>;
+    reset: (values?: Input) => void;
+    resetField: (path: Path<Input>) => void;
+    focus: (path: Path<Input>) => boolean;
+    /** The `id` of the input that `field(path)` gives, for a label's `htmlFor` or a link to the field. */
+    fieldId: (path: Path<Input>) => string;
+    isDirty: (path?: Path<Input>) => boolean;
+    /** @internal Shared with `useField`, `useWatch` and `useFieldArray`. */
+    readonly store: FormStore<Input>;
+    /** @internal */
+    readonly idBase: string;
+}
+
+/**
+ * Every path to a field of `T`, such as `'address.city'` or `'payments.0.amount'`.
+ * Past `Depth` levels (default 8) it falls back to `string`, which keeps the
+ * type checker fast for very large or recursive types.
+ */
+type Path<T, Depth extends number = 8> = [Depth] extends [never] ? string : 0 extends 1 & T ? string : T extends Leaf ? never : T extends readonly (infer Item)[] ? `${number}` | (Item extends Leaf ? never : `${number}.${Path<Item, Down[Depth]>}`) : {
+    [Key in keyof T & string]: NonNullable<T[Key]> extends Leaf ? Key : Key | `${Key}.${Path<NonNullable<T[Key]>, Down[Depth]>}`;
+}[keyof T & string];
+
+/** A value that has no fields of its own to name in a path. */
+type Leaf = string | number | boolean | bigint | symbol | null | undefined | Date | Blob | ((...args: never[]) => unknown);
+
+type Down = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+interface FieldOptions {
+    /** `'checkbox'` gives `checked` (a boolean); `'radio'` gives `checked` for the `value` below. */
+    type?: 'checkbox' | 'radio';
+    /** For a radio: the value this radio stands for. */
+    value?: string;
+    /** Keep a number instead of text. An empty field becomes `undefined`. Money should stay text. */
+    valueAsNumber?: boolean;
+}
+
+interface FieldProps {
+    id: string;
+    name: string;
+    value?: string | readonly string[];
+    checked?: boolean;
+    /** Takes an event from an input, or a value. */
+    onChange: (eventOrValue: unknown) => void;
+    onBlur: () => void;
+    ref: (element: HTMLElement | null) => void;
+    'aria-invalid'?: true;
+    'aria-describedby'?: string;
+}
+
+interface ErrorProps {
+    id: string;
+    'aria-live': 'polite';
+}
+
+/** The type of the value at `P` in `T`. `unknown` when `P` is only known to be a string. */
+type PathValue<T, P extends string> = string extends P ? unknown : P extends `${infer Head}.${infer Rest}` ? PathValue<Step<NonNullable<T>, Head>, Rest> : Step<NonNullable<T>, P>;
+
+type Step<T, Key extends string> = T extends readonly (infer Item)[] ? Key extends `${number}` ? Item : never : Key extends keyof T ? T[Key] : never;
+
+type FormStore<Values extends object = object> = ReturnType<typeof createFormStore<Values>>;
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useForm } from '@koiwu/react-hooklink';
+
+export default function FormDemo() {
+  const [sent, setSent] = useState('');
+  const form = useForm({
+    initialValues: { email: '', agree: false },
+    fields: {
+      email: { validate: (value) => (String(value).includes('@') ? undefined : 'Enter an email address') },
+      agree: { validate: (value) => (value ? undefined : 'Tick the box to continue') },
+    },
+    onSubmit: async (values) => {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      setSent(`Signed up ${values.email}`);
+    },
+  });
+
+  return (
+    <>
+      <form {...form.formProps}>
+        <div className="row">
+          <label>
+            Email <input type="email" {...form.field('email')} />
+          </label>
+        </div>
+        <p className="error" {...form.errorProps('email')}>{form.errors.email}</p>
+        <div className="row">
+          <label>
+            <input type="checkbox" {...form.field('agree', { type: 'checkbox' })} />I agree
+          </label>
+        </div>
+        <p className="error" {...form.errorProps('agree')}>{form.errors.agree}</p>
+        <div className="row">
+          <button disabled={form.submitting}>{form.submitting ? 'Sending…' : 'Sign up'}</button>
+        </div>
+        <p role="status">{sent}</p>
+      </form>
+    </>
+  );
+}
+```
+
+- Form values live in memory. Reloading resets them to the initial values. For autosave, pass the fields you want to save and your own save function to `useAutoSave`.
+- Paths and values are typed from your initial values; an invalid path is a compile error.
+- A check that throws or rejects counts as a failure, never as a pass.
+- Nothing about a value or a message is sent to the inspector.
+- For ready-made inputs bound to a form, see the components in `@koiwu/react-hooklink-ui`.
+
+- [useField](https://wuuster.github.io/koiwu/useField/)
+- [useFieldArray](https://wuuster.github.io/koiwu/useFieldArray/)
+- [useFormState](https://wuuster.github.io/koiwu/useFormState/)
+- [useMultiStepForm](https://wuuster.github.io/koiwu/useMultiStepForm/)
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
+
+# useField
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useField/)
+
+One input of a large form, in a small component of its own, so the rest of the form does not render when it changes.
+
+Since 1.2.0
+
+One field, reading and re-rendering on its own. Use it in a small component for each input of a large form, so that the form component does not render when a field changes. `props` goes on a native input, `errorProps` on the element that shows the message.
+
+It also returns `value`, `touched`, `dirty`, `setValue` and `blur`.
+
+## API
+
+```ts
+function useField<Input extends object, P extends Path<Input>>(form: Form<Input>, path: P, options?: FieldOptions): UseField<PathValue<Input, P>>;
+```
+
+```ts
+/**
+ * Every path to a field of `T`, such as `'address.city'` or `'payments.0.amount'`.
+ * Past `Depth` levels (default 8) it falls back to `string`, which keeps the
+ * type checker fast for very large or recursive types.
+ */
+type Path<T, Depth extends number = 8> = [Depth] extends [never] ? string : 0 extends 1 & T ? string : T extends Leaf ? never : T extends readonly (infer Item)[] ? `${number}` | (Item extends Leaf ? never : `${number}.${Path<Item, Down[Depth]>}`) : {
+    [Key in keyof T & string]: NonNullable<T[Key]> extends Leaf ? Key : Key | `${Key}.${Path<NonNullable<T[Key]>, Down[Depth]>}`;
+}[keyof T & string];
+
+/** A value that has no fields of its own to name in a path. */
+type Leaf = string | number | boolean | bigint | symbol | null | undefined | Date | Blob | ((...args: never[]) => unknown);
+
+type Down = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+interface Form<Input extends object> {
+    /** The messages by field path, such as `errors['payments.0.amount']`. */
+    readonly errors: Readonly<Record<string, string>>;
+    readonly submitting: boolean;
+    readonly submitCount: number;
+    /** A message about the form as a whole. */
+    readonly formError: string | undefined;
+    /** What `onSubmit` threw, if it threw. */
+    readonly submitError: unknown;
+    /** Server messages left out because their fields changed after the submit. */
+    readonly droppedErrors: number;
+    /** Spread on the `<form>`. */
+    readonly formProps: {
+        onSubmit: (event?: FormEvent) => void;
+        noValidate: true;
+    };
+    /**
+     * Props for an input. The component that calls this renders again when the fields it
+     * reads change, so use `useField` in a small component for large forms.
+     */
+    field: <P extends Path<Input>>(path: P, options?: FieldOptions) => FieldProps;
+    /** Spread on the element that shows the field's message. It is the target of the input's `aria-describedby`. */
+    errorProps: (path: Path<Input>) => ErrorProps;
+    getValues: () => Input;
+    getValue: <P extends Path<Input>>(path: P) => PathValue<Input, P>;
+    setValue: <P extends Path<Input>>(path: P, value: PathValue<Input, P>) => void;
+    setError: (path: Path<Input>, message: string | undefined) => void;
+    /** Checks the given fields, or all of them, and focuses the first invalid one. Resolves to whether all passed. */
+    validate: (paths?: readonly Path<Input>[]) => Promise<boolean>;
+    /** Checks everything, then calls `onSubmit`. One submit runs at a time. Resolves to whether it went through. */
+    submit: () => Promise<boolean>;
+    reset: (values?: Input) => void;
+    resetField: (path: Path<Input>) => void;
+    focus: (path: Path<Input>) => boolean;
+    /** The `id` of the input that `field(path)` gives, for a label's `htmlFor` or a link to the field. */
+    fieldId: (path: Path<Input>) => string;
+    isDirty: (path?: Path<Input>) => boolean;
+    /** @internal Shared with `useField`, `useWatch` and `useFieldArray`. */
+    readonly store: FormStore<Input>;
+    /** @internal */
+    readonly idBase: string;
+}
+
+interface FieldOptions {
+    /** `'checkbox'` gives `checked` (a boolean); `'radio'` gives `checked` for the `value` below. */
+    type?: 'checkbox' | 'radio';
+    /** For a radio: the value this radio stands for. */
+    value?: string;
+    /** Keep a number instead of text. An empty field becomes `undefined`. Money should stay text. */
+    valueAsNumber?: boolean;
+}
+
+interface FieldProps {
+    id: string;
+    name: string;
+    value?: string | readonly string[];
+    checked?: boolean;
+    /** Takes an event from an input, or a value. */
+    onChange: (eventOrValue: unknown) => void;
+    onBlur: () => void;
+    ref: (element: HTMLElement | null) => void;
+    'aria-invalid'?: true;
+    'aria-describedby'?: string;
+}
+
+interface ErrorProps {
+    id: string;
+    'aria-live': 'polite';
+}
+
+/** The type of the value at `P` in `T`. `unknown` when `P` is only known to be a string. */
+type PathValue<T, P extends string> = string extends P ? unknown : P extends `${infer Head}.${infer Rest}` ? PathValue<Step<NonNullable<T>, Head>, Rest> : Step<NonNullable<T>, P>;
+
+type Step<T, Key extends string> = T extends readonly (infer Item)[] ? Key extends `${number}` ? Item : never : Key extends keyof T ? T[Key] : never;
+
+type FormStore<Values extends object = object> = ReturnType<typeof createFormStore<Values>>;
+
+interface UseField<Value> {
+    value: Value;
+    /** The current message for this field, if it has one. */
+    error: string | undefined;
+    /** Whether the field has lost focus at least once. */
+    touched: boolean;
+    /** Whether the value differs from the initial value. */
+    dirty: boolean;
+    setValue: (value: Value) => void;
+    /** Marks the field as touched and checks it, as leaving it does. */
+    blur: () => void;
+    /** Props to spread on a native input, select or textarea. */
+    props: FieldProps;
+    /** Spread on the element that shows the message; the input's `aria-describedby` points at it. */
+    errorProps: {
+        id: string;
+        'aria-live': 'polite';
+    };
+}
+```
+
+## Example
+
+```tsx
+import { useField, useForm, type Form } from '@koiwu/react-hooklink';
+
+function TextInput({ form, name, label }: { form: Form<{ name: string; city: string }>; name: 'name' | 'city'; label: string }) {
+  const field = useField(form, name);
+
+  return (
+    <div className="row">
+      <label>
+        {label} <input {...field.props} />
+      </label>
+      <small>
+        {field.touched ? 'touched' : 'untouched'}, {field.dirty ? 'changed' : 'unchanged'}
+      </small>
+      <span className="error" {...field.errorProps}>{field.error}</span>
+    </div>
+  );
+}
+
+export default function FieldDemo() {
+  const form = useForm({
+    initialValues: { name: '', city: '' },
+    fields: { name: { validate: (value) => (String(value).trim() ? undefined : 'Name is required') } },
+  });
+
+  return (
+    <>
+      <form {...form.formProps}>
+        <TextInput form={form} name="name" label="Name" />
+        <TextInput form={form} name="city" label="City" />
+      </form>
+    </>
+  );
+}
+```
+
+- `props` goes on a native input and `errorProps` on the element that shows the message.
+
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useWatch](https://wuuster.github.io/koiwu/useWatch/)
+
+# useFieldArray
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFieldArray/)
+
+A list of items inside a form, such as payments or addresses, that can be added, removed and reordered.
+
+Since 1.2.0
+
+A list of items, such as payments. Each item has a `key` that stays with it when the list is reordered, so use that as the React `key`. Messages follow their items: remove the first payment and the message for the second stays with the second.
+
+It also has `prepend`, `insert`, `move`, `swap` and `replace`. Replacing a list gives its items new keys and new messages.
+
+## API
+
+```ts
+function useFieldArray<Input extends object, P extends ListPaths<Input>>(form: Form<Input>, path: P): FieldArray<ItemOf<PathValue<Input, P>>>;
+```
+
+```ts
+type ListPaths<Input> = {
+    [P in Path<Input>]: PathValue<Input, P> extends readonly unknown[] | undefined ? P : never;
+}[Path<Input>];
+
+/**
+ * Every path to a field of `T`, such as `'address.city'` or `'payments.0.amount'`.
+ * Past `Depth` levels (default 8) it falls back to `string`, which keeps the
+ * type checker fast for very large or recursive types.
+ */
+type Path<T, Depth extends number = 8> = [Depth] extends [never] ? string : 0 extends 1 & T ? string : T extends Leaf ? never : T extends readonly (infer Item)[] ? `${number}` | (Item extends Leaf ? never : `${number}.${Path<Item, Down[Depth]>}`) : {
+    [Key in keyof T & string]: NonNullable<T[Key]> extends Leaf ? Key : Key | `${Key}.${Path<NonNullable<T[Key]>, Down[Depth]>}`;
+}[keyof T & string];
+
+/** A value that has no fields of its own to name in a path. */
+type Leaf = string | number | boolean | bigint | symbol | null | undefined | Date | Blob | ((...args: never[]) => unknown);
+
+type Down = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+/** The type of the value at `P` in `T`. `unknown` when `P` is only known to be a string. */
+type PathValue<T, P extends string> = string extends P ? unknown : P extends `${infer Head}.${infer Rest}` ? PathValue<Step<NonNullable<T>, Head>, Rest> : Step<NonNullable<T>, P>;
+
+type Step<T, Key extends string> = T extends readonly (infer Item)[] ? Key extends `${number}` ? Item : never : Key extends keyof T ? T[Key] : never;
+
+interface Form<Input extends object> {
+    /** The messages by field path, such as `errors['payments.0.amount']`. */
+    readonly errors: Readonly<Record<string, string>>;
+    readonly submitting: boolean;
+    readonly submitCount: number;
+    /** A message about the form as a whole. */
+    readonly formError: string | undefined;
+    /** What `onSubmit` threw, if it threw. */
+    readonly submitError: unknown;
+    /** Server messages left out because their fields changed after the submit. */
+    readonly droppedErrors: number;
+    /** Spread on the `<form>`. */
+    readonly formProps: {
+        onSubmit: (event?: FormEvent) => void;
+        noValidate: true;
+    };
+    /**
+     * Props for an input. The component that calls this renders again when the fields it
+     * reads change, so use `useField` in a small component for large forms.
+     */
+    field: <P extends Path<Input>>(path: P, options?: FieldOptions) => FieldProps;
+    /** Spread on the element that shows the field's message. It is the target of the input's `aria-describedby`. */
+    errorProps: (path: Path<Input>) => ErrorProps;
+    getValues: () => Input;
+    getValue: <P extends Path<Input>>(path: P) => PathValue<Input, P>;
+    setValue: <P extends Path<Input>>(path: P, value: PathValue<Input, P>) => void;
+    setError: (path: Path<Input>, message: string | undefined) => void;
+    /** Checks the given fields, or all of them, and focuses the first invalid one. Resolves to whether all passed. */
+    validate: (paths?: readonly Path<Input>[]) => Promise<boolean>;
+    /** Checks everything, then calls `onSubmit`. One submit runs at a time. Resolves to whether it went through. */
+    submit: () => Promise<boolean>;
+    reset: (values?: Input) => void;
+    resetField: (path: Path<Input>) => void;
+    focus: (path: Path<Input>) => boolean;
+    /** The `id` of the input that `field(path)` gives, for a label's `htmlFor` or a link to the field. */
+    fieldId: (path: Path<Input>) => string;
+    isDirty: (path?: Path<Input>) => boolean;
+    /** @internal Shared with `useField`, `useWatch` and `useFieldArray`. */
+    readonly store: FormStore<Input>;
+    /** @internal */
+    readonly idBase: string;
+}
+
+interface FieldOptions {
+    /** `'checkbox'` gives `checked` (a boolean); `'radio'` gives `checked` for the `value` below. */
+    type?: 'checkbox' | 'radio';
+    /** For a radio: the value this radio stands for. */
+    value?: string;
+    /** Keep a number instead of text. An empty field becomes `undefined`. Money should stay text. */
+    valueAsNumber?: boolean;
+}
+
+interface FieldProps {
+    id: string;
+    name: string;
+    value?: string | readonly string[];
+    checked?: boolean;
+    /** Takes an event from an input, or a value. */
+    onChange: (eventOrValue: unknown) => void;
+    onBlur: () => void;
+    ref: (element: HTMLElement | null) => void;
+    'aria-invalid'?: true;
+    'aria-describedby'?: string;
+}
+
+interface ErrorProps {
+    id: string;
+    'aria-live': 'polite';
+}
+
+type FormStore<Values extends object = object> = ReturnType<typeof createFormStore<Values>>;
+
+interface FieldArray<Item> {
+    items: readonly FieldArrayItem[];
+    length: number;
+    append: (item: Item) => void;
+    prepend: (item: Item) => void;
+    insert: (index: number, item: Item) => void;
+    remove: (index: number) => void;
+    move: (from: number, to: number) => void;
+    swap: (a: number, b: number) => void;
+    /** Replaces the whole list. The new items are new items: their messages and keys start over. */
+    replace: (items: readonly Item[]) => void;
+}
+
+interface FieldArrayItem {
+    /** Stays with the item when the list is reordered. Use it as the React `key`. */
+    key: string;
+    index: number;
+}
+
+type ItemOf<List> = NonNullable<List> extends readonly (infer Item)[] ? Item : never;
+```
+
+## Example
+
+```tsx
+import { useFieldArray, useForm } from '@koiwu/react-hooklink';
+
+export default function FieldArrayDemo() {
+  const form = useForm({ initialValues: { payments: [{ amount: '20' }] } });
+  const payments = useFieldArray(form, 'payments');
+
+  return (
+    <>
+      <form {...form.formProps}>
+        {payments.items.map((item) => (
+          <div className="row" key={item.key}>
+            <input aria-label={`Payment ${item.index + 1}`} {...form.field(`payments.${item.index}.amount`)} />
+            <button type="button" onClick={() => payments.remove(item.index)}>
+              Remove payment {item.index + 1}
+            </button>
+          </div>
+        ))}
+        <div className="row">
+          <button type="button" onClick={() => payments.append({ amount: '' })}>
+            Add a payment
+          </button>
+        </div>
+      </form>
+    </>
+  );
+}
+```
+
+- Use `item.key` as the React `key`: it stays with the item when the list is reordered.
+- Replacing the whole list gives its items new keys and new messages.
+
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useArray](https://wuuster.github.io/koiwu/useArray/)
+
+# useWatch
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useWatch/)
+
+Showing something that depends on a form value, such as a live preview or a total.
+
+Since 1.2.0
+
+Reads values from a form and renders again when they change. Give it a path to watch one field, and it renders again for that field alone.
+
+## API
+
+```ts
+function useWatch<Input extends object>(form: Form<Input>): Input;
+function useWatch<Input extends object, P extends Path<Input>>(form: Form<Input>, path: P): PathValue<Input, P>;
+```
+
+```ts
+interface Form<Input extends object> {
+    /** The messages by field path, such as `errors['payments.0.amount']`. */
+    readonly errors: Readonly<Record<string, string>>;
+    readonly submitting: boolean;
+    readonly submitCount: number;
+    /** A message about the form as a whole. */
+    readonly formError: string | undefined;
+    /** What `onSubmit` threw, if it threw. */
+    readonly submitError: unknown;
+    /** Server messages left out because their fields changed after the submit. */
+    readonly droppedErrors: number;
+    /** Spread on the `<form>`. */
+    readonly formProps: {
+        onSubmit: (event?: FormEvent) => void;
+        noValidate: true;
+    };
+    /**
+     * Props for an input. The component that calls this renders again when the fields it
+     * reads change, so use `useField` in a small component for large forms.
+     */
+    field: <P extends Path<Input>>(path: P, options?: FieldOptions) => FieldProps;
+    /** Spread on the element that shows the field's message. It is the target of the input's `aria-describedby`. */
+    errorProps: (path: Path<Input>) => ErrorProps;
+    getValues: () => Input;
+    getValue: <P extends Path<Input>>(path: P) => PathValue<Input, P>;
+    setValue: <P extends Path<Input>>(path: P, value: PathValue<Input, P>) => void;
+    setError: (path: Path<Input>, message: string | undefined) => void;
+    /** Checks the given fields, or all of them, and focuses the first invalid one. Resolves to whether all passed. */
+    validate: (paths?: readonly Path<Input>[]) => Promise<boolean>;
+    /** Checks everything, then calls `onSubmit`. One submit runs at a time. Resolves to whether it went through. */
+    submit: () => Promise<boolean>;
+    reset: (values?: Input) => void;
+    resetField: (path: Path<Input>) => void;
+    focus: (path: Path<Input>) => boolean;
+    /** The `id` of the input that `field(path)` gives, for a label's `htmlFor` or a link to the field. */
+    fieldId: (path: Path<Input>) => string;
+    isDirty: (path?: Path<Input>) => boolean;
+    /** @internal Shared with `useField`, `useWatch` and `useFieldArray`. */
+    readonly store: FormStore<Input>;
+    /** @internal */
+    readonly idBase: string;
+}
+
+/**
+ * Every path to a field of `T`, such as `'address.city'` or `'payments.0.amount'`.
+ * Past `Depth` levels (default 8) it falls back to `string`, which keeps the
+ * type checker fast for very large or recursive types.
+ */
+type Path<T, Depth extends number = 8> = [Depth] extends [never] ? string : 0 extends 1 & T ? string : T extends Leaf ? never : T extends readonly (infer Item)[] ? `${number}` | (Item extends Leaf ? never : `${number}.${Path<Item, Down[Depth]>}`) : {
+    [Key in keyof T & string]: NonNullable<T[Key]> extends Leaf ? Key : Key | `${Key}.${Path<NonNullable<T[Key]>, Down[Depth]>}`;
+}[keyof T & string];
+
+/** A value that has no fields of its own to name in a path. */
+type Leaf = string | number | boolean | bigint | symbol | null | undefined | Date | Blob | ((...args: never[]) => unknown);
+
+type Down = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+interface FieldOptions {
+    /** `'checkbox'` gives `checked` (a boolean); `'radio'` gives `checked` for the `value` below. */
+    type?: 'checkbox' | 'radio';
+    /** For a radio: the value this radio stands for. */
+    value?: string;
+    /** Keep a number instead of text. An empty field becomes `undefined`. Money should stay text. */
+    valueAsNumber?: boolean;
+}
+
+interface FieldProps {
+    id: string;
+    name: string;
+    value?: string | readonly string[];
+    checked?: boolean;
+    /** Takes an event from an input, or a value. */
+    onChange: (eventOrValue: unknown) => void;
+    onBlur: () => void;
+    ref: (element: HTMLElement | null) => void;
+    'aria-invalid'?: true;
+    'aria-describedby'?: string;
+}
+
+interface ErrorProps {
+    id: string;
+    'aria-live': 'polite';
+}
+
+/** The type of the value at `P` in `T`. `unknown` when `P` is only known to be a string. */
+type PathValue<T, P extends string> = string extends P ? unknown : P extends `${infer Head}.${infer Rest}` ? PathValue<Step<NonNullable<T>, Head>, Rest> : Step<NonNullable<T>, P>;
+
+type Step<T, Key extends string> = T extends readonly (infer Item)[] ? Key extends `${number}` ? Item : never : Key extends keyof T ? T[Key] : never;
+
+type FormStore<Values extends object = object> = ReturnType<typeof createFormStore<Values>>;
+```
+
+## Example
+
+```tsx
+import { useForm, useWatch } from '@koiwu/react-hooklink';
+
+export default function WatchDemo() {
+  const form = useForm({ initialValues: { name: '' } });
+  const name = useWatch(form, 'name');
+
+  return (
+    <>
+      <div className="row">
+        <label>
+          Name <input {...form.field('name')} />
+        </label>
+      </div>
+      <p aria-live="polite">{name ? `Hello, ${name}` : 'Type your name'}</p>
+    </>
+  );
+}
+```
+
+- Give it a path to render again for that field alone; leave the path out to follow every value.
+
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useField](https://wuuster.github.io/koiwu/useField/)
+
+# useFormState
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFormState/)
+
+A submit button, a list of problems or a status line that must show form-wide state without rendering the whole form.
+
+Since 1.2.0
+
+The form-wide state, for a component that shows it without rendering the form: a submit button, a list of problems, a status line. It returns `errors`, `submitting`, `submitCount`, `formError`, `droppedErrors` and `submitError`, and renders again when a message or the submit state changes, not when a value changes.
+
+`form.fieldId(path)` gives the `id` of a field's input, for a label's `htmlFor` or a link to the field.
+
+## API
+
+```ts
+function useFormState<Input extends object>(form: Form<Input>): FormState;
+```
+
+```ts
+interface Form<Input extends object> {
+    /** The messages by field path, such as `errors['payments.0.amount']`. */
+    readonly errors: Readonly<Record<string, string>>;
+    readonly submitting: boolean;
+    readonly submitCount: number;
+    /** A message about the form as a whole. */
+    readonly formError: string | undefined;
+    /** What `onSubmit` threw, if it threw. */
+    readonly submitError: unknown;
+    /** Server messages left out because their fields changed after the submit. */
+    readonly droppedErrors: number;
+    /** Spread on the `<form>`. */
+    readonly formProps: {
+        onSubmit: (event?: FormEvent) => void;
+        noValidate: true;
+    };
+    /**
+     * Props for an input. The component that calls this renders again when the fields it
+     * reads change, so use `useField` in a small component for large forms.
+     */
+    field: <P extends Path<Input>>(path: P, options?: FieldOptions) => FieldProps;
+    /** Spread on the element that shows the field's message. It is the target of the input's `aria-describedby`. */
+    errorProps: (path: Path<Input>) => ErrorProps;
+    getValues: () => Input;
+    getValue: <P extends Path<Input>>(path: P) => PathValue<Input, P>;
+    setValue: <P extends Path<Input>>(path: P, value: PathValue<Input, P>) => void;
+    setError: (path: Path<Input>, message: string | undefined) => void;
+    /** Checks the given fields, or all of them, and focuses the first invalid one. Resolves to whether all passed. */
+    validate: (paths?: readonly Path<Input>[]) => Promise<boolean>;
+    /** Checks everything, then calls `onSubmit`. One submit runs at a time. Resolves to whether it went through. */
+    submit: () => Promise<boolean>;
+    reset: (values?: Input) => void;
+    resetField: (path: Path<Input>) => void;
+    focus: (path: Path<Input>) => boolean;
+    /** The `id` of the input that `field(path)` gives, for a label's `htmlFor` or a link to the field. */
+    fieldId: (path: Path<Input>) => string;
+    isDirty: (path?: Path<Input>) => boolean;
+    /** @internal Shared with `useField`, `useWatch` and `useFieldArray`. */
+    readonly store: FormStore<Input>;
+    /** @internal */
+    readonly idBase: string;
+}
+
+/**
+ * Every path to a field of `T`, such as `'address.city'` or `'payments.0.amount'`.
+ * Past `Depth` levels (default 8) it falls back to `string`, which keeps the
+ * type checker fast for very large or recursive types.
+ */
+type Path<T, Depth extends number = 8> = [Depth] extends [never] ? string : 0 extends 1 & T ? string : T extends Leaf ? never : T extends readonly (infer Item)[] ? `${number}` | (Item extends Leaf ? never : `${number}.${Path<Item, Down[Depth]>}`) : {
+    [Key in keyof T & string]: NonNullable<T[Key]> extends Leaf ? Key : Key | `${Key}.${Path<NonNullable<T[Key]>, Down[Depth]>}`;
+}[keyof T & string];
+
+/** A value that has no fields of its own to name in a path. */
+type Leaf = string | number | boolean | bigint | symbol | null | undefined | Date | Blob | ((...args: never[]) => unknown);
+
+type Down = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+interface FieldOptions {
+    /** `'checkbox'` gives `checked` (a boolean); `'radio'` gives `checked` for the `value` below. */
+    type?: 'checkbox' | 'radio';
+    /** For a radio: the value this radio stands for. */
+    value?: string;
+    /** Keep a number instead of text. An empty field becomes `undefined`. Money should stay text. */
+    valueAsNumber?: boolean;
+}
+
+interface FieldProps {
+    id: string;
+    name: string;
+    value?: string | readonly string[];
+    checked?: boolean;
+    /** Takes an event from an input, or a value. */
+    onChange: (eventOrValue: unknown) => void;
+    onBlur: () => void;
+    ref: (element: HTMLElement | null) => void;
+    'aria-invalid'?: true;
+    'aria-describedby'?: string;
+}
+
+interface ErrorProps {
+    id: string;
+    'aria-live': 'polite';
+}
+
+/** The type of the value at `P` in `T`. `unknown` when `P` is only known to be a string. */
+type PathValue<T, P extends string> = string extends P ? unknown : P extends `${infer Head}.${infer Rest}` ? PathValue<Step<NonNullable<T>, Head>, Rest> : Step<NonNullable<T>, P>;
+
+type Step<T, Key extends string> = T extends readonly (infer Item)[] ? Key extends `${number}` ? Item : never : Key extends keyof T ? T[Key] : never;
+
+type FormStore<Values extends object = object> = ReturnType<typeof createFormStore<Values>>;
+
+interface FormState {
+    /** The messages by field path. */
+    errors: Readonly<Record<string, string>>;
+    submitting: boolean;
+    submitCount: number;
+    formError: string | undefined;
+    droppedErrors: number;
+    submitError: unknown;
+}
+```
+
+## Example
+
+```tsx
+import { useForm, useFormState, type Form } from '@koiwu/react-hooklink';
+
+function SubmitStatus({ form }: { form: Form<{ email: string }> }) {
+  const { submitting, errors } = useFormState(form);
+  const count = Object.keys(errors).length;
+
+  return <p aria-live="polite">{submitting ? 'Sending…' : count > 0 ? `${count} problem to fix` : 'Nothing to fix yet'}</p>;
+}
+
+export default function FormStateDemo() {
+  const form = useForm({
+    initialValues: { email: '' },
+    fields: { email: { validate: (value) => (String(value).includes('@') ? undefined : 'Enter an email address') } },
+    onSubmit: async () => {
+      await new Promise((resolve) => setTimeout(resolve, 800));
+    },
+  });
+
+  return (
+    <>
+      <form {...form.formProps}>
+        <div className="row">
+          <label>
+            Email <input type="email" {...form.field('email')} />
+          </label>
+          <button>Send</button>
+        </div>
+        <SubmitStatus form={form} />
+      </form>
+    </>
+  );
+}
+```
+
+- It renders again when a message or the submit state changes, not when a value does.
+
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useWatch](https://wuuster.github.io/koiwu/useWatch/)
+
+# useValidation
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useValidation/)
+
+Checking a single value with no form, such as a username that must be free.
+
+Since 1.2.0
+
+Checks one value without a form. A sync `validate` is answered in the same render. `validateAsync` runs after the value stops changing for `debounce` milliseconds (300 by default), only when `validate` found nothing, and gets an `AbortSignal` that fires when the value changes again. An answer for an older value is never shown for a newer one.
+
+It returns `{ error, validating, valid, failed }`. `valid` is never `true` while a check is running or when `enabled` is `false`.
+
+## API
+
+```ts
+function useValidation<T>(value: T, options?: ValidationOptions<T>): Validation;
+```
+
+```ts
+interface ValidationOptions<T> {
+    /** Checked while rendering, so there is never a frame that shows an old answer. Return a message when the value is not acceptable. */
+    validate?: (value: T) => string | undefined | void;
+    /** Checked after `debounce` milliseconds without a change, and only when `validate` found nothing. Its `signal` is aborted when the value changes. */
+    validateAsync?: (value: T, signal: AbortSignal) => Promise<string | undefined | void>;
+    /** Milliseconds to wait after the last change before the async check. Default 300. */
+    debounce?: number;
+    /** Turn checking off, for example until a field has been touched. Default `true`. */
+    enabled?: boolean;
+    /** Shown when a check throws or rejects. A check that could not run never counts as passing. */
+    failureMessage?: string;
+}
+
+interface Validation {
+    /** The message for the current value, from whichever check found one. */
+    error: string | undefined;
+    /** An async check for the current value has not finished. */
+    validating: boolean;
+    /** Every check has finished and passed. Never true while checking, or while `enabled` is false. */
+    valid: boolean;
+    /** A check threw or rejected, so `error` is the failure message rather than a verdict. */
+    failed: boolean;
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useValidation } from '@koiwu/react-hooklink';
+
+const taken = ['ada', 'grace', 'linus'];
+
+export default function ValidationDemo() {
+  const [name, setName] = useState('');
+  const { error, validating, valid } = useValidation(name, {
+    validate: (value) => (value.length < 3 ? 'Use at least 3 characters' : undefined),
+    validateAsync: async (value) => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      return taken.includes(value.toLowerCase()) ? 'That name is taken' : undefined;
+    },
+  });
+
+  return (
+    <>
+      <div className="row">
+        <label>
+          Username <input value={name} onChange={(event) => setName(event.target.value)} aria-invalid={error ? true : undefined} />
+        </label>
+      </div>
+      <p aria-live="polite" className={error ? 'error' : undefined}>
+        {validating ? 'Checking…' : error ?? (valid ? 'Available' : '')}
+      </p>
+    </>
+  );
+}
+```
+
+- A sync `validate` answers in the same render; `validateAsync` waits for the value to settle and only runs when `validate` found nothing.
+- `valid` is never `true` while a check is running.
+- An answer for an older value is never shown for a newer one.
+
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+
+# useDirtyState
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDirtyState/)
+
+Enabling a Save button, or warning before the page closes, while there are unsaved changes.
+
+Since 1.2.0
+
+Whether a value has changed since it was saved. It compares by content for plain objects, lists and dates (or use `isEqual`). `warnOnLeave: true` asks the browser to confirm before the page is closed, only while there are unsaved changes.
+
+Pass the value you actually sent to `markClean`. Anything typed while the save was running then stays dirty.
+
+Call `markClean()` yourself rather than passing it straight to `onClick`, which would hand it the event.
+
+## API
+
+```ts
+function useDirtyState<T>(value: T, options?: DirtyStateOptions<T>): DirtyState<T>;
+```
+
+```ts
+interface DirtyStateOptions<T> {
+    /** What counts as unchanged. Default: the first value this hook sees. */
+    initialValue?: T;
+    /** Ask the browser to confirm before the page is closed or reloaded while there are unsaved changes. Default `false`. */
+    warnOnLeave?: boolean;
+    /** How to compare two values. Default: by content for plain objects, lists and dates. */
+    isEqual?: (a: T, b: T) => boolean;
+}
+
+interface DirtyState<T> {
+    /** The value differs from the saved one. */
+    dirty: boolean;
+    /** The value that counts as saved. */
+    baseline: T;
+    /**
+     * Counts a value as saved. Pass the value that was actually sent: edits made while the
+     * save was running then stay dirty. Without one, the current value counts as saved.
+     * Call it as `markClean()`; do not pass it straight to `onClick`, which would hand it the event.
+     */
+    markClean: (savedValue?: T) => void;
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useDirtyState } from '@koiwu/react-hooklink';
+
+export default function DirtyStateDemo() {
+  const [text, setText] = useState('');
+  const { dirty, markClean } = useDirtyState(text);
+
+  async function save() {
+    const sent = text;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    markClean(sent);
+  }
+
+  return (
+    <>
+      <div className="row">
+        <label>
+          Notes <textarea value={text} onChange={(event) => setText(event.target.value)} />
+        </label>
+      </div>
+      <div className="row">
+        <button onClick={() => void save()} disabled={!dirty}>
+          Save
+        </button>
+        <small>{dirty ? 'Unsaved changes' : 'All changes saved'}</small>
+      </div>
+    </>
+  );
+}
+```
+
+- Pass the value you actually sent to `markClean`, so anything typed while it saved stays dirty.
+- Call `markClean()` yourself rather than passing it straight to `onClick`, which would hand it the event.
+
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+
+# useAutoSave
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAutoSave/)
+
+Saving a draft or a setting a moment after the user stops typing, without a Save button.
+
+Since 1.2.0
+
+Saves a value a moment after it stops changing (`delay`, 1,000 ms by default). Saves never overlap: a change during a save is sent once, after it, with the latest value. A failed save is not retried: the value that failed is sent again only when it changes (the next change tries again) or when you call `flush()`, never by turning `enabled` off and on, a new `delay` or a render. Turning `enabled` off stops everything, a save that was waiting behind the one in flight included, and the save on unmount. Only an explicit `flush()` still saves while it is off: you asked for it. It does not save on the first render. When the component unmounts, a save in flight is aborted and nothing more is sent, unless you ask for `saveOnUnmount: true`, whose last save is never aborted (which does not send a value again that already failed, and reads the option as it is when the component goes: turning it off earlier saves nothing).
+
+`status` is `'idle'`, `'waiting'`, `'saving'`, `'saved'` or `'error'`. It also returns `error` and `savedAt`.
+
+## API
+
+```ts
+function useAutoSave<T>(value: T, save: (value: T, signal: AbortSignal) => void | Promise<void>, options?: AutoSaveOptions<T>): AutoSave;
+```
+
+```ts
+interface AutoSaveOptions<T> {
+    /** Milliseconds to wait after the last change. Default 1000. */
+    delay?: number;
+    /** Turn saving off. Default `true`. */
+    enabled?: boolean;
+    /** Save unsaved changes when the component unmounts. Off by default. That save is never aborted. */
+    saveOnUnmount?: boolean;
+    /** What counts as already saved. Default: the first value this hook sees. */
+    initialValue?: T;
+    isEqual?: (a: T, b: T) => boolean;
+}
+
+interface AutoSave {
+    /** `waiting` has changes not yet sent, `saving` is in flight, `error` means the last save threw. */
+    status: 'idle' | 'waiting' | 'saving' | 'saved' | 'error';
+    /** What the last save threw. */
+    error: unknown;
+    /** When the last save finished, as a timestamp. */
+    savedAt: number | undefined;
+    /** Saves any changes now, after the save in flight, and resolves when that is done. */
+    flush: () => Promise<void>;
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useAutoSave } from '@koiwu/react-hooklink';
+
+export default function AutoSaveDemo() {
+  const [text, setText] = useState('');
+  const { status, flush } = useAutoSave(
+    text,
+    async () => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+    },
+    { delay: 800 },
+  );
+
+  return (
+    <>
+      <div className="row">
+        <label>
+          Draft <textarea value={text} onChange={(event) => setText(event.target.value)} />
+        </label>
+      </div>
+      <p aria-live="polite">{status === 'saving' ? 'Saving…' : status === 'waiting' ? 'Changes waiting' : status === 'saved' ? 'Saved' : status === 'error' ? 'Not saved' : ''}</p>
+      <div className="row">
+        <button onClick={() => void flush()}>Save now</button>
+      </div>
+    </>
+  );
+}
+```
+
+- Set `enabled: false` to pause automatic saves. An explicit `flush()` still saves, so a manual Save button keeps working.
+- Saves never overlap: a change during a save is sent once, after it, with the latest value.
+- A failed save is not retried by itself; the next change, or `flush()`, tries again.
+- Nothing is saved on the first render, and a save on unmount is opt-in with `saveOnUnmount`.
+
+- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+
+# useMultiStepForm
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useMultiStepForm/)
+
+A wizard, checkout or onboarding with steps, where each step is checked before the next.
+
+Since 1.2.0
+
+The position in a form with steps, with a check before a step is left. `next()` runs `validateStep` and moves on only if it says yes; a check that throws counts as no. `goTo` backwards is immediate, and forwards it checks every step on the way, in order, and stops at the first that says no. Going back (or `goTo` an earlier step) while a check is running ends that check: its answer is ignored, so a late "yes" cannot move you forward again, and a new `next()` is not held up by it.
+
+The form's values stay in `useForm`, so going back keeps what was typed. `completed` lists the steps that passed.
+
+## API
+
+```ts
+function useMultiStepForm<const Step extends string>(steps: readonly Step[], options?: MultiStepOptions<Step>): MultiStepForm<Step>;
+```
+
+```ts
+type Step<T, Key extends string> = T extends readonly (infer Item)[] ? Key extends `${number}` ? Item : never : Key extends keyof T ? T[Key] : never;
+
+interface MultiStepOptions<Step extends string> {
+    /** Where to start. Default: the first step. */
+    initialStep?: Step;
+    /**
+     * Called before moving forward from a step. Return `false`, or a promise of `false`, to stay.
+     * Typically `(step) => form.validate(fieldsOf[step])`. A check that throws counts as `false`.
+     */
+    validateStep?: (step: Step, index: number) => boolean | Promise<boolean>;
+}
+
+interface MultiStepForm<Step extends string> {
+    step: Step;
+    index: number;
+    count: number;
+    isFirst: boolean;
+    isLast: boolean;
+    /** Steps that passed `validateStep` and were left behind, in order. */
+    completed: readonly Step[];
+    /** A step is being checked. Further `next` and `goTo` forwards are ignored until it finishes; going back ends the check, and its answer is ignored. */
+    checking: boolean;
+    /** Checks this step, then moves on. Resolves to whether it moved. On the last step it checks and stays. */
+    next: () => Promise<boolean>;
+    back: () => void;
+    /** Backwards at once. Forwards, every step on the way is checked in order, and it stops at the first that says no. */
+    goTo: (step: Step) => Promise<boolean>;
+}
+```
+
+## Example
+
+```tsx
+import { useForm, useMultiStepForm } from '@koiwu/react-hooklink';
+
+const steps = ['account', 'payment', 'review'] as const;
+const fieldsOf = { account: ['email'], payment: ['card'], review: [] } as const;
+
+export default function MultiStepDemo() {
+  const form = useForm({
+    initialValues: { email: '', card: '' },
+    fields: {
+      email: { validate: (value) => (String(value).includes('@') ? undefined : 'Enter an email address') },
+      card: { validate: (value) => (String(value).length >= 4 ? undefined : 'Enter at least 4 digits') },
+    },
+    onSubmit: async () => {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+    },
+  });
+  const wizard = useMultiStepForm(steps, {
+    validateStep: (step) => form.validate([...fieldsOf[step]]),
+  });
+
+  return (
+    <>
+      <form {...form.formProps}>
+        <p aria-live="polite">
+          Step {wizard.index + 1} of {wizard.count}: {wizard.step}
+        </p>
+        {wizard.step === 'account' && (
+          <div className="row">
+            <label>
+              Email <input type="email" {...form.field('email')} />
+            </label>
+            <span className="error" {...form.errorProps('email')}>{form.errors.email}</span>
+          </div>
+        )}
+        {wizard.step === 'payment' && (
+          <div className="row">
+            <label>
+              Card <input inputMode="numeric" {...form.field('card')} />
+            </label>
+            <span className="error" {...form.errorProps('card')}>{form.errors.card}</span>
+          </div>
+        )}
+        {wizard.step === 'review' && <p>Ready to place the order.</p>}
+        <div className="row">
+          <button type="button" onClick={wizard.back} disabled={wizard.isFirst}>
+            Back
+          </button>
+          {wizard.isLast ? (
+            <button>Place order</button>
+          ) : (
+            <button type="button" onClick={() => void wizard.next()} disabled={wizard.checking}>
+              Next
+            </button>
+          )}
+        </div>
+      </form>
+    </>
+  );
+}
+```
+
+- The values stay in `useForm`, so going back keeps what was typed.
+- Going back while a check runs ends that check, so a late "yes" cannot move you forward again.
+
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useValidation](https://wuuster.github.io/koiwu/useValidation/)
+
+# FormPathError
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/FormPathError/)
+
+Catching the error a form throws for an unsafe path, such as one built from user input.
+
+Since 1.2.0
+
+## API
+
+```ts
+class FormPathError extends Error {
+    constructor(message: string);
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { FormPathError, useForm } from '@koiwu/react-hooklink';
+
+export default function PathErrorDemo() {
+  const form = useForm({ initialValues: { name: 'Ada' } });
+  const [path, setPath] = useState('name');
+  let result: string;
+  try {
+    result = `Read "${String(form.getValue(path as 'name'))}"`;
+  } catch (error) {
+    result = error instanceof FormPathError ? `Refused: ${error.message}` : 'Something else went wrong';
+  }
+
+  return (
+    <>
+      <div className="row">
+        <label>
+          Path <input value={path} onChange={(event) => setPath(event.target.value)} />
+        </label>
+      </div>
+      <p aria-live="polite">{result}</p>
+    </>
+  );
+}
+```
+
+- A path that is empty, too long or too deep, or that names `__proto__`, `constructor` or `prototype`, throws instead of writing anywhere.
+
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useField](https://wuuster.github.io/koiwu/useField/)
+
+# useAsync
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAsync/)
+
+Loading data when a component appears or an input changes, with loading and error states.
+
+Since 0.1.0
+
+Runs an async task on mount and again when the dependencies change. An outdated run is aborted through its `signal` and its result ignored. Returns `data`, `error`, `loading` and `reload`.
+
+`data` is cleared when the dependencies change and kept during `reload`. Dependencies must be primitives or memoized values.
+
+To have the hooks lint rule check the dependencies of `useAsync`, add it to your ESLint config:
+
+## API
+
+```ts
+function useAsync<T>(task: (signal: AbortSignal) => Promise<T>, deps?: DependencyList, options?: HookOptions): AsyncState<T>;
+```
+
+```ts
+interface HookOptions {
+    /** A name for this value in developer tools. */
+    label?: string;
+}
+
+interface AsyncState<T> {
+    data: T | undefined;
+    error: unknown;
+    loading: boolean;
+    /** Runs the task again, keeping the current data until it finishes. */
+    reload: () => void;
+}
+```
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { useAsync } from '@koiwu/react-hooklink';
+
+/** Stands in for a server, so the demo needs no network. */
+function fakeRequest<T>(value: T, signal?: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => resolve(value), 700);
+    signal?.addEventListener('abort', () => {
+      clearTimeout(timer);
+      reject(new DOMException('Aborted', 'AbortError'));
+    });
+  });
+}
+
+const users: Record<string, string> = { '1': 'Ada', '2': 'Grace' };
+
+export default function AsyncDemo() {
+  const [id, setId] = useState('1');
+  const { data, error, loading, reload } = useAsync(
+    async (signal) => {
+      const name = await fakeRequest(users[id], signal);
+      if (!name) throw new Error(`No user ${id}`);
+      return name;
+    },
+    [id],
+  );
+
+  return (
+    <>
+      <select
+        aria-label="user"
+        value={id}
+        onChange={(e) => setId(e.target.value)}
+      >
+        <option value="1">User 1</option>
+        <option value="2">User 2</option>
+        <option value="3">User 3</option>
+      </select>
+      <button onClick={reload}>Reload</button>
+      {loading ? (
+        <p>Loading…</p>
+      ) : error ? (
+        <p className="error">Error: {(error as Error).message}</p>
+      ) : (
+        <p>Name: {data}</p>
+      )}
+    </>
+  );
+}
+```
+
+- An outdated run is aborted through its `signal` and its result ignored.
+- Dependencies must be primitives or memoized values.
+- `data` is cleared when the dependencies change and kept during `reload`.
+
+- [useAsyncReducer](https://wuuster.github.io/koiwu/useAsyncReducer/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useValidation](https://wuuster.github.io/koiwu/useValidation/)
+
+# useAsyncReducer
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAsyncReducer/)
+
+State that follows actions, some of them async, such as a cart that saves on the server.
+
+Since 0.1.0
+
+Like `useReducer`, but `dispatch` also accepts an async function that can dispatch more actions and read the latest state. The third value is `true` while any async action is running.
+
+## API
+
+```ts
+function useAsyncReducer<S, A>(reducer: (state: S, action: A) => S, initialState: S | (() => S), options?: HookOptions): readonly [S, AsyncDispatch<S, A>, boolean];
+```
+
+```ts
+interface HookOptions {
+    /** A name for this value in developer tools. */
+    label?: string;
+}
+
+interface AsyncDispatch<S, A> {
+    <R>(action: AsyncAction<S, A, R>): Promise<R>;
+    (action: A): void;
+}
+
+type AsyncAction<S, A, R = unknown> = (dispatch: AsyncDispatch<S, A>, getState: () => S) => Promise<R>;
+```
+
+## Example
+
+```tsx
+import { useAsyncReducer } from '@koiwu/react-hooklink';
+
+/** Stands in for a server, so the demo needs no network. */
+function fakeRequest<T>(value: T, signal?: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => resolve(value), 700);
+    signal?.addEventListener('abort', () => {
+      clearTimeout(timer);
+      reject(new DOMException('Aborted', 'AbortError'));
+    });
+  });
+}
+
+interface Inbox {
+  messages: string[];
+}
+
+type InboxAction = { type: 'received'; text: string };
+
+const inboxReducer = (state: Inbox, action: InboxAction): Inbox => ({
+  messages: [...state.messages, action.text],
+});
+
+export default function AsyncReducerDemo() {
+  const [inbox, dispatch, pending] = useAsyncReducer(inboxReducer, { messages: [] });
+
+  const receive = () =>
+    dispatch(async (dispatch, getState) => {
+      const text = await fakeRequest(`Message ${getState().messages.length + 1}`);
+      dispatch({ type: 'received', text });
+    });
+
+  return (
+    <>
+      <button onClick={receive} disabled={pending}>
+        {pending ? 'Fetching…' : 'Fetch message'}
+      </button>
+      <p>{inbox.messages.join(', ') || 'No messages.'}</p>
+    </>
+  );
+}
+```
+
+- `dispatch` also takes an async function that can dispatch more actions and read the latest state.
+- The third value is `true` while any async action is running.
+
+- [createReducerHook](https://wuuster.github.io/koiwu/createReducerHook/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+
+# createReducerHook
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createReducerHook/)
+
+A reducer written as plain functions, with typed actions, instead of a switch statement.
+
+Since 0.1.0
+
+Builds a reducer hook from plain functions, with typed actions. Each function takes the state first; anything after it becomes the action's arguments. Call it outside your components.
+
+## API
+
+```ts
+function createReducerHook<S, H extends Handlers<S>>(initialState: S, handlers: H): (startWith?: S, options?: HookOptions) => readonly [S, ReducerActions<H>];
+```
+
+```ts
+type Handlers<S> = Record<string, (state: S, ...args: never[]) => S>;
+
+interface HookOptions {
+    /** A name for this value in developer tools. */
+    label?: string;
+}
+
+/** One function per handler, taking the arguments that follow `state`. */
+type ReducerActions<H> = {
+    [K in keyof H]: H[K] extends (state: never, ...args: infer Args) => unknown ? (...args: Args) => void : never;
+};
+```
+
+## Example
+
+```tsx
+import { createReducerHook } from '@koiwu/react-hooklink';
+
+const useCounter = createReducerHook(0, {
+  add: (count, amount: number) => count + amount,
+  reset: () => 0,
+});
+
+export default function ReducerHookDemo() {
+  const [count, actions] = useCounter();
+
+  return (
+    <>
+      <button onClick={() => actions.add(1)}>+1</button>
+      <button onClick={() => actions.add(10)}>+10</button>
+      <button onClick={actions.reset}>Reset</button>
+      <p>Total: {count}</p>
+    </>
+  );
+}
+```
+
+- Call it outside your components.
+- Each function takes the state first; anything after it becomes the action's arguments.
+
+- [useAsyncReducer](https://wuuster.github.io/koiwu/useAsyncReducer/)
+- [useStateMachine](https://wuuster.github.io/koiwu/useStateMachine/)
+
+# createStrictContext
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createStrictContext/)
+
+A context that must always have a provider, so forgetting it fails loudly in development instead of giving `undefined`.
+
+Since 0.1.0
+
+A context whose hook throws a clear error when the provider is missing. Returns `[Provider, useValue]`.
+
+## API
+
+```ts
+function createStrictContext<T>(name: string): readonly [(props: ContextProviderProps<T>) => ReactElement, () => T];
+```
+
+```ts
+interface ContextProviderProps<T> {
+    value: T;
+    children?: ReactNode;
+}
+```
+
+## Example
+
+```tsx
+import { Component, type ReactNode } from 'react';
+import { createStrictContext, useBoolean } from '@koiwu/react-hooklink';
+
+const [NameProvider, useName] = createStrictContext<string>('Name');
+
+function Greeting() {
+  return <p>Hello, {useName()}.</p>;
+}
+
+class ShowError extends Component<{ children: ReactNode }, { message: string }> {
+  state = { message: '' };
+
+  static getDerivedStateFromError(error: Error) {
+    return { message: error.message };
+  }
+
+  render() {
+    const { message } = this.state;
+    return message ? <p className="error">{message}</p> : this.props.children;
+  }
+}
+
+export default function StrictContextDemo() {
+  const broken = useBoolean();
+
+  return (
+    <>
+      <NameProvider value="Koi">
+        <Greeting />
+      </NameProvider>
+      <button onClick={broken.toggle}>{broken.value ? 'Hide' : 'Try it without a provider'}</button>
+      {broken.value && (
+        <ShowError>
+          <Greeting />
+        </ShowError>
+      )}
+    </>
+  );
+}
+```
+
+- It returns `[Provider, useValue]`, fully typed.
+
+- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
+
+# createSelectableContext
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createSelectableContext/)
+
+A context with a lot of state, where each consumer should render only when the part it uses changes.
+
+Since 0.1.0
+
+A context whose consumers re-render only when the part they select changes. Give the provider a new value instead of mutating the old one. If your selector builds a new object or array, pass a second function that says when two results are equal.
+
+A consumer still re-renders when its parent does, so wrap it in `memo` or pass it to the provider as `children`.
+
+React can pause a transition partway. If the value is changing, it then redoes the whole update without pausing, so that every component sees the same data, as happens with Redux and Zustand. So:
+
+- A value built while rendering, such as `value={{ user, count }}`, is new every time. Build it with `useMemo`, so that transitions which do not change it can still pause.
+- Write selectors that cope with data that is not there yet, such as `state.people[id]?.name`. One that throws here can make React log an error and recover by putting the waiting update on screen at once, loading fallbacks included.
+
+## API
+
+```ts
+function createSelectableContext<T>(name: string): readonly [(props: ContextProviderProps<T>) => ReactElement, UseContextSelector<T>];
+```
+
+```ts
+interface ContextProviderProps<T> {
+    value: T;
+    children?: ReactNode;
+}
+
+type UseContextSelector<T> = <R>(selector: (value: T) => R, isEqual?: (previous: R, next: R) => boolean) => R;
+```
+
+## Example
+
+```tsx
+import { memo, useEffect, useRef } from 'react';
+import { createSelectableContext, useObjectState } from '@koiwu/react-hooklink';
+
+interface Store {
+  user: string;
+  count: number;
+}
+
+const [StoreProvider, useStore] = createSelectableContext<Store>('Store');
+
+function useRenderStamp() {
+  const ref = useRef<HTMLElement>(null);
+  const renders = useRef(0);
+  useEffect(() => {
+    renders.current++;
+    if (ref.current) ref.current.textContent = `Renders: ${renders.current}`;
+  });
+  return ref;
+}
+
+const UserName = memo(function UserName() {
+  const user = useStore((store) => store.user);
+  const stamp = useRenderStamp();
+
+  return (
+    <p>
+      User: {user} <small ref={stamp} />
+    </p>
+  );
+});
+
+const Count = memo(function Count() {
+  const count = useStore((store) => store.count);
+  const stamp = useRenderStamp();
+
+  return (
+    <p>
+      Count: {count} <small ref={stamp} />
+    </p>
+  );
+});
+
+export default function SelectableContextDemo() {
+  const [store, update] = useObjectState<Store>({ user: 'Koi', count: 0 });
+
+  return (
+    <>
+      <StoreProvider value={store}>
+        <button onClick={() => update((s) => ({ count: s.count + 1 }))}>
+          Count up
+        </button>
+        <button onClick={() => update((s) => ({ user: s.user === 'Koi' ? 'Lofa' : 'Koi' }))}>
+          Switch user
+        </button>
+        <UserName />
+        <Count />
+      </StoreProvider>
+    </>
+  );
+}
+```
+
+- Give the provider a new value instead of mutating the old one.
+- A consumer still renders when its parent does: wrap it in `memo`, or pass it as `children`.
+
+- [createStrictContext](https://wuuster.github.io/koiwu/createStrictContext/)
+- [useGlobalState](https://wuuster.github.io/koiwu/useGlobalState/)

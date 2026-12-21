@@ -1,6 +1,6 @@
 # ErrorSummary
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/ErrorSummary/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ErrorSummary/)
 
 A list of what is wrong, at the top of the form, with a link to each field.
 
@@ -42,6 +42,6 @@ export function ErrorSummaryDemo() {
 - A form-level error (one that belongs to no field, such as “The server is not reachable”) is shown here too.
 - It does not replace the message under each field. Show both.
 
-- [SubmitButton](https://wuuster.github.io/hooklink-demo/SubmitButton/)
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
-- [Field](https://wuuster.github.io/hooklink-demo/Field/)
+- [SubmitButton](https://wuuster.github.io/koiwu/SubmitButton/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [Field](https://wuuster.github.io/koiwu/Field/)

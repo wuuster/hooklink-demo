@@ -1,6 +1,6 @@
 # useDataViewState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataViewState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataViewState/)
 
 The state of a view: what is sorted, filtered and searched, which page, and which rows are picked. Pass it to every part that should agree.
 
@@ -38,6 +38,6 @@ export function UseDataViewStateDemo() {
 - It is plain state with no data in it. Charts, the table and `DataFilters` read `state.query` and write filters, so one hook lets them all narrow together.
 - `selection.all` means every row that matches is selected, even those never loaded: the engine counts them.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [DataFilters](https://wuuster.github.io/hooklink-demo/DataFilters/)
-- [useSavedView](https://wuuster.github.io/hooklink-demo/useSavedView/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
+- [useSavedView](https://wuuster.github.io/koiwu/useSavedView/)

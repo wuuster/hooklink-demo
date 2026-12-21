@@ -1,6 +1,6 @@
 # useDataHistory
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataHistory/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataHistory/)
 
 Edit cells and undo them. The edits are kept by the engine as patches; the file on disk is never changed.
 
@@ -33,5 +33,5 @@ export function UseDataHistoryDemo({ data }: { data: UseDataSource }) {
 - Export the edited data with the table's Export button, or from `data.source.export`.
 - `DataTable` with `editable` uses this hook for its undo and redo.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [useDataSource](https://wuuster.github.io/hooklink-demo/useDataSource/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)

@@ -1,6 +1,6 @@
 # useChartData
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useChartData/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useChartData/)
 
 The numbers behind a chart, without drawing one. Feed them to any chart library.
 
@@ -32,6 +32,6 @@ export function UseChartDataDemo({ data }: { data: UseDataSource }) {
 - The chart components of the UI package are built on this hook, so what they draw is exactly what you get.
 - A series has `points` (`x`, `y`, `bucket`) and the `buckets` with their ranges.
 
-- [useChartDataSet](https://wuuster.github.io/hooklink-demo/useChartDataSet/)
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
-- [Histogram](https://wuuster.github.io/hooklink-demo/Histogram/)
+- [useChartDataSet](https://wuuster.github.io/koiwu/useChartDataSet/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)

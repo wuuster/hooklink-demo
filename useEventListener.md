@@ -1,6 +1,6 @@
 # useEventListener
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useEventListener/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useEventListener/)
 
 Listening to `window`, `document` or an element without writing the add and remove yourself.
 
@@ -50,5 +50,5 @@ export default function EventListenerDemo() {
 - Leave the target out to listen on `window`.
 - The `signal` option of `addEventListener` is supported.
 
-- [useKeyStroke](https://wuuster.github.io/hooklink-demo/useKeyStroke/)
-- [useElement](https://wuuster.github.io/hooklink-demo/useElement/)
+- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
+- [useElement](https://wuuster.github.io/koiwu/useElement/)

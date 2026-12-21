@@ -1,6 +1,6 @@
 # useWatch
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useWatch/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useWatch/)
 
 Showing something that depends on a form value, such as a live preview or a total.
 
@@ -132,5 +132,5 @@ export default function WatchDemo() {
 
 - Give it a path to render again for that field alone; leave the path out to follow every value.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useField](https://wuuster.github.io/hooklink-demo/useField/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useField](https://wuuster.github.io/koiwu/useField/)

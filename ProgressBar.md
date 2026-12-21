@@ -1,6 +1,6 @@
 # ProgressBar
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/ProgressBar/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ProgressBar/)
 
 Shows how far something has got, with a name so it is not just a moving bar.
 
@@ -36,5 +36,5 @@ export function ProgressBarDemo() {
 - Screen readers do not announce every change of a progress bar. For a long task, also announce milestones through `useAnnouncer`.
 - With reduced motion, the indeterminate bar shows stripes instead of sliding.
 
-- [Skeleton](https://wuuster.github.io/hooklink-demo/Skeleton/)
-- [FileDrop](https://wuuster.github.io/hooklink-demo/FileDrop/)
+- [Skeleton](https://wuuster.github.io/koiwu/Skeleton/)
+- [FileDrop](https://wuuster.github.io/koiwu/FileDrop/)

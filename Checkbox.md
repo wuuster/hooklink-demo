@@ -1,6 +1,6 @@
 # Checkbox
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Checkbox/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Checkbox/)
 
 One yes or no. For several choices from a list, use `CheckboxGroup`.
 
@@ -30,5 +30,5 @@ export function CheckboxDemo() {
 - A terms box is the classic case: set `required` in the form's rules, and the error reads “Accept the terms to continue”.
 - Use a `Switch` for something that takes effect at once.
 
-- [CheckboxGroup](https://wuuster.github.io/hooklink-demo/CheckboxGroup/)
-- [Switch](https://wuuster.github.io/hooklink-demo/Switch/)
+- [CheckboxGroup](https://wuuster.github.io/koiwu/CheckboxGroup/)
+- [Switch](https://wuuster.github.io/koiwu/Switch/)

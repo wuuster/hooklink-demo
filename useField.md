@@ -1,6 +1,6 @@
 # useField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useField/)
 
 One input of a large form, in a small component of its own, so the rest of the form does not render when it changes.
 
@@ -169,5 +169,5 @@ export default function FieldDemo() {
 
 - `props` goes on a native input and `errorProps` on the element that shows the message.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useWatch](https://wuuster.github.io/hooklink-demo/useWatch/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useWatch](https://wuuster.github.io/koiwu/useWatch/)

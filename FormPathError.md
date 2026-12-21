@@ -1,6 +1,6 @@
 # FormPathError
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/FormPathError/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/FormPathError/)
 
 Catching the error a form throws for an unsafe path, such as one built from user input.
 
@@ -45,5 +45,5 @@ export default function PathErrorDemo() {
 
 - A path that is empty, too long or too deep, or that names `__proto__`, `constructor` or `prototype`, throws instead of writing anywhere.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useField](https://wuuster.github.io/hooklink-demo/useField/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useField](https://wuuster.github.io/koiwu/useField/)

@@ -1,6 +1,6 @@
 # ColumnFilter
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/ColumnFilter/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ColumnFilter/)
 
 The control for one column's filter. `DataTable` and `DataFilters` are built from it.
 
@@ -34,5 +34,5 @@ export function ColumnFilterDemo({ data }: { data: UseDataSource }) {
 - Use it to build your own filter UI: a row of selects, a drawer, a saved-filters menu.
 - Passing `null` to `onChange` clears the filter. With `state.setColumnFilter(column, filter)` it is one line to wire up.
 
-- [DataFilters](https://wuuster.github.io/hooklink-demo/DataFilters/)
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
+- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)

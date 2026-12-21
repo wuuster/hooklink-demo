@@ -1,6 +1,6 @@
 # useThrottle
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useThrottle/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useThrottle/)
 
 A value that changes very fast, such as a scroll position or a slider, where you want updates now and then, not only at the end.
 
@@ -41,5 +41,5 @@ export default function ThrottleDemo() {
 
 - The latest value always arrives, even if it falls between two intervals.
 
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
-- [useScroll](https://wuuster.github.io/hooklink-demo/useScroll/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useScroll](https://wuuster.github.io/koiwu/useScroll/)

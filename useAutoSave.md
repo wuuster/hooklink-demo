@@ -1,6 +1,6 @@
 # useAutoSave
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useAutoSave/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAutoSave/)
 
 Saving a draft or a setting a moment after the user stops typing, without a Save button.
 
@@ -78,5 +78,5 @@ export default function AutoSaveDemo() {
 - A failed save is not retried by itself; the next change, or `flush()`, tries again.
 - Nothing is saved on the first render, and a save on unmount is opt-in with `saveOnUnmount`.
 
-- [useDirtyState](https://wuuster.github.io/hooklink-demo/useDirtyState/)
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
+- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)

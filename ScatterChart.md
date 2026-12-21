@@ -1,6 +1,6 @@
 # ScatterChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/ScatterChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ScatterChart/)
 
 Two columns plotted against each other, to see whether they move together.
 
@@ -26,5 +26,5 @@ export function ScatterChartDemo({ data }: { data: UseDataSource }) {
 - The sample is stated beneath the chart (“3,000 of 500,000 points”), so nobody reads a sample as the whole.
 - Points can be reached from the keyboard, and the table view lists them.
 
-- [Histogram](https://wuuster.github.io/hooklink-demo/Histogram/)
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)

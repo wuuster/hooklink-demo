@@ -1,6 +1,6 @@
 # Hooklink
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/)
 
 Typed React hooks, form controls, charts and browser data tools.
 
@@ -10,129 +10,136 @@ npm install @koiwu/react-hooklink
 
 ## Guides
 
-- [Getting started](https://wuuster.github.io/hooklink-demo/getting-started/)
-- [Recipes](https://wuuster.github.io/hooklink-demo/recipes/)
-- [Choosing a hook](https://wuuster.github.io/hooklink-demo/compare/)
-- [Benchmarks](https://wuuster.github.io/hooklink-demo/benchmarks/)
-- [Versions & migration](https://wuuster.github.io/hooklink-demo/versions/)
-- [What's new in 1.2](https://wuuster.github.io/hooklink-demo/whats-new/)
-- [Form components](https://wuuster.github.io/hooklink-demo/components/)
-- [Data table](https://wuuster.github.io/hooklink-demo/data-table/)
-- [Charts](https://wuuster.github.io/hooklink-demo/charts/)
-- [Dashboard](https://wuuster.github.io/hooklink-demo/dashboard/)
-- [Data engine](https://wuuster.github.io/hooklink-demo/data-engine/)
-- [Changelog](https://wuuster.github.io/hooklink-demo/changelog/)
+- [Getting started](https://wuuster.github.io/koiwu/getting-started/)
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+- [Benchmarks](https://wuuster.github.io/koiwu/benchmarks/)
+- [Versions & migration](https://wuuster.github.io/koiwu/versions/)
+- [What's new in 1.2](https://wuuster.github.io/koiwu/whats-new/)
+- [Form components](https://wuuster.github.io/koiwu/components/)
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Charts](https://wuuster.github.io/koiwu/charts/)
+- [Dashboard](https://wuuster.github.io/koiwu/dashboard/)
+- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
+- [Changelog](https://wuuster.github.io/koiwu/changelog/)
+- [Debounce a search input in React](https://wuuster.github.io/koiwu/debounce-search-input/)
+- [Validate a React form with Zod](https://wuuster.github.io/koiwu/validate-form-zod/)
+- [Open a large CSV in the browser](https://wuuster.github.io/koiwu/open-large-csv/)
+- [Developer tools: the inspector](https://wuuster.github.io/koiwu/inspector/)
+- [Contribute to Hooklink](https://wuuster.github.io/koiwu/contribute/)
+- [Hooklink forms or React Hook Form?](https://wuuster.github.io/koiwu/vs-react-hook-form/)
+- [Hooklink DataTable or TanStack Table?](https://wuuster.github.io/koiwu/vs-tanstack-table/)
 
 ## Core
 
-- [useBoolean](https://wuuster.github.io/hooklink-demo/useBoolean/)
-- [useObjectState](https://wuuster.github.io/hooklink-demo/useObjectState/)
-- [useArray](https://wuuster.github.io/hooklink-demo/useArray/)
-- [useStateRef](https://wuuster.github.io/hooklink-demo/useStateRef/)
-- [useResettableState](https://wuuster.github.io/hooklink-demo/useResettableState/)
-- [usePrevious](https://wuuster.github.io/hooklink-demo/usePrevious/)
-- [useGlobalState](https://wuuster.github.io/hooklink-demo/useGlobalState/)
-- [useDerivedState](https://wuuster.github.io/hooklink-demo/useDerivedState/)
-- [useStateMachine](https://wuuster.github.io/hooklink-demo/useStateMachine/)
-- [useLocalStorage](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
-- [useSessionStorage](https://wuuster.github.io/hooklink-demo/useSessionStorage/)
-- [usePersistedState](https://wuuster.github.io/hooklink-demo/usePersistedState/)
-- [useURLState](https://wuuster.github.io/hooklink-demo/useURLState/)
-- [useCookie](https://wuuster.github.io/hooklink-demo/useCookie/)
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
-- [useThrottle](https://wuuster.github.io/hooklink-demo/useThrottle/)
-- [useTimeout](https://wuuster.github.io/hooklink-demo/useTimeout/)
-- [useInterval](https://wuuster.github.io/hooklink-demo/useInterval/)
-- [useEventCallback](https://wuuster.github.io/hooklink-demo/useEventCallback/)
-- [useElement](https://wuuster.github.io/hooklink-demo/useElement/)
-- [useElementSize](https://wuuster.github.io/hooklink-demo/useElementSize/)
-- [useWindowSize](https://wuuster.github.io/hooklink-demo/useWindowSize/)
-- [useEventListener](https://wuuster.github.io/hooklink-demo/useEventListener/)
-- [useClickOutside](https://wuuster.github.io/hooklink-demo/useClickOutside/)
-- [useKeyStroke](https://wuuster.github.io/hooklink-demo/useKeyStroke/)
-- [useScroll](https://wuuster.github.io/hooklink-demo/useScroll/)
-- [useIntersectionObserver](https://wuuster.github.io/hooklink-demo/useIntersectionObserver/)
-- [useMediaQuery](https://wuuster.github.io/hooklink-demo/useMediaQuery/)
-- [useClipboard](https://wuuster.github.io/hooklink-demo/useClipboard/)
-- [useIdle](https://wuuster.github.io/hooklink-demo/useIdle/)
-- [useOnlineStatus](https://wuuster.github.io/hooklink-demo/useOnlineStatus/)
-- [usePageVisibility](https://wuuster.github.io/hooklink-demo/usePageVisibility/)
-- [useReducedMotion](https://wuuster.github.io/hooklink-demo/useReducedMotion/)
-- [useScrollLock](https://wuuster.github.io/hooklink-demo/useScrollLock/)
-- [useRestoreFocus](https://wuuster.github.io/hooklink-demo/useRestoreFocus/)
-- [useFocusTrap](https://wuuster.github.io/hooklink-demo/useFocusTrap/)
-- [useInert](https://wuuster.github.io/hooklink-demo/useInert/)
-- [useAnnouncer](https://wuuster.github.io/hooklink-demo/useAnnouncer/)
-- [useRovingTabIndex](https://wuuster.github.io/hooklink-demo/useRovingTabIndex/)
-- [useFocusVisible](https://wuuster.github.io/hooklink-demo/useFocusVisible/)
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useField](https://wuuster.github.io/hooklink-demo/useField/)
-- [useFieldArray](https://wuuster.github.io/hooklink-demo/useFieldArray/)
-- [useWatch](https://wuuster.github.io/hooklink-demo/useWatch/)
-- [useFormState](https://wuuster.github.io/hooklink-demo/useFormState/)
-- [useValidation](https://wuuster.github.io/hooklink-demo/useValidation/)
-- [useDirtyState](https://wuuster.github.io/hooklink-demo/useDirtyState/)
-- [useAutoSave](https://wuuster.github.io/hooklink-demo/useAutoSave/)
-- [useMultiStepForm](https://wuuster.github.io/hooklink-demo/useMultiStepForm/)
-- [FormPathError](https://wuuster.github.io/hooklink-demo/FormPathError/)
-- [useAsync](https://wuuster.github.io/hooklink-demo/useAsync/)
-- [useAsyncReducer](https://wuuster.github.io/hooklink-demo/useAsyncReducer/)
-- [createReducerHook](https://wuuster.github.io/hooklink-demo/createReducerHook/)
-- [createStrictContext](https://wuuster.github.io/hooklink-demo/createStrictContext/)
-- [createSelectableContext](https://wuuster.github.io/hooklink-demo/createSelectableContext/)
+- [useBoolean](https://wuuster.github.io/koiwu/useBoolean/)
+- [useObjectState](https://wuuster.github.io/koiwu/useObjectState/)
+- [useArray](https://wuuster.github.io/koiwu/useArray/)
+- [useStateRef](https://wuuster.github.io/koiwu/useStateRef/)
+- [useResettableState](https://wuuster.github.io/koiwu/useResettableState/)
+- [usePrevious](https://wuuster.github.io/koiwu/usePrevious/)
+- [useGlobalState](https://wuuster.github.io/koiwu/useGlobalState/)
+- [useDerivedState](https://wuuster.github.io/koiwu/useDerivedState/)
+- [useStateMachine](https://wuuster.github.io/koiwu/useStateMachine/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [useSessionStorage](https://wuuster.github.io/koiwu/useSessionStorage/)
+- [usePersistedState](https://wuuster.github.io/koiwu/usePersistedState/)
+- [useURLState](https://wuuster.github.io/koiwu/useURLState/)
+- [useCookie](https://wuuster.github.io/koiwu/useCookie/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useThrottle](https://wuuster.github.io/koiwu/useThrottle/)
+- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+- [useInterval](https://wuuster.github.io/koiwu/useInterval/)
+- [useEventCallback](https://wuuster.github.io/koiwu/useEventCallback/)
+- [useElement](https://wuuster.github.io/koiwu/useElement/)
+- [useElementSize](https://wuuster.github.io/koiwu/useElementSize/)
+- [useWindowSize](https://wuuster.github.io/koiwu/useWindowSize/)
+- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
+- [useClickOutside](https://wuuster.github.io/koiwu/useClickOutside/)
+- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
+- [useScroll](https://wuuster.github.io/koiwu/useScroll/)
+- [useIntersectionObserver](https://wuuster.github.io/koiwu/useIntersectionObserver/)
+- [useMediaQuery](https://wuuster.github.io/koiwu/useMediaQuery/)
+- [useClipboard](https://wuuster.github.io/koiwu/useClipboard/)
+- [useIdle](https://wuuster.github.io/koiwu/useIdle/)
+- [useOnlineStatus](https://wuuster.github.io/koiwu/useOnlineStatus/)
+- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
+- [useReducedMotion](https://wuuster.github.io/koiwu/useReducedMotion/)
+- [useScrollLock](https://wuuster.github.io/koiwu/useScrollLock/)
+- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)
+- [useAnnouncer](https://wuuster.github.io/koiwu/useAnnouncer/)
+- [useRovingTabIndex](https://wuuster.github.io/koiwu/useRovingTabIndex/)
+- [useFocusVisible](https://wuuster.github.io/koiwu/useFocusVisible/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useField](https://wuuster.github.io/koiwu/useField/)
+- [useFieldArray](https://wuuster.github.io/koiwu/useFieldArray/)
+- [useWatch](https://wuuster.github.io/koiwu/useWatch/)
+- [useFormState](https://wuuster.github.io/koiwu/useFormState/)
+- [useValidation](https://wuuster.github.io/koiwu/useValidation/)
+- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
+- [useMultiStepForm](https://wuuster.github.io/koiwu/useMultiStepForm/)
+- [FormPathError](https://wuuster.github.io/koiwu/FormPathError/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+- [useAsyncReducer](https://wuuster.github.io/koiwu/useAsyncReducer/)
+- [createReducerHook](https://wuuster.github.io/koiwu/createReducerHook/)
+- [createStrictContext](https://wuuster.github.io/koiwu/createStrictContext/)
+- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
 
 ## UI and data
 
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
-- [PasswordField](https://wuuster.github.io/hooklink-demo/PasswordField/)
-- [TextArea](https://wuuster.github.io/hooklink-demo/TextArea/)
-- [SearchField](https://wuuster.github.io/hooklink-demo/SearchField/)
-- [DateField](https://wuuster.github.io/hooklink-demo/DateField/)
-- [NumberField](https://wuuster.github.io/hooklink-demo/NumberField/)
-- [CurrencyField](https://wuuster.github.io/hooklink-demo/CurrencyField/)
-- [Select](https://wuuster.github.io/hooklink-demo/Select/)
-- [Combobox](https://wuuster.github.io/hooklink-demo/Combobox/)
-- [Slider](https://wuuster.github.io/hooklink-demo/Slider/)
-- [FileDrop](https://wuuster.github.io/hooklink-demo/FileDrop/)
-- [Checkbox](https://wuuster.github.io/hooklink-demo/Checkbox/)
-- [Switch](https://wuuster.github.io/hooklink-demo/Switch/)
-- [RadioGroup](https://wuuster.github.io/hooklink-demo/RadioGroup/)
-- [StateSwitch](https://wuuster.github.io/hooklink-demo/StateSwitch/)
-- [CheckboxGroup](https://wuuster.github.io/hooklink-demo/CheckboxGroup/)
-- [Field](https://wuuster.github.io/hooklink-demo/Field/)
-- [SubmitButton](https://wuuster.github.io/hooklink-demo/SubmitButton/)
-- [ErrorSummary](https://wuuster.github.io/hooklink-demo/ErrorSummary/)
-- [ProgressBar](https://wuuster.github.io/hooklink-demo/ProgressBar/)
-- [Skeleton](https://wuuster.github.io/hooklink-demo/Skeleton/)
-- [Pagination](https://wuuster.github.io/hooklink-demo/Pagination/)
-- [Steps](https://wuuster.github.io/hooklink-demo/Steps/)
-- [Tooltip](https://wuuster.github.io/hooklink-demo/Tooltip/)
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [DataFilters](https://wuuster.github.io/hooklink-demo/DataFilters/)
-- [ColumnFilter](https://wuuster.github.io/hooklink-demo/ColumnFilter/)
-- [BarChart](https://wuuster.github.io/hooklink-demo/BarChart/)
-- [DonutChart](https://wuuster.github.io/hooklink-demo/DonutChart/)
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
-- [AreaChart](https://wuuster.github.io/hooklink-demo/AreaChart/)
-- [Histogram](https://wuuster.github.io/hooklink-demo/Histogram/)
-- [ScatterChart](https://wuuster.github.io/hooklink-demo/ScatterChart/)
-- [CandlestickChart](https://wuuster.github.io/hooklink-demo/CandlestickChart/)
-- [Sparkline](https://wuuster.github.io/hooklink-demo/Sparkline/)
-- [StatCard](https://wuuster.github.io/hooklink-demo/StatCard/)
-- [useDataSource](https://wuuster.github.io/hooklink-demo/useDataSource/)
-- [useDataViewState](https://wuuster.github.io/hooklink-demo/useDataViewState/)
-- [useDataView](https://wuuster.github.io/hooklink-demo/useDataView/)
-- [useDataSummary](https://wuuster.github.io/hooklink-demo/useDataSummary/)
-- [useDataSummaries](https://wuuster.github.io/hooklink-demo/useDataSummaries/)
-- [useDataGroups](https://wuuster.github.io/hooklink-demo/useDataGroups/)
-- [useChartData](https://wuuster.github.io/hooklink-demo/useChartData/)
-- [useChartDataSet](https://wuuster.github.io/hooklink-demo/useChartDataSet/)
-- [useSavedView](https://wuuster.github.io/hooklink-demo/useSavedView/)
-- [useDataHistory](https://wuuster.github.io/hooklink-demo/useDataHistory/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [PasswordField](https://wuuster.github.io/koiwu/PasswordField/)
+- [TextArea](https://wuuster.github.io/koiwu/TextArea/)
+- [SearchField](https://wuuster.github.io/koiwu/SearchField/)
+- [DateField](https://wuuster.github.io/koiwu/DateField/)
+- [NumberField](https://wuuster.github.io/koiwu/NumberField/)
+- [CurrencyField](https://wuuster.github.io/koiwu/CurrencyField/)
+- [Select](https://wuuster.github.io/koiwu/Select/)
+- [Combobox](https://wuuster.github.io/koiwu/Combobox/)
+- [Slider](https://wuuster.github.io/koiwu/Slider/)
+- [FileDrop](https://wuuster.github.io/koiwu/FileDrop/)
+- [Checkbox](https://wuuster.github.io/koiwu/Checkbox/)
+- [Switch](https://wuuster.github.io/koiwu/Switch/)
+- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
+- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
+- [CheckboxGroup](https://wuuster.github.io/koiwu/CheckboxGroup/)
+- [Field](https://wuuster.github.io/koiwu/Field/)
+- [SubmitButton](https://wuuster.github.io/koiwu/SubmitButton/)
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [Skeleton](https://wuuster.github.io/koiwu/Skeleton/)
+- [Pagination](https://wuuster.github.io/koiwu/Pagination/)
+- [Steps](https://wuuster.github.io/koiwu/Steps/)
+- [Tooltip](https://wuuster.github.io/koiwu/Tooltip/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
+- [ColumnFilter](https://wuuster.github.io/koiwu/ColumnFilter/)
+- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
+- [DonutChart](https://wuuster.github.io/koiwu/DonutChart/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [AreaChart](https://wuuster.github.io/koiwu/AreaChart/)
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
+- [ScatterChart](https://wuuster.github.io/koiwu/ScatterChart/)
+- [CandlestickChart](https://wuuster.github.io/koiwu/CandlestickChart/)
+- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [useDataView](https://wuuster.github.io/koiwu/useDataView/)
+- [useDataSummary](https://wuuster.github.io/koiwu/useDataSummary/)
+- [useDataSummaries](https://wuuster.github.io/koiwu/useDataSummaries/)
+- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
+- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
+- [useChartDataSet](https://wuuster.github.io/koiwu/useChartDataSet/)
+- [useSavedView](https://wuuster.github.io/koiwu/useSavedView/)
+- [useDataHistory](https://wuuster.github.io/koiwu/useDataHistory/)
 
 # Getting started
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/getting-started/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/getting-started/)
 
 Start with one toggle in a React 18 or 19 app. Try the example here before adding it to your project.
 
@@ -168,16 +175,16 @@ export default function Details() {
 
 Use Core for your own markup. Add UI to use ready-made controls. Add Data to query files locally, with or without UI.
 
-- [Recipes](https://wuuster.github.io/hooklink-demo/recipes/)
-- [Choosing a hook](https://wuuster.github.io/hooklink-demo/compare/)
-- [Form components](https://wuuster.github.io/hooklink-demo/components/)
-- [Data table](https://wuuster.github.io/hooklink-demo/data-table/)
-- [Charts](https://wuuster.github.io/hooklink-demo/charts/)
-- [Data engine](https://wuuster.github.io/hooklink-demo/data-engine/)
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+- [Form components](https://wuuster.github.io/koiwu/components/)
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Charts](https://wuuster.github.io/koiwu/charts/)
+- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
 
 # Recipes
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/recipes/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/recipes/)
 
 Three editable examples for common interactions. Each one uses the core package alone.
 
@@ -257,7 +264,7 @@ export default function Filters() {
 
 # Choosing a hook
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/compare/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/compare/)
 
 Start with the behavior you need. Follow a hook name to test it with a live example.
 
@@ -276,12 +283,12 @@ Start with the behavior you need. Follow a hook name to test it with a live exam
 | Keep Tab inside a custom modal | useFocusTrap | Contain keyboard focus. Prefer a native modal dialog when practical. |
 | Return focus to the opener | useRestoreFocus | Restore focus when the panel closes. Pair with containment for custom modals. |
 
-- [Recipes](https://wuuster.github.io/hooklink-demo/recipes/)
-- [Benchmarks](https://wuuster.github.io/hooklink-demo/benchmarks/)
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Benchmarks](https://wuuster.github.io/koiwu/benchmarks/)
 
 # Benchmarks
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/benchmarks/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/benchmarks/)
 
 Measure rendering and file processing on this device. Compare those results with build-time bundle sizes.
 
@@ -301,14 +308,14 @@ Each row is a separate production Vite build with React external, minification e
 
 # Versions & migration
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/versions/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/versions/)
 
 The live examples use core 1.2.0. Download a tagged README to check the API your project uses.
 
-- [1.2.0](https://wuuster.github.io/hooklink-demo/versions/1.2.0.md)
-- [1.1.0](https://wuuster.github.io/hooklink-demo/versions/1.1.0.md)
-- [1.0.1](https://wuuster.github.io/hooklink-demo/versions/1.0.1.md)
-- [1.0.0](https://wuuster.github.io/hooklink-demo/versions/1.0.0.md)
+- [1.2.0](https://wuuster.github.io/koiwu/versions/1.2.0.md)
+- [1.1.0](https://wuuster.github.io/koiwu/versions/1.1.0.md)
+- [1.0.1](https://wuuster.github.io/koiwu/versions/1.0.1.md)
+- [1.0.0](https://wuuster.github.io/koiwu/versions/1.0.0.md)
 
 ## Upgrade from 1.0 or 1.1
 
@@ -320,13 +327,13 @@ npm install @koiwu/react-hooklink@1.2.0
 - If you tested an early form preview, remove the `draft` option. Released `useForm` holds values in memory. Choose the fields and storage destination yourself if using `useAutoSave`.
 - UI and Data are optional packages at 0.1.0. Pin those versions if you need the APIs shown here. Recheck imports, styles and bundler support for the worker before upgrading.
 
-- [What's new in 1.2](https://wuuster.github.io/hooklink-demo/whats-new/)
-- [Changelog](https://wuuster.github.io/hooklink-demo/changelog/)
-- [Recipes](https://wuuster.github.io/hooklink-demo/recipes/)
+- [What's new in 1.2](https://wuuster.github.io/koiwu/whats-new/)
+- [Changelog](https://wuuster.github.io/koiwu/changelog/)
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
 
 # What's new in 1.2
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/whats-new/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/whats-new/)
 
 Start with the core hooks for your own forms. Add UI for ready-made controls, or combine UI and data for interactive tables and charts.
 
@@ -377,16 +384,16 @@ The components are checked with axe (including colour contrast and target size) 
 
 ## Where to go next
 
-- [Form components](https://wuuster.github.io/hooklink-demo/components/)
-- [Data table](https://wuuster.github.io/hooklink-demo/data-table/)
-- [Charts](https://wuuster.github.io/hooklink-demo/charts/)
-- [Dashboard](https://wuuster.github.io/hooklink-demo/dashboard/)
-- [Data engine](https://wuuster.github.io/hooklink-demo/data-engine/)
-- [Changelog](https://wuuster.github.io/hooklink-demo/changelog/)
+- [Form components](https://wuuster.github.io/koiwu/components/)
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Charts](https://wuuster.github.io/koiwu/charts/)
+- [Dashboard](https://wuuster.github.io/koiwu/dashboard/)
+- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
+- [Changelog](https://wuuster.github.io/koiwu/changelog/)
 
 # Form components
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/components/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/components/)
 
 Plain HTML elements, one stylesheet you can override, and no dependencies besides React and the hooks package.
 
@@ -437,7 +444,7 @@ Built toward WCAG 2.2 AA and tested with axe in three browser engines, in light 
 
 # Data table
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/data-table/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/data-table/)
 
 Explore large files in a React table. Sort, filter, search and edit rows in a Web Worker, then export the result without changing the original file.
 
@@ -473,7 +480,7 @@ It needs `@koiwu/react-hooklink-data`, as a separate import, so a site that only
 
 # Charts
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/charts/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/charts/)
 
 Eight charts, a stat card, and a shared view that links them to the table. Drawn as SVG from numbers the worker has already reduced, so a chart of a 100 MB file is as light as a chart of a small one.
 
@@ -529,7 +536,7 @@ What the charts do not do: no second value axis (draw two charts), no zoom by dr
 
 # Dashboard
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/dashboard/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/dashboard/)
 
 Stat cards, charts and a table that narrow together, on a sample you can grow to 500,000 rows or on a file of your own.
 
@@ -563,7 +570,7 @@ export function Report({ files }: { files: File[] }) {
 
 # Data engine
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/data-engine/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/data-engine/)
 
 It reads a file in pieces in a Web Worker, and React hooks give you one page of rows at a time. It sits under the table and charts, and is useful without them.
 
@@ -629,13 +636,201 @@ Not measured yet: real desktop Safari (WebKit here is Playwright's build), phone
 
 # Changelog
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/changelog/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/changelog/)
 
 Every release of the core package since the first, newest first, with the packages that joined it in 1.2.
 
+# Debounce a search input in React
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/debounce-search-input/)
+
+Keep the input immediate and delay only the work that follows it.
+
+### CitySearch
+
+```tsx
+import { useState } from 'react';
+import { useDebounce } from '@koiwu/react-hooklink';
+
+const cities = ['Accra', 'Boston', 'Cairo', 'Denver', 'Lagos', 'Lima'];
+
+export function CitySearch() {
+  const [text, setText] = useState('');
+  const query = useDebounce(text, 300);
+  const found = cities.filter((city) => city.toLowerCase().includes(query.toLowerCase()));
+
+  return (
+    <>
+      <label>
+        Search cities
+        <input type="search" value={text} onChange={(event) => setText(event.target.value)} />
+      </label>
+      <ul>
+        {found.map((city) => (
+          <li key={city}>{city}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+```
+
+The input holds `text`, so it never lags. The list reads `query`, which changes 300 ms after the last keystroke. Pass a primitive or memoized value: a new object on every render never settles.
+
+To check what is typed against a server, use useValidation instead: it also aborts the old request and never shows an old answer.
+
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+
+# Validate a React form with Zod
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/validate-form-zod/)
+
+Give useForm a schema. It accepts anything that follows Standard Schema, so Zod needs no adapter.
+
+```sh
+npm install @koiwu/react-hooklink zod
+```
+
+```tsx
+import { useForm } from '@koiwu/react-hooklink';
+import { z } from 'zod';
+
+const schema = z.object({
+  email: z.email('Enter an email address'),
+  name: z.string().min(2, 'Use at least 2 characters'),
+});
+
+export function SignUp() {
+  const form = useForm({
+    initialValues: { email: '', name: '' },
+    schema,
+    onSubmit: (values) => console.log(values),
+  });
+
+  return (
+    <form {...form.formProps}>
+      <label>
+        Name
+        <input {...form.field('name')} />
+      </label>
+      <p {...form.errorProps('name')}>{form.errors.name}</p>
+      <label>
+        Email
+        <input type="email" {...form.field('email')} />
+      </label>
+      <p {...form.errorProps('email')}>{form.errors.email}</p>
+      <button type="submit">Sign up</button>
+    </form>
+  );
+}
+```
+
+Spread `form.formProps` on the form. `form.field` ties each input to its message with `aria-describedby`, and a submit that fails focuses the first invalid field. `onSubmit` receives the schema output type.
+
+- [Hooklink forms or React Hook Form?](https://wuuster.github.io/koiwu/vs-react-hook-form/)
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+
+# Open a large CSV in the browser
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/open-large-csv/)
+
+The data package reads the file in a Web Worker, so the page stays responsive and the data stays on the device.
+
+```sh
+npm install @koiwu/react-hooklink-data @koiwu/react-hooklink
+```
+
+- Rows are read in a worker; the page asks only for the rows it shows.
+- Decimal columns are summed exactly, not as floating point.
+- Try it with your own file on the data engine page, which also has the code.
+
+- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Benchmarks](https://wuuster.github.io/koiwu/benchmarks/)
+
+# Developer tools: the inspector
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/inspector/)
+
+Hooks that hold a value can report it. Nothing is collected until something calls `inspector.enable()`.
+
+`inspector.entries()` lists each one’s `hook`, `label` and `value`. It only reports: values are copies, so nothing done to them reaches your app.
+
+While it is on, those copies hold whatever your hooks do, cookies and saved data included, so call `enable()` only in development.
+
+```tsx
+import { useBoolean } from '@koiwu/react-hooklink';
+
+export function Menu() {
+  const open = useBoolean(false, { label: 'menu open' });
+
+  return <button onClick={open.toggle}>{open.value ? 'Close' : 'Menu'}</button>;
+}
+```
+
+`inspector` and `InspectEntry` may change in any release.
+
+# Contribute to Hooklink
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/contribute/)
+
+Bug reports, docs fixes and ideas are welcome.
+
+- [Report a bug](https://github.com/wuuster/koiwu/issues/new?template=bug.yml)
+- [Fix or flag a docs page](https://github.com/wuuster/koiwu/issues/new?template=docs.yml)
+- [Suggest a feature](https://github.com/wuuster/koiwu/issues/new?template=feature.yml)
+- [Read the contributing guide](https://github.com/wuuster/koiwu/blob/master/CONTRIBUTING.md) for setup, tests and how the docs are built
+
+## What is next
+
+1.3 puts docs for coding agents inside each package. 1.4 and 1.5 look at serving those docs to agents over MCP. Plans can change.
+
+# Hooklink forms or React Hook Form?
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/vs-react-hook-form/)
+
+React Hook Form is mature, widely used and has a large ecosystem. If it already serves your app, keep it.
+
+## Choose React Hook Form when
+
+- You want a long track record, many examples and answers, and integrations from UI libraries.
+- You prefer uncontrolled inputs registered on the DOM as the default.
+- Your project already depends on it: switching forms libraries rarely pays for itself.
+
+## Consider useForm when
+
+- You already use Hooklink hooks and want forms from the same package.
+- You want to pass a Standard Schema, such as Zod, straight to the hook.
+- You want error messages tied to inputs and focus on the first invalid field without wiring it yourself.
+
+- [Validate a React form with Zod](https://wuuster.github.io/koiwu/validate-form-zod/)
+- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+
+# Hooklink DataTable or TanStack Table?
+
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/vs-tanstack-table/)
+
+TanStack Table is a mature headless table library: it manages the logic and you write every element.
+
+## Choose TanStack Table when
+
+- You need your own markup and design from the ground up.
+- You need features such as grouping or expanding rows that a ready-made table may not offer.
+- You use it across more than one framework.
+
+## Consider the Hooklink DataTable when
+
+- You want a working table with plain CSS you can edit.
+- The data is a large local file that should be read and sorted in a Web Worker.
+- Totals must be exact decimals.
+
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Open a large CSV in the browser](https://wuuster.github.io/koiwu/open-large-csv/)
+
 # TextField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/TextField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/TextField/)
 
 The everyday input. It draws a label, the input, a hint and an error message, and connects them so a screen reader reads all four.
 
@@ -672,14 +867,14 @@ export function TextFieldDemo() {
 - Set `autoComplete` for names, emails and addresses. It helps password managers and is required to meet WCAG 1.3.5 on such fields.
 - The error appears under the field and is announced when it changes. Focus moves to the first invalid field after a failed submit.
 
-- [PasswordField](https://wuuster.github.io/hooklink-demo/PasswordField/)
-- [TextArea](https://wuuster.github.io/hooklink-demo/TextArea/)
-- [Field](https://wuuster.github.io/hooklink-demo/Field/)
-- [ErrorSummary](https://wuuster.github.io/hooklink-demo/ErrorSummary/)
+- [PasswordField](https://wuuster.github.io/koiwu/PasswordField/)
+- [TextArea](https://wuuster.github.io/koiwu/TextArea/)
+- [Field](https://wuuster.github.io/koiwu/Field/)
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
 
 # PasswordField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/PasswordField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/PasswordField/)
 
 A password input with a button that shows the characters, so people can check what they typed instead of typing twice.
 
@@ -707,13 +902,13 @@ export function PasswordFieldDemo() {
 - Do not block paste. Password managers paste, and blocking it makes passwords weaker.
 - Put the rules in `hint` (“8 characters or more”) rather than only in the error, so nobody has to fail to learn them.
 
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
-- [ErrorSummary](https://wuuster.github.io/hooklink-demo/ErrorSummary/)
-- [SubmitButton](https://wuuster.github.io/hooklink-demo/SubmitButton/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+- [SubmitButton](https://wuuster.github.io/koiwu/SubmitButton/)
 
 # TextArea
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/TextArea/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/TextArea/)
 
 A multi-line text field with the same label, hint and error as the rest.
 
@@ -742,12 +937,12 @@ export function TextAreaDemo() {
 - The browser's drag handle in the corner still resizes it, if the stylesheet you use leaves it.
 - A live character counter is best as a polite `role="status"` line, not as part of the label, so it does not get re-read on every key.
 
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
-- [Field](https://wuuster.github.io/hooklink-demo/Field/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [Field](https://wuuster.github.io/koiwu/Field/)
 
 # SearchField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/SearchField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/SearchField/)
 
 A search box. The clear button appears only when there is something to clear, and Escape does the same.
 
@@ -783,13 +978,13 @@ export function SearchFieldDemo() {
 - The clear button puts focus back in the field, so a keyboard user can keep typing.
 - For filtering a table as the person types, bind `value` to state and pass it to the data table's search. The table already has its own search box.
 
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
-- [Combobox](https://wuuster.github.io/hooklink-demo/Combobox/)
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [Combobox](https://wuuster.github.io/koiwu/Combobox/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
 
 # DateField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/DateField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DateField/)
 
 The browser's own picker, with the same label, hint and error as every other field.
 
@@ -824,12 +1019,12 @@ export function DateFieldDemo() {
 - Phones show their date wheel and desktop browsers their calendar, with the keyboard support each has. The stylesheet cannot restyle the part that opens the calendar.
 - Keep the date as text until you need to calculate with it, and convert in one place.
 
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
-- [ColumnFilter](https://wuuster.github.io/hooklink-demo/ColumnFilter/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [ColumnFilter](https://wuuster.github.io/koiwu/ColumnFilter/)
 
 # NumberField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/NumberField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/NumberField/)
 
 A number typed as text, with steppers on the arrow keys. It does not use `type="number"`, and that is deliberate.
 
@@ -865,13 +1060,13 @@ export function NumberFieldDemo() {
 - Only characters that can make a number are accepted. The value is pulled into `min` and `max` when the field is left, not while typing.
 - For money use `CurrencyField`: floating-point numbers lose cents.
 
-- [CurrencyField](https://wuuster.github.io/hooklink-demo/CurrencyField/)
-- [Slider](https://wuuster.github.io/hooklink-demo/Slider/)
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
+- [CurrencyField](https://wuuster.github.io/koiwu/CurrencyField/)
+- [Slider](https://wuuster.github.io/koiwu/Slider/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
 
 # CurrencyField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/CurrencyField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CurrencyField/)
 
 An amount of money. It is held as text such as `"12.50"`, so no cent is lost to rounding.
 
@@ -909,12 +1104,12 @@ export function CurrencyFieldDemo() {
 - The decimal places are written in when the field is left: `12.5` becomes `12.50`. Yen has none.
 - Only digits and the separator can be typed, so the value is always one that can be parsed.
 
-- [NumberField](https://wuuster.github.io/hooklink-demo/NumberField/)
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
+- [NumberField](https://wuuster.github.io/koiwu/NumberField/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
 
 # Select
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Select/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Select/)
 
 The browser's own `<select>`, which is the best dropdown for short lists on every device.
 
@@ -953,13 +1148,13 @@ export function SelectDemo() {
 - For a long list the person searches, use `Combobox`.
 - With a `placeholder` and `required`, the empty option fails validation until something is chosen.
 
-- [Combobox](https://wuuster.github.io/hooklink-demo/Combobox/)
-- [RadioGroup](https://wuuster.github.io/hooklink-demo/RadioGroup/)
-- [StateSwitch](https://wuuster.github.io/hooklink-demo/StateSwitch/)
+- [Combobox](https://wuuster.github.io/koiwu/Combobox/)
+- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
+- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
 
 # Combobox
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Combobox/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Combobox/)
 
 Filter a list as you type and choose a match with the keyboard or pointer. Use a Select for short, fixed lists.
 
@@ -997,12 +1192,12 @@ export function ComboboxDemo() {
 - Store the selected option’s `value` with `onValueChange`. Use `onInputChange` for the search text, which can change before a selection is made.
 - When the field is left, text equal to an option's label counts as choosing it. Other text goes back to the chosen option, unless `allowCustom` is set.
 
-- [Select](https://wuuster.github.io/hooklink-demo/Select/)
-- [SearchField](https://wuuster.github.io/hooklink-demo/SearchField/)
+- [Select](https://wuuster.github.io/koiwu/Select/)
+- [SearchField](https://wuuster.github.io/koiwu/SearchField/)
 
 # Slider
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Slider/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Slider/)
 
 A range input with the current value shown beside it. Use it where a rough value is fine, not where an exact number must be typed.
 
@@ -1033,12 +1228,12 @@ export function SliderDemo() {
 - `formatValue` sets `aria-valuetext` too, so a screen reader says “40 percent” rather than “40”.
 - If people need an exact number, pair it with a `NumberField`.
 
-- [NumberField](https://wuuster.github.io/hooklink-demo/NumberField/)
-- [ProgressBar](https://wuuster.github.io/hooklink-demo/ProgressBar/)
+- [NumberField](https://wuuster.github.io/koiwu/NumberField/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
 
 # FileDrop
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/FileDrop/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/FileDrop/)
 
 A file picker that also takes drops. It checks type, size and count, and tells the person what was refused and why.
 
@@ -1072,13 +1267,13 @@ export function FileDropDemo() {
 - `accept`, `maxSize` and `maxFiles` are checked for dropped files as well as chosen ones, and each refusal is reported through `onReject`.
 - The data engine takes `File[]` directly: pass the chosen files to `useDataSource`.
 
-- [useDataSource](https://wuuster.github.io/hooklink-demo/useDataSource/)
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [ProgressBar](https://wuuster.github.io/hooklink-demo/ProgressBar/)
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
 
 # Checkbox
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Checkbox/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Checkbox/)
 
 One yes or no. For several choices from a list, use `CheckboxGroup`.
 
@@ -1108,12 +1303,12 @@ export function CheckboxDemo() {
 - A terms box is the classic case: set `required` in the form's rules, and the error reads “Accept the terms to continue”.
 - Use a `Switch` for something that takes effect at once.
 
-- [CheckboxGroup](https://wuuster.github.io/hooklink-demo/CheckboxGroup/)
-- [Switch](https://wuuster.github.io/hooklink-demo/Switch/)
+- [CheckboxGroup](https://wuuster.github.io/koiwu/CheckboxGroup/)
+- [Switch](https://wuuster.github.io/koiwu/Switch/)
 
 # Switch
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Switch/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Switch/)
 
 An on and off setting that applies as soon as it is flipped. For a choice that is confirmed with a button, use a checkbox.
 
@@ -1142,12 +1337,12 @@ export function SwitchDemo() {
 - The label should name the setting, not the action: “Dark mode”, not “Turn on dark mode”.
 - For more than two states (Off, Auto, On) use `StateSwitch`.
 
-- [StateSwitch](https://wuuster.github.io/hooklink-demo/StateSwitch/)
-- [Checkbox](https://wuuster.github.io/hooklink-demo/Checkbox/)
+- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
+- [Checkbox](https://wuuster.github.io/koiwu/Checkbox/)
 
 # RadioGroup
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/RadioGroup/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/RadioGroup/)
 
 One choice from a short list, with every option visible.
 
@@ -1184,13 +1379,13 @@ export function RadioGroupDemo() {
 - Tab enters the group at the chosen option, and the arrow keys move between options. This is the browser's behaviour, not a script.
 - Up to about five options. For more, use a `Select`.
 
-- [Select](https://wuuster.github.io/hooklink-demo/Select/)
-- [StateSwitch](https://wuuster.github.io/hooklink-demo/StateSwitch/)
-- [CheckboxGroup](https://wuuster.github.io/hooklink-demo/CheckboxGroup/)
+- [Select](https://wuuster.github.io/koiwu/Select/)
+- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
+- [CheckboxGroup](https://wuuster.github.io/koiwu/CheckboxGroup/)
 
 # StateSwitch
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/StateSwitch/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/StateSwitch/)
 
 A switch with more than two states, such as Off, Auto and On.
 
@@ -1226,12 +1421,12 @@ export function StateSwitchDemo() {
 - The `switch` role has only on and off, so this is a labelled group of radio buttons drawn as a track. Arrow keys move between states and Tab leaves the group in one step.
 - The thumb is placed by CSS from `data-count` and `data-index`: no inline style and no measuring. With reduced motion it jumps instead of sliding.
 
-- [Switch](https://wuuster.github.io/hooklink-demo/Switch/)
-- [RadioGroup](https://wuuster.github.io/hooklink-demo/RadioGroup/)
+- [Switch](https://wuuster.github.io/koiwu/Switch/)
+- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
 
 # CheckboxGroup
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/CheckboxGroup/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CheckboxGroup/)
 
 Several choices from a list, held together as one array of values.
 
@@ -1271,12 +1466,12 @@ export function CheckboxGroupDemo() {
 - The form value is an array of the chosen option values. An empty array means none.
 - Validate “at least one” in the form's rules and the error is tied to the whole group.
 
-- [Checkbox](https://wuuster.github.io/hooklink-demo/Checkbox/)
-- [RadioGroup](https://wuuster.github.io/hooklink-demo/RadioGroup/)
+- [Checkbox](https://wuuster.github.io/koiwu/Checkbox/)
+- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
 
 # Field
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Field/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Field/)
 
 The part under every other component. Use it to give a control you drew yourself the same label, hint and error wiring.
 
@@ -1310,12 +1505,12 @@ export function FieldDemo() {
 - Spread what you receive onto your control: `<input {...control} />`. That one line connects the label, the hint and the error.
 - Everything is plain markup with `data-hl-part` attributes, so you can style any part from your own CSS.
 
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
-- [ErrorSummary](https://wuuster.github.io/hooklink-demo/ErrorSummary/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
 
 # SubmitButton
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/SubmitButton/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/SubmitButton/)
 
 A submit button that reads the form: it marks itself busy while the form submits, and ignores presses until it is done.
 
@@ -1354,12 +1549,12 @@ export function SubmitButtonDemo() {
 - It sets `aria-busy` while the form is submitting and ignores presses, but stays focusable: a `disabled` button would drop the focus the person had.
 - Put it inside the `<form {...form.formProps}>` element so Enter in a field submits too.
 
-- [ErrorSummary](https://wuuster.github.io/hooklink-demo/ErrorSummary/)
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
+- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
 
 # ErrorSummary
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/ErrorSummary/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ErrorSummary/)
 
 A list of what is wrong, at the top of the form, with a link to each field.
 
@@ -1401,13 +1596,13 @@ export function ErrorSummaryDemo() {
 - A form-level error (one that belongs to no field, such as “The server is not reachable”) is shown here too.
 - It does not replace the message under each field. Show both.
 
-- [SubmitButton](https://wuuster.github.io/hooklink-demo/SubmitButton/)
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
-- [Field](https://wuuster.github.io/hooklink-demo/Field/)
+- [SubmitButton](https://wuuster.github.io/koiwu/SubmitButton/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [Field](https://wuuster.github.io/koiwu/Field/)
 
 # ProgressBar
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/ProgressBar/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ProgressBar/)
 
 Shows how far something has got, with a name so it is not just a moving bar.
 
@@ -1443,12 +1638,12 @@ export function ProgressBarDemo() {
 - Screen readers do not announce every change of a progress bar. For a long task, also announce milestones through `useAnnouncer`.
 - With reduced motion, the indeterminate bar shows stripes instead of sliding.
 
-- [Skeleton](https://wuuster.github.io/hooklink-demo/Skeleton/)
-- [FileDrop](https://wuuster.github.io/hooklink-demo/FileDrop/)
+- [Skeleton](https://wuuster.github.io/koiwu/Skeleton/)
+- [FileDrop](https://wuuster.github.io/koiwu/FileDrop/)
 
 # Skeleton
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Skeleton/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Skeleton/)
 
 A grey shape that holds the place of content while it loads, so the page does not jump.
 
@@ -1481,11 +1676,11 @@ export function SkeletonDemo() {
 - The pulse stops under reduced motion.
 - Make the skeleton the size of the content that replaces it, or it will cause the layout shift it is meant to prevent.
 
-- [ProgressBar](https://wuuster.github.io/hooklink-demo/ProgressBar/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
 
 # Pagination
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Pagination/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Pagination/)
 
 Links to pages, which collapse with a gap when there are many.
 
@@ -1518,12 +1713,12 @@ export function PaginationDemo() {
 - It is a `<nav>`. The current page has `aria-current="page"`. Previous on the first page and Next on the last use `aria-disabled` and stay focusable, so focus is not lost.
 - Give it `href` when each page is a place a person might share or reload. Use `onPageChange` for in-page paging, as the table does.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [Steps](https://wuuster.github.io/hooklink-demo/Steps/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [Steps](https://wuuster.github.io/koiwu/Steps/)
 
 # Steps
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Steps/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Steps/)
 
 Shows where someone is in a process of several steps.
 
@@ -1560,13 +1755,13 @@ export function StepsDemo() {
 - With `onStepChange`, completed steps are buttons that go back. Going forward is for your `useMultiStepForm` to allow or refuse.
 - Pair it with the `useMultiStepForm` hook, which holds the step and checks each one before moving on.
 
-- [useMultiStepForm](https://wuuster.github.io/hooklink-demo/useMultiStepForm/)
-- [Pagination](https://wuuster.github.io/hooklink-demo/Pagination/)
-- [ProgressBar](https://wuuster.github.io/hooklink-demo/ProgressBar/)
+- [useMultiStepForm](https://wuuster.github.io/koiwu/useMultiStepForm/)
+- [Pagination](https://wuuster.github.io/koiwu/Pagination/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
 
 # Tooltip
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Tooltip/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Tooltip/)
 
 A short hint on a control. It opens on hover and on focus, and Escape closes it.
 
@@ -1596,12 +1791,12 @@ export function TooltipDemo() {
 - It stays open while the pointer is over it (WCAG 1.4.13), and Escape dismisses it without moving focus.
 - A tooltip is for supplementary text. A control's name must not live only in a tooltip, and touch users cannot hover.
 
-- [Field](https://wuuster.github.io/hooklink-demo/Field/)
-- [ProgressBar](https://wuuster.github.io/hooklink-demo/ProgressBar/)
+- [Field](https://wuuster.github.io/koiwu/Field/)
+- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
 
 # DataTable
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/DataTable/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DataTable/)
 
 Explore large files in a React table. Sort, filter, search and edit rows in a Web Worker, then export the result without changing the original file.
 
@@ -1635,14 +1830,14 @@ export function DataTableDemo({ data }: { data: UseDataSource }) {
 - `editable` turns it into a grid with one tab stop: arrow keys move between cells, Enter or F2 edits, Escape cancels, Home and End jump along a row. A table that is not editable is read with the usual table commands.
 - One polite message is announced half a second after changes stop: “Sorted by amount, ascending. 1,240,000 rows”.
 
-- [useDataSource](https://wuuster.github.io/hooklink-demo/useDataSource/)
-- [DataFilters](https://wuuster.github.io/hooklink-demo/DataFilters/)
-- [Pagination](https://wuuster.github.io/hooklink-demo/Pagination/)
-- [useDataViewState](https://wuuster.github.io/hooklink-demo/useDataViewState/)
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
+- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
+- [Pagination](https://wuuster.github.io/koiwu/Pagination/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
 
 # DataFilters
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/DataFilters/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DataFilters/)
 
 The table's filter controls as a separate part, so you can place them in a sidebar or above a chart.
 
@@ -1676,13 +1871,13 @@ export function DataFiltersDemo({ data }: { data: UseDataSource }) {
 - Operators follow the column's type: a number is “at least” or “between”, a boolean is “is true”, and so on. Set the types in `useDataSource` so they fit.
 - It is a `<fieldset>` with a `<legend>`, and every operator and value has its own label.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [ColumnFilter](https://wuuster.github.io/hooklink-demo/ColumnFilter/)
-- [useDataViewState](https://wuuster.github.io/hooklink-demo/useDataViewState/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [ColumnFilter](https://wuuster.github.io/koiwu/ColumnFilter/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
 
 # ColumnFilter
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/ColumnFilter/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ColumnFilter/)
 
 The control for one column's filter. `DataTable` and `DataFilters` are built from it.
 
@@ -1716,12 +1911,12 @@ export function ColumnFilterDemo({ data }: { data: UseDataSource }) {
 - Use it to build your own filter UI: a row of selects, a drawer, a saved-filters menu.
 - Passing `null` to `onChange` clears the filter. With `state.setColumnFilter(column, filter)` it is one line to wire up.
 
-- [DataFilters](https://wuuster.github.io/hooklink-demo/DataFilters/)
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
+- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
 
 # BarChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/BarChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/BarChart/)
 
 Group a column and measure another: total, average, count, smallest or largest. The engine does the sums, so a million rows draw as fast as a hundred.
 
@@ -1751,13 +1946,13 @@ export function BarChartDemo({ data }: { data: UseDataSource }) {
 - Every chart has a “View as table” button that swaps the drawing for a real table of the same numbers.
 - Bars can be reached with Tab and arrow keys, and each says its name and value. Colour is never the only way to tell series apart.
 
-- [DonutChart](https://wuuster.github.io/hooklink-demo/DonutChart/)
-- [Histogram](https://wuuster.github.io/hooklink-demo/Histogram/)
-- [useDataGroups](https://wuuster.github.io/hooklink-demo/useDataGroups/)
+- [DonutChart](https://wuuster.github.io/koiwu/DonutChart/)
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
+- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
 
 # DonutChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/DonutChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DonutChart/)
 
 How a whole divides: rows by status, revenue by channel.
 
@@ -1784,12 +1979,12 @@ export function DonutChartDemo({ data }: { data: UseDataSource }) {
 - A donut is best for up to five slices. Past the limit the rest fold into “Other”, which keeps small slices from becoming unreadable.
 - The centre shows the total. Choosing a slice (click, or Enter on the focused one; Shift or Ctrl adds more) filters a shared `state`.
 
-- [BarChart](https://wuuster.github.io/hooklink-demo/BarChart/)
-- [StatCard](https://wuuster.github.io/hooklink-demo/StatCard/)
+- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
 
 # LineChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/LineChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/LineChart/)
 
 A measure over time. Rows are grouped into buckets, so the chart never draws more points than it has pixels.
 
@@ -1818,13 +2013,13 @@ export function LineChartDemo({ data }: { data: UseDataSource }) {
 - Two lines on one axis only work if they are the same kind of number. For different scales use two charts.
 - The x column must be typed `date` or a number type: say so in the options of `useDataSource`.
 
-- [AreaChart](https://wuuster.github.io/hooklink-demo/AreaChart/)
-- [Sparkline](https://wuuster.github.io/hooklink-demo/Sparkline/)
-- [CandlestickChart](https://wuuster.github.io/hooklink-demo/CandlestickChart/)
+- [AreaChart](https://wuuster.github.io/koiwu/AreaChart/)
+- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+- [CandlestickChart](https://wuuster.github.io/koiwu/CandlestickChart/)
 
 # AreaChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/AreaChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/AreaChart/)
 
 The same as `LineChart` with the area filled, which suits totals and volumes.
 
@@ -1847,12 +2042,12 @@ export function AreaChartDemo({ data }: { data: UseDataSource }) {
 
 - Use an area when the amount under the line means something (items sold, load), and a line when only the shape matters.
 
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
-- [Sparkline](https://wuuster.github.io/hooklink-demo/Sparkline/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
 
 # Histogram
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Histogram/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Histogram/)
 
 How values spread: many small orders and a few large ones, or an even spread.
 
@@ -1878,13 +2073,13 @@ export function HistogramDemo({ data }: { data: UseDataSource }) {
 - Missing and invalid values are counted and reported beneath the chart, not silently dropped.
 - Choose a bin, or a range of values, to filter everything else to it.
 
-- [ScatterChart](https://wuuster.github.io/hooklink-demo/ScatterChart/)
-- [BarChart](https://wuuster.github.io/hooklink-demo/BarChart/)
-- [useChartData](https://wuuster.github.io/hooklink-demo/useChartData/)
+- [ScatterChart](https://wuuster.github.io/koiwu/ScatterChart/)
+- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
+- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
 
 # ScatterChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/ScatterChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ScatterChart/)
 
 Two columns plotted against each other, to see whether they move together.
 
@@ -1910,12 +2105,12 @@ export function ScatterChartDemo({ data }: { data: UseDataSource }) {
 - The sample is stated beneath the chart (“3,000 of 500,000 points”), so nobody reads a sample as the whole.
 - Points can be reached from the keyboard, and the table view lists them.
 
-- [Histogram](https://wuuster.github.io/hooklink-demo/Histogram/)
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
 
 # CandlestickChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/CandlestickChart/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CandlestickChart/)
 
 Open, high, low, close and volume, one candle for each day, week or month.
 
@@ -1946,12 +2141,12 @@ export function CandlestickChartDemo() {
 - A candle's open is the earliest row's open and its close the latest row's close in the period, so rows must be in time order.
 - A falling candle is hollow, so up and down differ by shape as well as colour.
 
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
-- [useChartData](https://wuuster.github.io/hooklink-demo/useChartData/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
 
 # Sparkline
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Sparkline/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Sparkline/)
 
 A one-line chart with no axes, small enough for a card, a list item or a table cell.
 
@@ -1981,12 +2176,12 @@ export function SparklineDemo({ data }: { data: UseDataSource }) {
 - Give each sparkline its own `useDataViewState` with a filter to draw one line per category.
 - It has no visible text, so its label says what it shows and its range: “Books revenue over time”.
 
-- [StatCard](https://wuuster.github.io/hooklink-demo/StatCard/)
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
 
 # StatCard
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/StatCard/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/StatCard/)
 
 One number that matters, with an optional trend beneath it.
 
@@ -2019,12 +2214,12 @@ export function StatCardDemo({ data }: { data: UseDataSource }) {
 - The number is computed from the matching rows, so with a shared `state` it changes as filters change.
 - Missing values are not drawn as zeroes. A note says how many rows had no value.
 
-- [Sparkline](https://wuuster.github.io/hooklink-demo/Sparkline/)
-- [useDataSummary](https://wuuster.github.io/hooklink-demo/useDataSummary/)
+- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+- [useDataSummary](https://wuuster.github.io/koiwu/useDataSummary/)
 
 # useDataSource
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataSource/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSource/)
 
 The hook everything else starts from. Give it `File` objects and it reads them in a worker, so the page stays responsive on a file of 100 MB or more.
 
@@ -2061,13 +2256,13 @@ export function UseDataSourceDemo({ data }: { data: UseDataSource }) {
 - Pass `null` or an empty list and nothing starts. Pass new files and the old source is disposed, with the new one reported as `switching`.
 - The file never leaves the browser: nothing is uploaded.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [useDataView](https://wuuster.github.io/hooklink-demo/useDataView/)
-- [FileDrop](https://wuuster.github.io/hooklink-demo/FileDrop/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataView](https://wuuster.github.io/koiwu/useDataView/)
+- [FileDrop](https://wuuster.github.io/koiwu/FileDrop/)
 
 # useDataViewState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataViewState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataViewState/)
 
 The state of a view: what is sorted, filtered and searched, which page, and which rows are picked. Pass it to every part that should agree.
 
@@ -2105,13 +2300,13 @@ export function UseDataViewStateDemo() {
 - It is plain state with no data in it. Charts, the table and `DataFilters` read `state.query` and write filters, so one hook lets them all narrow together.
 - `selection.all` means every row that matches is selected, even those never loaded: the engine counts them.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [DataFilters](https://wuuster.github.io/hooklink-demo/DataFilters/)
-- [useSavedView](https://wuuster.github.io/hooklink-demo/useSavedView/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
+- [useSavedView](https://wuuster.github.io/koiwu/useSavedView/)
 
 # useDataView
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataView/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataView/)
 
 Rows on demand. Ask for a window (offset and limit) and a query, and get those rows and the total.
 
@@ -2144,13 +2339,13 @@ export function UseDataViewDemo({ data }: { data: UseDataSource }) {
 - `loading` and `stale` tell you a new answer is on its way, so you can dim the old rows instead of flashing empty.
 - `partial` is true while the file is still being read: the rows come from its beginning only.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [useDataViewState](https://wuuster.github.io/hooklink-demo/useDataViewState/)
-- [useDataSource](https://wuuster.github.io/hooklink-demo/useDataSource/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
 
 # useDataSummary
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataSummary/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSummary/)
 
 The numbers for one column: how many values, how many are missing, the smallest, the largest, the mean and the sum.
 
@@ -2178,12 +2373,12 @@ export function UseDataSummaryDemo({ data }: { data: UseDataSource }) {
 - Values come back as text (`"1090236.91"`), so large and precise numbers are not damaged on the way.
 - For several columns at once use `useDataSummaries`: one pass over the file instead of many.
 
-- [useDataSummaries](https://wuuster.github.io/hooklink-demo/useDataSummaries/)
-- [StatCard](https://wuuster.github.io/hooklink-demo/StatCard/)
+- [useDataSummaries](https://wuuster.github.io/koiwu/useDataSummaries/)
+- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
 
 # useDataSummaries
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataSummaries/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSummaries/)
 
 Statistics for many columns at once, from a single pass over the file.
 
@@ -2213,12 +2408,12 @@ export function UseDataSummariesDemo({ data }: { data: UseDataSource }) {
 - Use it for a profile of a file: show a row of numbers for each column the moment a file opens.
 - Narrowing the `query` recomputes the numbers for just those rows.
 
-- [useDataSummary](https://wuuster.github.io/hooklink-demo/useDataSummary/)
-- [useDataGroups](https://wuuster.github.io/hooklink-demo/useDataGroups/)
+- [useDataSummary](https://wuuster.github.io/koiwu/useDataSummary/)
+- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
 
 # useDataGroups
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataGroups/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataGroups/)
 
 A group-by: one result per distinct value of a column, with totals of other columns.
 
@@ -2249,12 +2444,12 @@ export function UseDataGroupsDemo({ data }: { data: UseDataSource }) {
 - `BarChart` and `DonutChart` are built on this. Use it directly for a leaderboard, a pivot or a list of top customers.
 - `truncated` says there were more groups than `limit`.
 
-- [BarChart](https://wuuster.github.io/hooklink-demo/BarChart/)
-- [useDataSummaries](https://wuuster.github.io/hooklink-demo/useDataSummaries/)
+- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
+- [useDataSummaries](https://wuuster.github.io/koiwu/useDataSummaries/)
 
 # useChartData
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useChartData/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useChartData/)
 
 The numbers behind a chart, without drawing one. Feed them to any chart library.
 
@@ -2286,13 +2481,13 @@ export function UseChartDataDemo({ data }: { data: UseDataSource }) {
 - The chart components of the UI package are built on this hook, so what they draw is exactly what you get.
 - A series has `points` (`x`, `y`, `bucket`) and the `buckets` with their ranges.
 
-- [useChartDataSet](https://wuuster.github.io/hooklink-demo/useChartDataSet/)
-- [LineChart](https://wuuster.github.io/hooklink-demo/LineChart/)
-- [Histogram](https://wuuster.github.io/hooklink-demo/Histogram/)
+- [useChartDataSet](https://wuuster.github.io/koiwu/useChartDataSet/)
+- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
 
 # useChartDataSet
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useChartDataSet/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useChartDataSet/)
 
 Like `useChartData`, but for a list of charts, read together in one pass.
 
@@ -2324,12 +2519,12 @@ export function UseChartDataSetDemo({ data }: { data: UseDataSource }) {
 
 - A dashboard of eight charts over a large file reads it once, not eight times.
 
-- [useChartData](https://wuuster.github.io/hooklink-demo/useChartData/)
-- [useDataGroups](https://wuuster.github.io/hooklink-demo/useDataGroups/)
+- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
+- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
 
 # useSavedView
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useSavedView/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useSavedView/)
 
 Remembers how someone had the table set up, so it is the same when they come back.
 
@@ -2370,12 +2565,12 @@ export function UseSavedViewDemo({ data }: { data: UseDataSource }) {
 - Restore only after the file has been opened, so the filters refer to columns that exist.
 - Do not save a search or filter that holds private data unless the storage is private to the person.
 
-- [useDataViewState](https://wuuster.github.io/hooklink-demo/useDataViewState/)
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
+- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
 
 # useDataHistory
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDataHistory/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataHistory/)
 
 Edit cells and undo them. The edits are kept by the engine as patches; the file on disk is never changed.
 
@@ -2408,12 +2603,12 @@ export function UseDataHistoryDemo({ data }: { data: UseDataSource }) {
 - Export the edited data with the table's Export button, or from `data.source.export`.
 - `DataTable` with `editable` uses this hook for its undo and redo.
 
-- [DataTable](https://wuuster.github.io/hooklink-demo/DataTable/)
-- [useDataSource](https://wuuster.github.io/hooklink-demo/useDataSource/)
+- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
 
 # useBoolean
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useBoolean/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useBoolean/)
 
 Open and closed, on and off, shown and hidden: any two-state value, such as a menu, a dialog or a checkbox.
 
@@ -2463,12 +2658,12 @@ export default function BooleanDemo() {
 - The start can be `true`, `false` or a function that returns one.
 - For more than two states, `useStateMachine` keeps impossible moves out.
 
-- [useResettableState](https://wuuster.github.io/hooklink-demo/useResettableState/)
-- [useStateMachine](https://wuuster.github.io/hooklink-demo/useStateMachine/)
+- [useResettableState](https://wuuster.github.io/koiwu/useResettableState/)
+- [useStateMachine](https://wuuster.github.io/koiwu/useStateMachine/)
 
 # useObjectState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useObjectState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useObjectState/)
 
 A group of related fields that change on their own, such as a filter panel or a settings form that does not need validation.
 
@@ -2518,12 +2713,12 @@ export default function ObjectStateDemo() {
 - Updates merge one level deep. A nested object is replaced, not merged, so spread it yourself.
 - For validation, touched state and submit handling, use `useForm` instead.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useResettableState](https://wuuster.github.io/hooklink-demo/useResettableState/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useResettableState](https://wuuster.github.io/koiwu/useResettableState/)
 
 # useArray
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useArray/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useArray/)
 
 A list the user adds to and removes from, such as tags or a to-do list.
 
@@ -2599,12 +2794,12 @@ export default function ArrayDemo() {
 - `updateAt` and `removeAt` take an index, so keep your own ids if rows can be reordered.
 - For a list of form fields with messages that follow their rows, use `useFieldArray`.
 
-- [useFieldArray](https://wuuster.github.io/hooklink-demo/useFieldArray/)
-- [useObjectState](https://wuuster.github.io/hooklink-demo/useObjectState/)
+- [useFieldArray](https://wuuster.github.io/koiwu/useFieldArray/)
+- [useObjectState](https://wuuster.github.io/koiwu/useObjectState/)
 
 # useStateRef
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useStateRef/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useStateRef/)
 
 A handler or timer that must read the value you just set, before React has rendered again.
 
@@ -2659,12 +2854,12 @@ export default function StateRefDemo() {
 - `ref.current` is read-only: set the value through `setState`.
 - Reading the ref during render is not what it is for; read the state there.
 
-- [useEventCallback](https://wuuster.github.io/hooklink-demo/useEventCallback/)
-- [usePrevious](https://wuuster.github.io/hooklink-demo/usePrevious/)
+- [useEventCallback](https://wuuster.github.io/koiwu/useEventCallback/)
+- [usePrevious](https://wuuster.github.io/koiwu/usePrevious/)
 
 # useResettableState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useResettableState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useResettableState/)
 
 A value with a way back to where it started, such as a filter with a "Clear" button.
 
@@ -2707,12 +2902,12 @@ export default function ResettableStateDemo() {
 - `reset` returns to the initial value the hook was first given.
 - For a whole form, `form.reset()` clears values, messages and touched state together.
 
-- [useObjectState](https://wuuster.github.io/hooklink-demo/useObjectState/)
-- [useDirtyState](https://wuuster.github.io/hooklink-demo/useDirtyState/)
+- [useObjectState](https://wuuster.github.io/koiwu/useObjectState/)
+- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
 
 # usePrevious
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/usePrevious/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePrevious/)
 
 Comparing a value with the one before it: a number that went up or down, a tab that changed.
 
@@ -2749,12 +2944,12 @@ export default function PreviousDemo() {
 - It is `undefined` until the value has changed once.
 - Pass a primitive or a memoized value, or every render looks like a change.
 
-- [useStateRef](https://wuuster.github.io/hooklink-demo/useStateRef/)
-- [useDirtyState](https://wuuster.github.io/hooklink-demo/useDirtyState/)
+- [useStateRef](https://wuuster.github.io/koiwu/useStateRef/)
+- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
 
 # useGlobalState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useGlobalState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useGlobalState/)
 
 A small value several distant components share, with no provider to set up: a theme, a signed-in name, a cart count.
 
@@ -2796,13 +2991,13 @@ export default function GlobalStateDemo() {
 - The first initial value to reach the screen wins, so give each key one initial value and one type.
 - It lasts until the page reloads. To keep it, use `useLocalStorage`.
 
-- [useDerivedState](https://wuuster.github.io/hooklink-demo/useDerivedState/)
-- [useLocalStorage](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
-- [createSelectableContext](https://wuuster.github.io/hooklink-demo/createSelectableContext/)
+- [useDerivedState](https://wuuster.github.io/koiwu/useDerivedState/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
 
 # useDerivedState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDerivedState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDerivedState/)
 
 A component that needs only part of a global value, such as a count of the items in a cart, and should render only when that part changes.
 
@@ -2882,12 +3077,12 @@ export default function DerivedStateDemo() {
 
 - If the selector builds a new object or array, pass the fourth argument that says when two results are equal.
 
-- [useGlobalState](https://wuuster.github.io/hooklink-demo/useGlobalState/)
-- [createSelectableContext](https://wuuster.github.io/hooklink-demo/createSelectableContext/)
+- [useGlobalState](https://wuuster.github.io/koiwu/useGlobalState/)
+- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
 
 # useStateMachine
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useStateMachine/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useStateMachine/)
 
 A flow with a few named states, such as idle, loading, success and failed, where some moves must be impossible.
 
@@ -2958,12 +3153,12 @@ export default function StateMachineDemo() {
 - An event the current state does not handle is ignored, which is the point.
 - The definition is read once. Declare it outside the component, with `as const`.
 
-- [useBoolean](https://wuuster.github.io/hooklink-demo/useBoolean/)
-- [useAsync](https://wuuster.github.io/hooklink-demo/useAsync/)
+- [useBoolean](https://wuuster.github.io/koiwu/useBoolean/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
 
 # useLocalStorage
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useLocalStorage/)
 
 A choice that should survive a reload and show up in every open tab: a theme, a sidebar width, a dismissed banner.
 
@@ -3004,13 +3199,13 @@ export default function LocalStorageDemo() {
 - If the browser refuses to save, the change stays in memory until the page closes.
 - Never keep secrets here: any script on the page can read `localStorage`.
 
-- [useSessionStorage](https://wuuster.github.io/hooklink-demo/useSessionStorage/)
-- [usePersistedState](https://wuuster.github.io/hooklink-demo/usePersistedState/)
-- [useCookie](https://wuuster.github.io/hooklink-demo/useCookie/)
+- [useSessionStorage](https://wuuster.github.io/koiwu/useSessionStorage/)
+- [usePersistedState](https://wuuster.github.io/koiwu/usePersistedState/)
+- [useCookie](https://wuuster.github.io/koiwu/useCookie/)
 
 # useSessionStorage
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useSessionStorage/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useSessionStorage/)
 
 The same as `useLocalStorage`, for a value that should be forgotten when the tab closes.
 
@@ -3048,12 +3243,12 @@ export default function SessionStorageDemo() {
 
 - Each tab has its own copy, so tabs do not stay in step.
 
-- [useLocalStorage](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
-- [usePersistedState](https://wuuster.github.io/hooklink-demo/usePersistedState/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [usePersistedState](https://wuuster.github.io/koiwu/usePersistedState/)
 
 # usePersistedState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/usePersistedState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePersistedState/)
 
 Saved state in a place of your choice, such as a test double, an in-memory store or a storage you wrap.
 
@@ -3120,12 +3315,12 @@ export default function PersistedStateDemo() {
 - The storage needs `getItem`, `setItem` and `removeItem`, and must work without waiting.
 - Declare the storage outside the component, or memoize it.
 
-- [useLocalStorage](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
-- [useSessionStorage](https://wuuster.github.io/hooklink-demo/useSessionStorage/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [useSessionStorage](https://wuuster.github.io/koiwu/useSessionStorage/)
 
 # useURLState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useURLState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useURLState/)
 
 A view the user may want to share or bookmark: a selected tab, a search term, a page number.
 
@@ -3172,12 +3367,12 @@ export default function URLStateDemo() {
 - Values are strings, so parse numbers and lists yourself.
 - Pass `{ push: true }` so each change is a history entry and Back undoes it.
 
-- [useLocalStorage](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
 
 # useCookie
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useCookie/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useCookie/)
 
 A small value the server also needs to read, such as a language choice.
 
@@ -3252,12 +3447,12 @@ export default function CookieDemo() {
 - To remove a cookie, pass the same `path` and `domain` it was set with.
 - It refuses a name, path or domain that would add attributes of its own.
 
-- [useLocalStorage](https://wuuster.github.io/hooklink-demo/useLocalStorage/)
-- [useURLState](https://wuuster.github.io/hooklink-demo/useURLState/)
+- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
+- [useURLState](https://wuuster.github.io/koiwu/useURLState/)
 
 # useDebounce
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDebounce/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDebounce/)
 
 Waiting for typing to stop before searching or saving.
 
@@ -3298,13 +3493,13 @@ export default function DebounceDemo() {
 - Pass a primitive or memoized value: a new object on every render never settles.
 - To limit how often something changes instead of waiting for quiet, use `useThrottle`.
 
-- [useThrottle](https://wuuster.github.io/hooklink-demo/useThrottle/)
-- [useAsync](https://wuuster.github.io/hooklink-demo/useAsync/)
-- [useAutoSave](https://wuuster.github.io/hooklink-demo/useAutoSave/)
+- [useThrottle](https://wuuster.github.io/koiwu/useThrottle/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
 
 # useThrottle
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useThrottle/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useThrottle/)
 
 A value that changes very fast, such as a scroll position or a slider, where you want updates now and then, not only at the end.
 
@@ -3345,12 +3540,12 @@ export default function ThrottleDemo() {
 
 - The latest value always arrives, even if it falls between two intervals.
 
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
-- [useScroll](https://wuuster.github.io/hooklink-demo/useScroll/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useScroll](https://wuuster.github.io/koiwu/useScroll/)
 
 # useTimeout
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useTimeout/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useTimeout/)
 
 Doing something once after a delay, such as hiding a message.
 
@@ -3385,12 +3580,12 @@ export default function TimeoutDemo() {
 - Pass `null` as the delay to cancel.
 - A new function does not restart the timer; only a new delay does.
 
-- [useInterval](https://wuuster.github.io/hooklink-demo/useInterval/)
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
+- [useInterval](https://wuuster.github.io/koiwu/useInterval/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
 
 # useInterval
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useInterval/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useInterval/)
 
 Doing something again and again, such as a clock or polling.
 
@@ -3428,12 +3623,12 @@ export default function IntervalDemo() {
 - Pass `null` as the delay to pause.
 - Pause it while the tab is hidden with `usePageVisibility` if the work is not needed there.
 
-- [useTimeout](https://wuuster.github.io/hooklink-demo/useTimeout/)
-- [usePageVisibility](https://wuuster.github.io/hooklink-demo/usePageVisibility/)
+- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
 
 # useEventCallback
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useEventCallback/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useEventCallback/)
 
 A handler you pass to an effect or a child that must keep its identity yet read the latest props and state.
 
@@ -3495,12 +3690,12 @@ export default function EventCallbackDemo() {
 
 - Call it from event handlers and effects, not during render.
 
-- [useStateRef](https://wuuster.github.io/hooklink-demo/useStateRef/)
-- [useEventListener](https://wuuster.github.io/hooklink-demo/useEventListener/)
+- [useStateRef](https://wuuster.github.io/koiwu/useStateRef/)
+- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
 
 # useElement
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useElement/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useElement/)
 
 You need the DOM node itself in state, so a hook or an effect runs when it appears.
 
@@ -3547,13 +3742,13 @@ export default function ElementDemo() {
 - It is a callback ref: pass it as the `ref` of an element.
 - A `null` node means "not there yet", and hooks that take an element wait for it.
 
-- [useEventListener](https://wuuster.github.io/hooklink-demo/useEventListener/)
-- [useElementSize](https://wuuster.github.io/hooklink-demo/useElementSize/)
-- [useClickOutside](https://wuuster.github.io/hooklink-demo/useClickOutside/)
+- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
+- [useElementSize](https://wuuster.github.io/koiwu/useElementSize/)
+- [useClickOutside](https://wuuster.github.io/koiwu/useClickOutside/)
 
 # useElementSize
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useElementSize/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useElementSize/)
 
 A chart or canvas that must fit the box it sits in.
 
@@ -3597,12 +3792,12 @@ export default function ElementSizeDemo() {
 - The size includes the border.
 - Put the returned `ref` on the element you want to measure.
 
-- [useWindowSize](https://wuuster.github.io/hooklink-demo/useWindowSize/)
-- [useElement](https://wuuster.github.io/hooklink-demo/useElement/)
+- [useWindowSize](https://wuuster.github.io/koiwu/useWindowSize/)
+- [useElement](https://wuuster.github.io/koiwu/useElement/)
 
 # useWindowSize
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useWindowSize/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useWindowSize/)
 
 Choosing between layouts in code, or sizing something to the whole window.
 
@@ -3642,12 +3837,12 @@ export default function WindowSizeDemo() {
 
 - Prefer CSS media queries for layout; use this when the size itself changes what you render.
 
-- [useElementSize](https://wuuster.github.io/hooklink-demo/useElementSize/)
-- [useMediaQuery](https://wuuster.github.io/hooklink-demo/useMediaQuery/)
+- [useElementSize](https://wuuster.github.io/koiwu/useElementSize/)
+- [useMediaQuery](https://wuuster.github.io/koiwu/useMediaQuery/)
 
 # useEventListener
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useEventListener/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useEventListener/)
 
 Listening to `window`, `document` or an element without writing the add and remove yourself.
 
@@ -3697,12 +3892,12 @@ export default function EventListenerDemo() {
 - Leave the target out to listen on `window`.
 - The `signal` option of `addEventListener` is supported.
 
-- [useKeyStroke](https://wuuster.github.io/hooklink-demo/useKeyStroke/)
-- [useElement](https://wuuster.github.io/hooklink-demo/useElement/)
+- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
+- [useElement](https://wuuster.github.io/koiwu/useElement/)
 
 # useClickOutside
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useClickOutside/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useClickOutside/)
 
 Closing a menu, popover or dropdown when the user presses elsewhere.
 
@@ -3744,12 +3939,12 @@ export default function ClickOutsideDemo() {
 - Include the button that opens it inside the same element, or the opening press closes it again.
 - Content rendered through a portal counts as outside.
 
-- [useKeyStroke](https://wuuster.github.io/hooklink-demo/useKeyStroke/)
-- [useFocusTrap](https://wuuster.github.io/hooklink-demo/useFocusTrap/)
+- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
 
 # useKeyStroke
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useKeyStroke/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useKeyStroke/)
 
 Keyboard shortcuts such as `Esc` to close, `/` to search or `mod+s` to save.
 
@@ -3798,12 +3993,12 @@ export default function KeyStrokeDemo() {
 - `mod` is Ctrl on Windows and Linux and Cmd on a Mac.
 - Use `ignoreInputs` so typing a letter in a field does not trigger a shortcut.
 
-- [useEventListener](https://wuuster.github.io/hooklink-demo/useEventListener/)
-- [useClickOutside](https://wuuster.github.io/hooklink-demo/useClickOutside/)
+- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
+- [useClickOutside](https://wuuster.github.io/koiwu/useClickOutside/)
 
 # useScroll
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useScroll/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useScroll/)
 
 Showing a "back to top" button, a progress bar or a sticky header that reacts to scrolling.
 
@@ -3851,12 +4046,12 @@ export default function ScrollDemo() {
 
 - It updates at most every 100 ms by default; change that with the second argument.
 
-- [useThrottle](https://wuuster.github.io/hooklink-demo/useThrottle/)
-- [useIntersectionObserver](https://wuuster.github.io/hooklink-demo/useIntersectionObserver/)
+- [useThrottle](https://wuuster.github.io/koiwu/useThrottle/)
+- [useIntersectionObserver](https://wuuster.github.io/koiwu/useIntersectionObserver/)
 
 # useIntersectionObserver
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useIntersectionObserver/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useIntersectionObserver/)
 
 Lazy loading, "load more" at the end of a list, or knowing which section is on screen.
 
@@ -3911,12 +4106,12 @@ export default function IntersectionObserverDemo() {
 
 - Set `rootMargin` to start a moment before the element is really visible.
 
-- [useScroll](https://wuuster.github.io/hooklink-demo/useScroll/)
-- [useElement](https://wuuster.github.io/hooklink-demo/useElement/)
+- [useScroll](https://wuuster.github.io/koiwu/useScroll/)
+- [useElement](https://wuuster.github.io/koiwu/useElement/)
 
 # useMediaQuery
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useMediaQuery/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useMediaQuery/)
 
 Reading any CSS media query in JavaScript, such as a dark preference or a narrow screen.
 
@@ -3951,12 +4146,12 @@ export default function MediaQueryDemo() {
 - The second argument is the answer used during server rendering.
 - For layout, plain CSS media queries are better; use this when the answer changes what you render.
 
-- [useReducedMotion](https://wuuster.github.io/hooklink-demo/useReducedMotion/)
-- [useWindowSize](https://wuuster.github.io/hooklink-demo/useWindowSize/)
+- [useReducedMotion](https://wuuster.github.io/koiwu/useReducedMotion/)
+- [useWindowSize](https://wuuster.github.io/koiwu/useWindowSize/)
 
 # useClipboard
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useClipboard/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useClipboard/)
 
 A "Copy" button for a code sample, a link or an invite code.
 
@@ -3997,12 +4192,12 @@ export default function ClipboardDemo() {
 - Browsers allow this only on secure pages, usually in response to a click.
 - `copied` turns back to `false` after two seconds by default; announce it for screen readers with `useAnnouncer`.
 
-- [useAnnouncer](https://wuuster.github.io/hooklink-demo/useAnnouncer/)
-- [useTimeout](https://wuuster.github.io/hooklink-demo/useTimeout/)
+- [useAnnouncer](https://wuuster.github.io/koiwu/useAnnouncer/)
+- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
 
 # useIdle
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useIdle/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useIdle/)
 
 Signing someone out after inactivity, or pausing a slideshow.
 
@@ -4034,12 +4229,12 @@ export default function IdleDemo() {
 
 - The default is one minute; pass another time to change it.
 
-- [usePageVisibility](https://wuuster.github.io/hooklink-demo/usePageVisibility/)
-- [useTimeout](https://wuuster.github.io/hooklink-demo/useTimeout/)
+- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
+- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
 
 # useOnlineStatus
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useOnlineStatus/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useOnlineStatus/)
 
 Showing an "offline" notice, or holding back requests until the browser is back online.
 
@@ -4071,12 +4266,12 @@ export default function OnlineStatusDemo() {
 
 - `true` can still mean the network leads nowhere; treat it as a hint, not proof.
 
-- [usePageVisibility](https://wuuster.github.io/hooklink-demo/usePageVisibility/)
-- [useAsync](https://wuuster.github.io/hooklink-demo/useAsync/)
+- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
 
 # usePageVisibility
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/usePageVisibility/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePageVisibility/)
 
 Pausing animation, polling or video while the tab is hidden.
 
@@ -4111,12 +4306,12 @@ export default function PageVisibilityDemo() {
 
 - It is `false` while the tab is hidden, for example to pause work.
 
-- [useInterval](https://wuuster.github.io/hooklink-demo/useInterval/)
-- [useIdle](https://wuuster.github.io/hooklink-demo/useIdle/)
+- [useInterval](https://wuuster.github.io/koiwu/useInterval/)
+- [useIdle](https://wuuster.github.io/koiwu/useIdle/)
 
 # useReducedMotion
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useReducedMotion/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useReducedMotion/)
 
 Turning off or shortening animation for people who asked their system for less motion.
 
@@ -4161,12 +4356,12 @@ export default function ReducedMotionDemo() {
 - It is `true` on the server, so a page starts calm and a visitor with no preference sees motion begin once it loads.
 - CSS can do the same with `@media (prefers-reduced-motion)`; use the hook when JavaScript runs the motion.
 
-- [useMediaQuery](https://wuuster.github.io/hooklink-demo/useMediaQuery/)
-- [useScrollLock](https://wuuster.github.io/hooklink-demo/useScrollLock/)
+- [useMediaQuery](https://wuuster.github.io/koiwu/useMediaQuery/)
+- [useScrollLock](https://wuuster.github.io/koiwu/useScrollLock/)
 
 # useScrollLock
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useScrollLock/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useScrollLock/)
 
 Stopping the page scrolling behind a modal or a full-screen menu.
 
@@ -4208,13 +4403,13 @@ export default function ScrollLockDemo() {
 - Locks can overlap, and the page unlocks when the last one lets go.
 - It has not been checked on iOS Safari, which handles page scrolling differently, and it does not support vertical writing modes.
 
-- [useFocusTrap](https://wuuster.github.io/hooklink-demo/useFocusTrap/)
-- [useInert](https://wuuster.github.io/hooklink-demo/useInert/)
-- [useRestoreFocus](https://wuuster.github.io/hooklink-demo/useRestoreFocus/)
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)
+- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
 
 # useRestoreFocus
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useRestoreFocus/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useRestoreFocus/)
 
 Putting focus back on the button that opened a dialog, menu or drawer when it closes.
 
@@ -4276,12 +4471,12 @@ export default function RestoreFocusDemo() {
 - A press counts first, because Safari does not focus a button when it is clicked, so the hook must already be mounted when the press happens.
 - Pass `returnTo` when neither the pressed nor the focused element is the right place.
 
-- [useFocusTrap](https://wuuster.github.io/hooklink-demo/useFocusTrap/)
-- [useInert](https://wuuster.github.io/hooklink-demo/useInert/)
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)
 
 # useFocusTrap
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useFocusTrap/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFocusTrap/)
 
 A custom modal or drawer where Tab must not leave. Prefer a native `<dialog>` when you can: it does this for you.
 
@@ -4365,13 +4560,13 @@ export default function FocusTrapDemo() {
 - It adds no ARIA of its own: label the dialog and set `aria-modal` yourself.
 - Content portaled out of the container counts as outside.
 
-- [useInert](https://wuuster.github.io/hooklink-demo/useInert/)
-- [useRestoreFocus](https://wuuster.github.io/hooklink-demo/useRestoreFocus/)
-- [useScrollLock](https://wuuster.github.io/hooklink-demo/useScrollLock/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)
+- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+- [useScrollLock](https://wuuster.github.io/koiwu/useScrollLock/)
 
 # useInert
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useInert/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useInert/)
 
 Making the page behind a modal unreachable by pointer, keyboard and screen reader.
 
@@ -4441,13 +4636,13 @@ export default function InertDemo() {
 - A pop-up that the modal opens elsewhere on the page needs `data-hooklink-keep`, or the `keep` option.
 - It uses the browser's `inert` attribute; in a browser without it, pair it with `useFocusTrap`.
 
-- [useFocusTrap](https://wuuster.github.io/hooklink-demo/useFocusTrap/)
-- [useRestoreFocus](https://wuuster.github.io/hooklink-demo/useRestoreFocus/)
-- [useAnnouncer](https://wuuster.github.io/hooklink-demo/useAnnouncer/)
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+- [useAnnouncer](https://wuuster.github.io/koiwu/useAnnouncer/)
 
 # useAnnouncer
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useAnnouncer/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAnnouncer/)
 
 Telling screen reader users about a change that moves no focus: "3 results", "Saved", "Item removed".
 
@@ -4509,12 +4704,12 @@ export default function AnnouncerDemo() {
 - Messages that arrive close together are all kept, in order; what is spoken is up to the screen reader.
 - Call it from an event handler or effect, not during render.
 
-- [useClipboard](https://wuuster.github.io/hooklink-demo/useClipboard/)
-- [useInert](https://wuuster.github.io/hooklink-demo/useInert/)
+- [useClipboard](https://wuuster.github.io/koiwu/useClipboard/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)
 
 # useRovingTabIndex
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useRovingTabIndex/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useRovingTabIndex/)
 
 A toolbar, tab list or menu: one Tab stop, with the arrow keys moving between the items.
 
@@ -4612,12 +4807,12 @@ export default function RovingTabIndexDemo() {
 - In a right-to-left page the horizontal arrows swap.
 - It returns prop getters, a new shape for this library: spread `getContainerProps()` and `getItemProps(index)`.
 
-- [useFocusVisible](https://wuuster.github.io/hooklink-demo/useFocusVisible/)
-- [useKeyStroke](https://wuuster.github.io/hooklink-demo/useKeyStroke/)
+- [useFocusVisible](https://wuuster.github.io/koiwu/useFocusVisible/)
+- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
 
 # useFocusVisible
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useFocusVisible/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFocusVisible/)
 
 Showing a hint or drawing your own ring only when the browser would show a focus indicator.
 
@@ -4658,12 +4853,12 @@ export default function FocusVisibleDemo() {
 - It reads the browser's own answer, so a click on a button gives `false` and a text field gives `true`.
 - When the browser cannot tell, it answers `true`: in doubt, show the ring.
 
-- [useRovingTabIndex](https://wuuster.github.io/hooklink-demo/useRovingTabIndex/)
-- [useRestoreFocus](https://wuuster.github.io/hooklink-demo/useRestoreFocus/)
+- [useRovingTabIndex](https://wuuster.github.io/koiwu/useRovingTabIndex/)
+- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
 
 # useForm
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useForm/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useForm/)
 
 A form with validation and a submit, where you keep your own markup. It keeps state outside React, so typing in one field renders only the component that reads it.
 
@@ -4898,15 +5093,15 @@ export default function FormDemo() {
 - Nothing about a value or a message is sent to the inspector.
 - For ready-made inputs bound to a form, see the components in `@koiwu/react-hooklink-ui`.
 
-- [useField](https://wuuster.github.io/hooklink-demo/useField/)
-- [useFieldArray](https://wuuster.github.io/hooklink-demo/useFieldArray/)
-- [useFormState](https://wuuster.github.io/hooklink-demo/useFormState/)
-- [useMultiStepForm](https://wuuster.github.io/hooklink-demo/useMultiStepForm/)
-- [useAutoSave](https://wuuster.github.io/hooklink-demo/useAutoSave/)
+- [useField](https://wuuster.github.io/koiwu/useField/)
+- [useFieldArray](https://wuuster.github.io/koiwu/useFieldArray/)
+- [useFormState](https://wuuster.github.io/koiwu/useFormState/)
+- [useMultiStepForm](https://wuuster.github.io/koiwu/useMultiStepForm/)
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
 
 # useField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useField/)
 
 One input of a large form, in a small component of its own, so the rest of the form does not render when it changes.
 
@@ -5075,12 +5270,12 @@ export default function FieldDemo() {
 
 - `props` goes on a native input and `errorProps` on the element that shows the message.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useWatch](https://wuuster.github.io/hooklink-demo/useWatch/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useWatch](https://wuuster.github.io/koiwu/useWatch/)
 
 # useFieldArray
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useFieldArray/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFieldArray/)
 
 A list of items inside a form, such as payments or addresses, that can be added, removed and reordered.
 
@@ -5248,12 +5443,12 @@ export default function FieldArrayDemo() {
 - Use `item.key` as the React `key`: it stays with the item when the list is reordered.
 - Replacing the whole list gives its items new keys and new messages.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useArray](https://wuuster.github.io/hooklink-demo/useArray/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useArray](https://wuuster.github.io/koiwu/useArray/)
 
 # useWatch
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useWatch/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useWatch/)
 
 Showing something that depends on a form value, such as a live preview or a total.
 
@@ -5385,12 +5580,12 @@ export default function WatchDemo() {
 
 - Give it a path to render again for that field alone; leave the path out to follow every value.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useField](https://wuuster.github.io/hooklink-demo/useField/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useField](https://wuuster.github.io/koiwu/useField/)
 
 # useFormState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useFormState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFormState/)
 
 A submit button, a list of problems or a status line that must show form-wide state without rendering the whole form.
 
@@ -5548,12 +5743,12 @@ export default function FormStateDemo() {
 
 - It renders again when a message or the submit state changes, not when a value does.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useWatch](https://wuuster.github.io/hooklink-demo/useWatch/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useWatch](https://wuuster.github.io/koiwu/useWatch/)
 
 # useValidation
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useValidation/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useValidation/)
 
 Checking a single value with no form, such as a username that must be free.
 
@@ -5632,12 +5827,12 @@ export default function ValidationDemo() {
 - `valid` is never `true` while a check is running.
 - An answer for an older value is never shown for a newer one.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
 
 # useDirtyState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDirtyState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDirtyState/)
 
 Enabling a Save button, or warning before the page closes, while there are unsaved changes.
 
@@ -5716,12 +5911,12 @@ export default function DirtyStateDemo() {
 - Pass the value you actually sent to `markClean`, so anything typed while it saved stays dirty.
 - Call `markClean()` yourself rather than passing it straight to `onClick`, which would hand it the event.
 
-- [useAutoSave](https://wuuster.github.io/hooklink-demo/useAutoSave/)
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
 
 # useAutoSave
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useAutoSave/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAutoSave/)
 
 Saving a draft or a setting a moment after the user stops typing, without a Save button.
 
@@ -5799,12 +5994,12 @@ export default function AutoSaveDemo() {
 - A failed save is not retried by itself; the next change, or `flush()`, tries again.
 - Nothing is saved on the first render, and a save on unmount is opt-in with `saveOnUnmount`.
 
-- [useDirtyState](https://wuuster.github.io/hooklink-demo/useDirtyState/)
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
+- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
 
 # useMultiStepForm
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useMultiStepForm/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useMultiStepForm/)
 
 A wizard, checkout or onboarding with steps, where each step is checked before the next.
 
@@ -5918,12 +6113,12 @@ export default function MultiStepDemo() {
 - The values stay in `useForm`, so going back keeps what was typed.
 - Going back while a check runs ends that check, so a late "yes" cannot move you forward again.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useValidation](https://wuuster.github.io/hooklink-demo/useValidation/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useValidation](https://wuuster.github.io/koiwu/useValidation/)
 
 # FormPathError
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/FormPathError/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/FormPathError/)
 
 Catching the error a form throws for an unsafe path, such as one built from user input.
 
@@ -5968,12 +6163,12 @@ export default function PathErrorDemo() {
 
 - A path that is empty, too long or too deep, or that names `__proto__`, `constructor` or `prototype`, throws instead of writing anywhere.
 
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
-- [useField](https://wuuster.github.io/hooklink-demo/useField/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useField](https://wuuster.github.io/koiwu/useField/)
 
 # useAsync
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useAsync/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAsync/)
 
 Loading data when a component appears or an input changes, with loading and error states.
 
@@ -6064,13 +6259,13 @@ export default function AsyncDemo() {
 - Dependencies must be primitives or memoized values.
 - `data` is cleared when the dependencies change and kept during `reload`.
 
-- [useAsyncReducer](https://wuuster.github.io/hooklink-demo/useAsyncReducer/)
-- [useDebounce](https://wuuster.github.io/hooklink-demo/useDebounce/)
-- [useValidation](https://wuuster.github.io/hooklink-demo/useValidation/)
+- [useAsyncReducer](https://wuuster.github.io/koiwu/useAsyncReducer/)
+- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useValidation](https://wuuster.github.io/koiwu/useValidation/)
 
 # useAsyncReducer
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useAsyncReducer/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAsyncReducer/)
 
 State that follows actions, some of them async, such as a cart that saves on the server.
 
@@ -6147,12 +6342,12 @@ export default function AsyncReducerDemo() {
 - `dispatch` also takes an async function that can dispatch more actions and read the latest state.
 - The third value is `true` while any async action is running.
 
-- [createReducerHook](https://wuuster.github.io/hooklink-demo/createReducerHook/)
-- [useAsync](https://wuuster.github.io/hooklink-demo/useAsync/)
+- [createReducerHook](https://wuuster.github.io/koiwu/createReducerHook/)
+- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
 
 # createReducerHook
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/createReducerHook/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createReducerHook/)
 
 A reducer written as plain functions, with typed actions, instead of a switch statement.
 
@@ -6207,12 +6402,12 @@ export default function ReducerHookDemo() {
 - Call it outside your components.
 - Each function takes the state first; anything after it becomes the action's arguments.
 
-- [useAsyncReducer](https://wuuster.github.io/hooklink-demo/useAsyncReducer/)
-- [useStateMachine](https://wuuster.github.io/hooklink-demo/useStateMachine/)
+- [useAsyncReducer](https://wuuster.github.io/koiwu/useAsyncReducer/)
+- [useStateMachine](https://wuuster.github.io/koiwu/useStateMachine/)
 
 # createStrictContext
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/createStrictContext/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createStrictContext/)
 
 A context that must always have a provider, so forgetting it fails loudly in development instead of giving `undefined`.
 
@@ -6279,11 +6474,11 @@ export default function StrictContextDemo() {
 
 - It returns `[Provider, useValue]`, fully typed.
 
-- [createSelectableContext](https://wuuster.github.io/hooklink-demo/createSelectableContext/)
+- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
 
 # createSelectableContext
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/createSelectableContext/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createSelectableContext/)
 
 A context with a lot of state, where each consumer should render only when the part it uses changes.
 
@@ -6381,5 +6576,5 @@ export default function SelectableContextDemo() {
 - Give the provider a new value instead of mutating the old one.
 - A consumer still renders when its parent does: wrap it in `memo`, or pass it as `children`.
 
-- [createStrictContext](https://wuuster.github.io/hooklink-demo/createStrictContext/)
-- [useGlobalState](https://wuuster.github.io/hooklink-demo/useGlobalState/)
+- [createStrictContext](https://wuuster.github.io/koiwu/createStrictContext/)
+- [useGlobalState](https://wuuster.github.io/koiwu/useGlobalState/)

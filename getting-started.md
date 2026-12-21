@@ -1,6 +1,6 @@
 # Getting started
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/getting-started/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/getting-started/)
 
 Start with one toggle in a React 18 or 19 app. Try the example here before adding it to your project.
 
@@ -36,9 +36,9 @@ export default function Details() {
 
 Use Core for your own markup. Add UI to use ready-made controls. Add Data to query files locally, with or without UI.
 
-- [Recipes](https://wuuster.github.io/hooklink-demo/recipes/)
-- [Choosing a hook](https://wuuster.github.io/hooklink-demo/compare/)
-- [Form components](https://wuuster.github.io/hooklink-demo/components/)
-- [Data table](https://wuuster.github.io/hooklink-demo/data-table/)
-- [Charts](https://wuuster.github.io/hooklink-demo/charts/)
-- [Data engine](https://wuuster.github.io/hooklink-demo/data-engine/)
+- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+- [Form components](https://wuuster.github.io/koiwu/components/)
+- [Data table](https://wuuster.github.io/koiwu/data-table/)
+- [Charts](https://wuuster.github.io/koiwu/charts/)
+- [Data engine](https://wuuster.github.io/koiwu/data-engine/)

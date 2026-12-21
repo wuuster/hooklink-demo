@@ -1,6 +1,6 @@
 # useDirtyState
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useDirtyState/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDirtyState/)
 
 Enabling a Save button, or warning before the page closes, while there are unsaved changes.
 
@@ -79,5 +79,5 @@ export default function DirtyStateDemo() {
 - Pass the value you actually sent to `markClean`, so anything typed while it saved stays dirty.
 - Call `markClean()` yourself rather than passing it straight to `onClick`, which would hand it the event.
 
-- [useAutoSave](https://wuuster.github.io/hooklink-demo/useAutoSave/)
-- [useForm](https://wuuster.github.io/hooklink-demo/useForm/)
+- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
+- [useForm](https://wuuster.github.io/koiwu/useForm/)

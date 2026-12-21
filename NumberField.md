@@ -1,6 +1,6 @@
 # NumberField
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/NumberField/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/NumberField/)
 
 A number typed as text, with steppers on the arrow keys. It does not use `type="number"`, and that is deliberate.
 
@@ -36,6 +36,6 @@ export function NumberFieldDemo() {
 - Only characters that can make a number are accepted. The value is pulled into `min` and `max` when the field is left, not while typing.
 - For money use `CurrencyField`: floating-point numbers lose cents.
 
-- [CurrencyField](https://wuuster.github.io/hooklink-demo/CurrencyField/)
-- [Slider](https://wuuster.github.io/hooklink-demo/Slider/)
-- [TextField](https://wuuster.github.io/hooklink-demo/TextField/)
+- [CurrencyField](https://wuuster.github.io/koiwu/CurrencyField/)
+- [Slider](https://wuuster.github.io/koiwu/Slider/)
+- [TextField](https://wuuster.github.io/koiwu/TextField/)

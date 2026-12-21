@@ -1,6 +1,6 @@
 # Switch
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/Switch/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Switch/)
 
 An on and off setting that applies as soon as it is flipped. For a choice that is confirmed with a button, use a checkbox.
 
@@ -29,5 +29,5 @@ export function SwitchDemo() {
 - The label should name the setting, not the action: “Dark mode”, not “Turn on dark mode”.
 - For more than two states (Off, Auto, On) use `StateSwitch`.
 
-- [StateSwitch](https://wuuster.github.io/hooklink-demo/StateSwitch/)
-- [Checkbox](https://wuuster.github.io/hooklink-demo/Checkbox/)
+- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
+- [Checkbox](https://wuuster.github.io/koiwu/Checkbox/)

@@ -1,6 +1,6 @@
 # useRestoreFocus
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/useRestoreFocus/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useRestoreFocus/)
 
 Putting focus back on the button that opened a dialog, menu or drawer when it closes.
 
@@ -62,5 +62,5 @@ export default function RestoreFocusDemo() {
 - A press counts first, because Safari does not focus a button when it is clicked, so the hook must already be mounted when the press happens.
 - Pass `returnTo` when neither the pressed nor the focused element is the right place.
 
-- [useFocusTrap](https://wuuster.github.io/hooklink-demo/useFocusTrap/)
-- [useInert](https://wuuster.github.io/hooklink-demo/useInert/)
+- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useInert](https://wuuster.github.io/koiwu/useInert/)

@@ -1,6 +1,6 @@
 # usePrevious
 
-[Hooklink 1.2.0](https://wuuster.github.io/hooklink-demo/usePrevious/)
+[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePrevious/)
 
 Comparing a value with the one before it: a number that went up or down, a tab that changed.
 
@@ -37,5 +37,5 @@ export default function PreviousDemo() {
 - It is `undefined` until the value has changed once.
 - Pass a primitive or a memoized value, or every render looks like a change.
 
-- [useStateRef](https://wuuster.github.io/hooklink-demo/useStateRef/)
-- [useDirtyState](https://wuuster.github.io/hooklink-demo/useDirtyState/)
+- [useStateRef](https://wuuster.github.io/koiwu/useStateRef/)
+- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
