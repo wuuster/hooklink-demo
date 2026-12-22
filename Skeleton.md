@@ -1,6 +1,6 @@
 # Skeleton
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Skeleton/)
+[Hooklink 1.2.0](https://hooklink.github.io/Skeleton/)
 
 A grey shape that holds the place of content while it loads, so the page does not jump.
 
@@ -33,4 +33,4 @@ export function SkeletonDemo() {
 - The pulse stops under reduced motion.
 - Make the skeleton the size of the content that replaces it, or it will cause the layout shift it is meant to prevent.
 
-- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [ProgressBar](https://hooklink.github.io/ProgressBar/)

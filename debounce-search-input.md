@@ -1,6 +1,6 @@
 # Debounce a search input in React
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/debounce-search-input/)
+[Hooklink 1.2.0](https://hooklink.github.io/debounce-search-input/)
 
 Keep the input immediate and delay only the work that follows it.
 
@@ -37,5 +37,5 @@ The input holds `text`, so it never lags. The list reads `query`, which changes 
 
 To check what is typed against a server, use useValidation instead: it also aborts the old request and never shows an old answer.
 
-- [Recipes](https://wuuster.github.io/koiwu/recipes/)
-- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+- [Recipes](https://hooklink.github.io/recipes/)
+- [Choosing a hook](https://hooklink.github.io/compare/)

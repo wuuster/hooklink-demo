@@ -1,6 +1,6 @@
 # useFieldArray
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFieldArray/)
+[Hooklink 1.2.0](https://hooklink.github.io/useFieldArray/)
 
 A list of items inside a form, such as payments or addresses, that can be added, removed and reordered.
 
@@ -168,5 +168,5 @@ export default function FieldArrayDemo() {
 - Use `item.key` as the React `key`: it stays with the item when the list is reordered.
 - Replacing the whole list gives its items new keys and new messages.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useArray](https://wuuster.github.io/koiwu/useArray/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useArray](https://hooklink.github.io/useArray/)

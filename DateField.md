@@ -1,6 +1,6 @@
 # DateField
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DateField/)
+[Hooklink 1.2.0](https://hooklink.github.io/DateField/)
 
 The browser's own picker, with the same label, hint and error as every other field.
 
@@ -35,5 +35,5 @@ export function DateFieldDemo() {
 - Phones show their date wheel and desktop browsers their calendar, with the keyboard support each has. The stylesheet cannot restyle the part that opens the calendar.
 - Keep the date as text until you need to calculate with it, and convert in one place.
 
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [ColumnFilter](https://wuuster.github.io/koiwu/ColumnFilter/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [ColumnFilter](https://hooklink.github.io/ColumnFilter/)

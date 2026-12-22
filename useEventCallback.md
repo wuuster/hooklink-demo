@@ -1,6 +1,6 @@
 # useEventCallback
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useEventCallback/)
+[Hooklink 1.2.0](https://hooklink.github.io/useEventCallback/)
 
 A handler you pass to an effect or a child that must keep its identity yet read the latest props and state.
 
@@ -62,5 +62,5 @@ export default function EventCallbackDemo() {
 
 - Call it from event handlers and effects, not during render.
 
-- [useStateRef](https://wuuster.github.io/koiwu/useStateRef/)
-- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
+- [useStateRef](https://hooklink.github.io/useStateRef/)
+- [useEventListener](https://hooklink.github.io/useEventListener/)

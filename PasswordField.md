@@ -1,6 +1,6 @@
 # PasswordField
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/PasswordField/)
+[Hooklink 1.2.0](https://hooklink.github.io/PasswordField/)
 
 A password input with a button that shows the characters, so people can check what they typed instead of typing twice.
 
@@ -28,6 +28,6 @@ export function PasswordFieldDemo() {
 - Do not block paste. Password managers paste, and blocking it makes passwords weaker.
 - Put the rules in `hint` (“8 characters or more”) rather than only in the error, so nobody has to fail to learn them.
 
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
-- [SubmitButton](https://wuuster.github.io/koiwu/SubmitButton/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [ErrorSummary](https://hooklink.github.io/ErrorSummary/)
+- [SubmitButton](https://hooklink.github.io/SubmitButton/)

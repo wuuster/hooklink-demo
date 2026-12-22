@@ -1,6 +1,6 @@
 # useMultiStepForm
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useMultiStepForm/)
+[Hooklink 1.2.0](https://hooklink.github.io/useMultiStepForm/)
 
 A wizard, checkout or onboarding with steps, where each step is checked before the next.
 
@@ -114,5 +114,5 @@ export default function MultiStepDemo() {
 - The values stay in `useForm`, so going back keeps what was typed.
 - Going back while a check runs ends that check, so a late "yes" cannot move you forward again.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useValidation](https://wuuster.github.io/koiwu/useValidation/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useValidation](https://hooklink.github.io/useValidation/)

@@ -1,6 +1,6 @@
 # TextArea
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/TextArea/)
+[Hooklink 1.2.0](https://hooklink.github.io/TextArea/)
 
 A multi-line text field with the same label, hint and error as the rest.
 
@@ -29,5 +29,5 @@ export function TextAreaDemo() {
 - The browser's drag handle in the corner still resizes it, if the stylesheet you use leaves it.
 - A live character counter is best as a polite `role="status"` line, not as part of the label, so it does not get re-read on every key.
 
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [Field](https://wuuster.github.io/koiwu/Field/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [Field](https://hooklink.github.io/Field/)

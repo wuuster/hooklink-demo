@@ -1,6 +1,6 @@
 # CheckboxGroup
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CheckboxGroup/)
+[Hooklink 1.2.0](https://hooklink.github.io/CheckboxGroup/)
 
 Several choices from a list, held together as one array of values.
 
@@ -40,5 +40,5 @@ export function CheckboxGroupDemo() {
 - The form value is an array of the chosen option values. An empty array means none.
 - Validate “at least one” in the form's rules and the error is tied to the whole group.
 
-- [Checkbox](https://wuuster.github.io/koiwu/Checkbox/)
-- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
+- [Checkbox](https://hooklink.github.io/Checkbox/)
+- [RadioGroup](https://hooklink.github.io/RadioGroup/)

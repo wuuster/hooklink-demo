@@ -1,6 +1,6 @@
 # useGlobalState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useGlobalState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useGlobalState/)
 
 A small value several distant components share, with no provider to set up: a theme, a signed-in name, a cart count.
 
@@ -42,6 +42,6 @@ export default function GlobalStateDemo() {
 - The first initial value to reach the screen wins, so give each key one initial value and one type.
 - It lasts until the page reloads. To keep it, use `useLocalStorage`.
 
-- [useDerivedState](https://wuuster.github.io/koiwu/useDerivedState/)
-- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
-- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
+- [useDerivedState](https://hooklink.github.io/useDerivedState/)
+- [useLocalStorage](https://hooklink.github.io/useLocalStorage/)
+- [createSelectableContext](https://hooklink.github.io/createSelectableContext/)

@@ -1,6 +1,6 @@
 # Benchmarks
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/benchmarks/)
+[Hooklink 1.2.0](https://hooklink.github.io/benchmarks/)
 
 Measure rendering and file processing on this device. Compare those results with build-time bundle sizes.
 

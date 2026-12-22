@@ -1,6 +1,6 @@
 # useFocusTrap
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFocusTrap/)
+[Hooklink 1.2.0](https://hooklink.github.io/useFocusTrap/)
 
 A custom modal or drawer where Tab must not leave. Prefer a native `<dialog>` when you can: it does this for you.
 
@@ -84,6 +84,6 @@ export default function FocusTrapDemo() {
 - It adds no ARIA of its own: label the dialog and set `aria-modal` yourself.
 - Content portaled out of the container counts as outside.
 
-- [useInert](https://wuuster.github.io/koiwu/useInert/)
-- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
-- [useScrollLock](https://wuuster.github.io/koiwu/useScrollLock/)
+- [useInert](https://hooklink.github.io/useInert/)
+- [useRestoreFocus](https://hooklink.github.io/useRestoreFocus/)
+- [useScrollLock](https://hooklink.github.io/useScrollLock/)

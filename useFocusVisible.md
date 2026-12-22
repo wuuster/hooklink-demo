@@ -1,6 +1,6 @@
 # useFocusVisible
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFocusVisible/)
+[Hooklink 1.2.0](https://hooklink.github.io/useFocusVisible/)
 
 Showing a hint or drawing your own ring only when the browser would show a focus indicator.
 
@@ -41,5 +41,5 @@ export default function FocusVisibleDemo() {
 - It reads the browser's own answer, so a click on a button gives `false` and a text field gives `true`.
 - When the browser cannot tell, it answers `true`: in doubt, show the ring.
 
-- [useRovingTabIndex](https://wuuster.github.io/koiwu/useRovingTabIndex/)
-- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+- [useRovingTabIndex](https://hooklink.github.io/useRovingTabIndex/)
+- [useRestoreFocus](https://hooklink.github.io/useRestoreFocus/)

@@ -1,6 +1,6 @@
 # createReducerHook
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createReducerHook/)
+[Hooklink 1.2.0](https://hooklink.github.io/createReducerHook/)
 
 A reducer written as plain functions, with typed actions, instead of a switch statement.
 
@@ -55,5 +55,5 @@ export default function ReducerHookDemo() {
 - Call it outside your components.
 - Each function takes the state first; anything after it becomes the action's arguments.
 
-- [useAsyncReducer](https://wuuster.github.io/koiwu/useAsyncReducer/)
-- [useStateMachine](https://wuuster.github.io/koiwu/useStateMachine/)
+- [useAsyncReducer](https://hooklink.github.io/useAsyncReducer/)
+- [useStateMachine](https://hooklink.github.io/useStateMachine/)

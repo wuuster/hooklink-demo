@@ -1,6 +1,6 @@
 # SubmitButton
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/SubmitButton/)
+[Hooklink 1.2.0](https://hooklink.github.io/SubmitButton/)
 
 A submit button that reads the form: it marks itself busy while the form submits, and ignores presses until it is done.
 
@@ -39,5 +39,5 @@ export function SubmitButtonDemo() {
 - It sets `aria-busy` while the form is submitting and ignores presses, but stays focusable: a `disabled` button would drop the focus the person had.
 - Put it inside the `<form {...form.formProps}>` element so Enter in a field submits too.
 
-- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [ErrorSummary](https://hooklink.github.io/ErrorSummary/)
+- [TextField](https://hooklink.github.io/TextField/)

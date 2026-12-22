@@ -1,6 +1,6 @@
 # useKeyStroke
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useKeyStroke/)
+[Hooklink 1.2.0](https://hooklink.github.io/useKeyStroke/)
 
 Keyboard shortcuts such as `Esc` to close, `/` to search or `mod+s` to save.
 
@@ -49,5 +49,5 @@ export default function KeyStrokeDemo() {
 - `mod` is Ctrl on Windows and Linux and Cmd on a Mac.
 - Use `ignoreInputs` so typing a letter in a field does not trigger a shortcut.
 
-- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
-- [useClickOutside](https://wuuster.github.io/koiwu/useClickOutside/)
+- [useEventListener](https://hooklink.github.io/useEventListener/)
+- [useClickOutside](https://hooklink.github.io/useClickOutside/)

@@ -1,6 +1,6 @@
 # Hooklink DataTable or TanStack Table?
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/vs-tanstack-table/)
+[Hooklink 1.2.0](https://hooklink.github.io/vs-tanstack-table/)
 
 TanStack Table is a mature headless table library: it manages the logic and you write every element.
 
@@ -16,5 +16,5 @@ TanStack Table is a mature headless table library: it manages the logic and you 
 - The data is a large local file that should be read and sorted in a Web Worker.
 - Totals must be exact decimals.
 
-- [Data table](https://wuuster.github.io/koiwu/data-table/)
-- [Open a large CSV in the browser](https://wuuster.github.io/koiwu/open-large-csv/)
+- [Data table](https://hooklink.github.io/data-table/)
+- [Open a large CSV in the browser](https://hooklink.github.io/open-large-csv/)

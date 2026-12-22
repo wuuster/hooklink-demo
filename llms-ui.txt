@@ -1,6 +1,6 @@
 # Form components
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/components/)
+[Hooklink 1.2.0](https://hooklink.github.io/components/)
 
 Plain HTML elements, one stylesheet you can override, and no dependencies besides React and the hooks package.
 
@@ -51,7 +51,7 @@ Built toward WCAG 2.2 AA and tested with axe in three browser engines, in light 
 
 # Data table
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/data-table/)
+[Hooklink 1.2.0](https://hooklink.github.io/data-table/)
 
 Explore large files in a React table. Sort, filter, search and edit rows in a Web Worker, then export the result without changing the original file.
 
@@ -87,7 +87,7 @@ It needs `@koiwu/react-hooklink-data`, as a separate import, so a site that only
 
 # Charts
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/charts/)
+[Hooklink 1.2.0](https://hooklink.github.io/charts/)
 
 Eight charts, a stat card, and a shared view that links them to the table. Drawn as SVG from numbers the worker has already reduced, so a chart of a 100 MB file is as light as a chart of a small one.
 
@@ -143,7 +143,7 @@ What the charts do not do: no second value axis (draw two charts), no zoom by dr
 
 # Dashboard
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/dashboard/)
+[Hooklink 1.2.0](https://hooklink.github.io/dashboard/)
 
 Stat cards, charts and a table that narrow together, on a sample you can grow to 500,000 rows or on a file of your own.
 
@@ -177,7 +177,7 @@ export function Report({ files }: { files: File[] }) {
 
 # TextField
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/TextField/)
+[Hooklink 1.2.0](https://hooklink.github.io/TextField/)
 
 The everyday input. It draws a label, the input, a hint and an error message, and connects them so a screen reader reads all four.
 
@@ -214,14 +214,14 @@ export function TextFieldDemo() {
 - Set `autoComplete` for names, emails and addresses. It helps password managers and is required to meet WCAG 1.3.5 on such fields.
 - The error appears under the field and is announced when it changes. Focus moves to the first invalid field after a failed submit.
 
-- [PasswordField](https://wuuster.github.io/koiwu/PasswordField/)
-- [TextArea](https://wuuster.github.io/koiwu/TextArea/)
-- [Field](https://wuuster.github.io/koiwu/Field/)
-- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+- [PasswordField](https://hooklink.github.io/PasswordField/)
+- [TextArea](https://hooklink.github.io/TextArea/)
+- [Field](https://hooklink.github.io/Field/)
+- [ErrorSummary](https://hooklink.github.io/ErrorSummary/)
 
 # PasswordField
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/PasswordField/)
+[Hooklink 1.2.0](https://hooklink.github.io/PasswordField/)
 
 A password input with a button that shows the characters, so people can check what they typed instead of typing twice.
 
@@ -249,13 +249,13 @@ export function PasswordFieldDemo() {
 - Do not block paste. Password managers paste, and blocking it makes passwords weaker.
 - Put the rules in `hint` (“8 characters or more”) rather than only in the error, so nobody has to fail to learn them.
 
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
-- [SubmitButton](https://wuuster.github.io/koiwu/SubmitButton/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [ErrorSummary](https://hooklink.github.io/ErrorSummary/)
+- [SubmitButton](https://hooklink.github.io/SubmitButton/)
 
 # TextArea
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/TextArea/)
+[Hooklink 1.2.0](https://hooklink.github.io/TextArea/)
 
 A multi-line text field with the same label, hint and error as the rest.
 
@@ -284,12 +284,12 @@ export function TextAreaDemo() {
 - The browser's drag handle in the corner still resizes it, if the stylesheet you use leaves it.
 - A live character counter is best as a polite `role="status"` line, not as part of the label, so it does not get re-read on every key.
 
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [Field](https://wuuster.github.io/koiwu/Field/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [Field](https://hooklink.github.io/Field/)
 
 # SearchField
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/SearchField/)
+[Hooklink 1.2.0](https://hooklink.github.io/SearchField/)
 
 A search box. The clear button appears only when there is something to clear, and Escape does the same.
 
@@ -325,13 +325,13 @@ export function SearchFieldDemo() {
 - The clear button puts focus back in the field, so a keyboard user can keep typing.
 - For filtering a table as the person types, bind `value` to state and pass it to the data table's search. The table already has its own search box.
 
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [Combobox](https://wuuster.github.io/koiwu/Combobox/)
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [Combobox](https://hooklink.github.io/Combobox/)
+- [DataTable](https://hooklink.github.io/DataTable/)
 
 # DateField
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DateField/)
+[Hooklink 1.2.0](https://hooklink.github.io/DateField/)
 
 The browser's own picker, with the same label, hint and error as every other field.
 
@@ -366,12 +366,12 @@ export function DateFieldDemo() {
 - Phones show their date wheel and desktop browsers their calendar, with the keyboard support each has. The stylesheet cannot restyle the part that opens the calendar.
 - Keep the date as text until you need to calculate with it, and convert in one place.
 
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [ColumnFilter](https://wuuster.github.io/koiwu/ColumnFilter/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [ColumnFilter](https://hooklink.github.io/ColumnFilter/)
 
 # NumberField
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/NumberField/)
+[Hooklink 1.2.0](https://hooklink.github.io/NumberField/)
 
 A number typed as text, with steppers on the arrow keys. It does not use `type="number"`, and that is deliberate.
 
@@ -407,13 +407,13 @@ export function NumberFieldDemo() {
 - Only characters that can make a number are accepted. The value is pulled into `min` and `max` when the field is left, not while typing.
 - For money use `CurrencyField`: floating-point numbers lose cents.
 
-- [CurrencyField](https://wuuster.github.io/koiwu/CurrencyField/)
-- [Slider](https://wuuster.github.io/koiwu/Slider/)
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [CurrencyField](https://hooklink.github.io/CurrencyField/)
+- [Slider](https://hooklink.github.io/Slider/)
+- [TextField](https://hooklink.github.io/TextField/)
 
 # CurrencyField
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CurrencyField/)
+[Hooklink 1.2.0](https://hooklink.github.io/CurrencyField/)
 
 An amount of money. It is held as text such as `"12.50"`, so no cent is lost to rounding.
 
@@ -451,12 +451,12 @@ export function CurrencyFieldDemo() {
 - The decimal places are written in when the field is left: `12.5` becomes `12.50`. Yen has none.
 - Only digits and the separator can be typed, so the value is always one that can be parsed.
 
-- [NumberField](https://wuuster.github.io/koiwu/NumberField/)
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [NumberField](https://hooklink.github.io/NumberField/)
+- [TextField](https://hooklink.github.io/TextField/)
 
 # Select
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Select/)
+[Hooklink 1.2.0](https://hooklink.github.io/Select/)
 
 The browser's own `<select>`, which is the best dropdown for short lists on every device.
 
@@ -495,13 +495,13 @@ export function SelectDemo() {
 - For a long list the person searches, use `Combobox`.
 - With a `placeholder` and `required`, the empty option fails validation until something is chosen.
 
-- [Combobox](https://wuuster.github.io/koiwu/Combobox/)
-- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
-- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
+- [Combobox](https://hooklink.github.io/Combobox/)
+- [RadioGroup](https://hooklink.github.io/RadioGroup/)
+- [StateSwitch](https://hooklink.github.io/StateSwitch/)
 
 # Combobox
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Combobox/)
+[Hooklink 1.2.0](https://hooklink.github.io/Combobox/)
 
 Filter a list as you type and choose a match with the keyboard or pointer. Use a Select for short, fixed lists.
 
@@ -539,12 +539,12 @@ export function ComboboxDemo() {
 - Store the selected option’s `value` with `onValueChange`. Use `onInputChange` for the search text, which can change before a selection is made.
 - When the field is left, text equal to an option's label counts as choosing it. Other text goes back to the chosen option, unless `allowCustom` is set.
 
-- [Select](https://wuuster.github.io/koiwu/Select/)
-- [SearchField](https://wuuster.github.io/koiwu/SearchField/)
+- [Select](https://hooklink.github.io/Select/)
+- [SearchField](https://hooklink.github.io/SearchField/)
 
 # Slider
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Slider/)
+[Hooklink 1.2.0](https://hooklink.github.io/Slider/)
 
 A range input with the current value shown beside it. Use it where a rough value is fine, not where an exact number must be typed.
 
@@ -575,12 +575,12 @@ export function SliderDemo() {
 - `formatValue` sets `aria-valuetext` too, so a screen reader says “40 percent” rather than “40”.
 - If people need an exact number, pair it with a `NumberField`.
 
-- [NumberField](https://wuuster.github.io/koiwu/NumberField/)
-- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [NumberField](https://hooklink.github.io/NumberField/)
+- [ProgressBar](https://hooklink.github.io/ProgressBar/)
 
 # FileDrop
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/FileDrop/)
+[Hooklink 1.2.0](https://hooklink.github.io/FileDrop/)
 
 A file picker that also takes drops. It checks type, size and count, and tells the person what was refused and why.
 
@@ -614,13 +614,13 @@ export function FileDropDemo() {
 - `accept`, `maxSize` and `maxFiles` are checked for dropped files as well as chosen ones, and each refusal is reported through `onReject`.
 - The data engine takes `File[]` directly: pass the chosen files to `useDataSource`.
 
-- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
-- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [useDataSource](https://hooklink.github.io/useDataSource/)
+- [DataTable](https://hooklink.github.io/DataTable/)
+- [ProgressBar](https://hooklink.github.io/ProgressBar/)
 
 # Checkbox
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Checkbox/)
+[Hooklink 1.2.0](https://hooklink.github.io/Checkbox/)
 
 One yes or no. For several choices from a list, use `CheckboxGroup`.
 
@@ -650,12 +650,12 @@ export function CheckboxDemo() {
 - A terms box is the classic case: set `required` in the form's rules, and the error reads “Accept the terms to continue”.
 - Use a `Switch` for something that takes effect at once.
 
-- [CheckboxGroup](https://wuuster.github.io/koiwu/CheckboxGroup/)
-- [Switch](https://wuuster.github.io/koiwu/Switch/)
+- [CheckboxGroup](https://hooklink.github.io/CheckboxGroup/)
+- [Switch](https://hooklink.github.io/Switch/)
 
 # Switch
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Switch/)
+[Hooklink 1.2.0](https://hooklink.github.io/Switch/)
 
 An on and off setting that applies as soon as it is flipped. For a choice that is confirmed with a button, use a checkbox.
 
@@ -684,12 +684,12 @@ export function SwitchDemo() {
 - The label should name the setting, not the action: “Dark mode”, not “Turn on dark mode”.
 - For more than two states (Off, Auto, On) use `StateSwitch`.
 
-- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
-- [Checkbox](https://wuuster.github.io/koiwu/Checkbox/)
+- [StateSwitch](https://hooklink.github.io/StateSwitch/)
+- [Checkbox](https://hooklink.github.io/Checkbox/)
 
 # RadioGroup
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/RadioGroup/)
+[Hooklink 1.2.0](https://hooklink.github.io/RadioGroup/)
 
 One choice from a short list, with every option visible.
 
@@ -726,13 +726,13 @@ export function RadioGroupDemo() {
 - Tab enters the group at the chosen option, and the arrow keys move between options. This is the browser's behaviour, not a script.
 - Up to about five options. For more, use a `Select`.
 
-- [Select](https://wuuster.github.io/koiwu/Select/)
-- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
-- [CheckboxGroup](https://wuuster.github.io/koiwu/CheckboxGroup/)
+- [Select](https://hooklink.github.io/Select/)
+- [StateSwitch](https://hooklink.github.io/StateSwitch/)
+- [CheckboxGroup](https://hooklink.github.io/CheckboxGroup/)
 
 # StateSwitch
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/StateSwitch/)
+[Hooklink 1.2.0](https://hooklink.github.io/StateSwitch/)
 
 A switch with more than two states, such as Off, Auto and On.
 
@@ -768,12 +768,12 @@ export function StateSwitchDemo() {
 - The `switch` role has only on and off, so this is a labelled group of radio buttons drawn as a track. Arrow keys move between states and Tab leaves the group in one step.
 - The thumb is placed by CSS from `data-count` and `data-index`: no inline style and no measuring. With reduced motion it jumps instead of sliding.
 
-- [Switch](https://wuuster.github.io/koiwu/Switch/)
-- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
+- [Switch](https://hooklink.github.io/Switch/)
+- [RadioGroup](https://hooklink.github.io/RadioGroup/)
 
 # CheckboxGroup
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CheckboxGroup/)
+[Hooklink 1.2.0](https://hooklink.github.io/CheckboxGroup/)
 
 Several choices from a list, held together as one array of values.
 
@@ -813,12 +813,12 @@ export function CheckboxGroupDemo() {
 - The form value is an array of the chosen option values. An empty array means none.
 - Validate “at least one” in the form's rules and the error is tied to the whole group.
 
-- [Checkbox](https://wuuster.github.io/koiwu/Checkbox/)
-- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
+- [Checkbox](https://hooklink.github.io/Checkbox/)
+- [RadioGroup](https://hooklink.github.io/RadioGroup/)
 
 # Field
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Field/)
+[Hooklink 1.2.0](https://hooklink.github.io/Field/)
 
 The part under every other component. Use it to give a control you drew yourself the same label, hint and error wiring.
 
@@ -852,12 +852,12 @@ export function FieldDemo() {
 - Spread what you receive onto your control: `<input {...control} />`. That one line connects the label, the hint and the error.
 - Everything is plain markup with `data-hl-part` attributes, so you can style any part from your own CSS.
 
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [ErrorSummary](https://hooklink.github.io/ErrorSummary/)
 
 # SubmitButton
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/SubmitButton/)
+[Hooklink 1.2.0](https://hooklink.github.io/SubmitButton/)
 
 A submit button that reads the form: it marks itself busy while the form submits, and ignores presses until it is done.
 
@@ -896,12 +896,12 @@ export function SubmitButtonDemo() {
 - It sets `aria-busy` while the form is submitting and ignores presses, but stays focusable: a `disabled` button would drop the focus the person had.
 - Put it inside the `<form {...form.formProps}>` element so Enter in a field submits too.
 
-- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
+- [ErrorSummary](https://hooklink.github.io/ErrorSummary/)
+- [TextField](https://hooklink.github.io/TextField/)
 
 # ErrorSummary
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ErrorSummary/)
+[Hooklink 1.2.0](https://hooklink.github.io/ErrorSummary/)
 
 A list of what is wrong, at the top of the form, with a link to each field.
 
@@ -943,13 +943,13 @@ export function ErrorSummaryDemo() {
 - A form-level error (one that belongs to no field, such as “The server is not reachable”) is shown here too.
 - It does not replace the message under each field. Show both.
 
-- [SubmitButton](https://wuuster.github.io/koiwu/SubmitButton/)
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [Field](https://wuuster.github.io/koiwu/Field/)
+- [SubmitButton](https://hooklink.github.io/SubmitButton/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [Field](https://hooklink.github.io/Field/)
 
 # ProgressBar
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ProgressBar/)
+[Hooklink 1.2.0](https://hooklink.github.io/ProgressBar/)
 
 Shows how far something has got, with a name so it is not just a moving bar.
 
@@ -985,12 +985,12 @@ export function ProgressBarDemo() {
 - Screen readers do not announce every change of a progress bar. For a long task, also announce milestones through `useAnnouncer`.
 - With reduced motion, the indeterminate bar shows stripes instead of sliding.
 
-- [Skeleton](https://wuuster.github.io/koiwu/Skeleton/)
-- [FileDrop](https://wuuster.github.io/koiwu/FileDrop/)
+- [Skeleton](https://hooklink.github.io/Skeleton/)
+- [FileDrop](https://hooklink.github.io/FileDrop/)
 
 # Skeleton
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Skeleton/)
+[Hooklink 1.2.0](https://hooklink.github.io/Skeleton/)
 
 A grey shape that holds the place of content while it loads, so the page does not jump.
 
@@ -1023,11 +1023,11 @@ export function SkeletonDemo() {
 - The pulse stops under reduced motion.
 - Make the skeleton the size of the content that replaces it, or it will cause the layout shift it is meant to prevent.
 
-- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [ProgressBar](https://hooklink.github.io/ProgressBar/)
 
 # Pagination
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Pagination/)
+[Hooklink 1.2.0](https://hooklink.github.io/Pagination/)
 
 Links to pages, which collapse with a gap when there are many.
 
@@ -1060,12 +1060,12 @@ export function PaginationDemo() {
 - It is a `<nav>`. The current page has `aria-current="page"`. Previous on the first page and Next on the last use `aria-disabled` and stay focusable, so focus is not lost.
 - Give it `href` when each page is a place a person might share or reload. Use `onPageChange` for in-page paging, as the table does.
 
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
-- [Steps](https://wuuster.github.io/koiwu/Steps/)
+- [DataTable](https://hooklink.github.io/DataTable/)
+- [Steps](https://hooklink.github.io/Steps/)
 
 # Steps
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Steps/)
+[Hooklink 1.2.0](https://hooklink.github.io/Steps/)
 
 Shows where someone is in a process of several steps.
 
@@ -1102,13 +1102,13 @@ export function StepsDemo() {
 - With `onStepChange`, completed steps are buttons that go back. Going forward is for your `useMultiStepForm` to allow or refuse.
 - Pair it with the `useMultiStepForm` hook, which holds the step and checks each one before moving on.
 
-- [useMultiStepForm](https://wuuster.github.io/koiwu/useMultiStepForm/)
-- [Pagination](https://wuuster.github.io/koiwu/Pagination/)
-- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [useMultiStepForm](https://hooklink.github.io/useMultiStepForm/)
+- [Pagination](https://hooklink.github.io/Pagination/)
+- [ProgressBar](https://hooklink.github.io/ProgressBar/)
 
 # Tooltip
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Tooltip/)
+[Hooklink 1.2.0](https://hooklink.github.io/Tooltip/)
 
 A short hint on a control. It opens on hover and on focus, and Escape closes it.
 
@@ -1138,12 +1138,12 @@ export function TooltipDemo() {
 - It stays open while the pointer is over it (WCAG 1.4.13), and Escape dismisses it without moving focus.
 - A tooltip is for supplementary text. A control's name must not live only in a tooltip, and touch users cannot hover.
 
-- [Field](https://wuuster.github.io/koiwu/Field/)
-- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [Field](https://hooklink.github.io/Field/)
+- [ProgressBar](https://hooklink.github.io/ProgressBar/)
 
 # DataTable
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DataTable/)
+[Hooklink 1.2.0](https://hooklink.github.io/DataTable/)
 
 Explore large files in a React table. Sort, filter, search and edit rows in a Web Worker, then export the result without changing the original file.
 
@@ -1177,14 +1177,14 @@ export function DataTableDemo({ data }: { data: UseDataSource }) {
 - `editable` turns it into a grid with one tab stop: arrow keys move between cells, Enter or F2 edits, Escape cancels, Home and End jump along a row. A table that is not editable is read with the usual table commands.
 - One polite message is announced half a second after changes stop: “Sorted by amount, ascending. 1,240,000 rows”.
 
-- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
-- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
-- [Pagination](https://wuuster.github.io/koiwu/Pagination/)
-- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [useDataSource](https://hooklink.github.io/useDataSource/)
+- [DataFilters](https://hooklink.github.io/DataFilters/)
+- [Pagination](https://hooklink.github.io/Pagination/)
+- [useDataViewState](https://hooklink.github.io/useDataViewState/)
 
 # DataFilters
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DataFilters/)
+[Hooklink 1.2.0](https://hooklink.github.io/DataFilters/)
 
 The table's filter controls as a separate part, so you can place them in a sidebar or above a chart.
 
@@ -1218,13 +1218,13 @@ export function DataFiltersDemo({ data }: { data: UseDataSource }) {
 - Operators follow the column's type: a number is “at least” or “between”, a boolean is “is true”, and so on. Set the types in `useDataSource` so they fit.
 - It is a `<fieldset>` with a `<legend>`, and every operator and value has its own label.
 
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
-- [ColumnFilter](https://wuuster.github.io/koiwu/ColumnFilter/)
-- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [DataTable](https://hooklink.github.io/DataTable/)
+- [ColumnFilter](https://hooklink.github.io/ColumnFilter/)
+- [useDataViewState](https://hooklink.github.io/useDataViewState/)
 
 # ColumnFilter
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ColumnFilter/)
+[Hooklink 1.2.0](https://hooklink.github.io/ColumnFilter/)
 
 The control for one column's filter. `DataTable` and `DataFilters` are built from it.
 
@@ -1258,12 +1258,12 @@ export function ColumnFilterDemo({ data }: { data: UseDataSource }) {
 - Use it to build your own filter UI: a row of selects, a drawer, a saved-filters menu.
 - Passing `null` to `onChange` clears the filter. With `state.setColumnFilter(column, filter)` it is one line to wire up.
 
-- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [DataFilters](https://hooklink.github.io/DataFilters/)
+- [DataTable](https://hooklink.github.io/DataTable/)
 
 # BarChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/BarChart/)
+[Hooklink 1.2.0](https://hooklink.github.io/BarChart/)
 
 Group a column and measure another: total, average, count, smallest or largest. The engine does the sums, so a million rows draw as fast as a hundred.
 
@@ -1293,13 +1293,13 @@ export function BarChartDemo({ data }: { data: UseDataSource }) {
 - Every chart has a “View as table” button that swaps the drawing for a real table of the same numbers.
 - Bars can be reached with Tab and arrow keys, and each says its name and value. Colour is never the only way to tell series apart.
 
-- [DonutChart](https://wuuster.github.io/koiwu/DonutChart/)
-- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
-- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
+- [DonutChart](https://hooklink.github.io/DonutChart/)
+- [Histogram](https://hooklink.github.io/Histogram/)
+- [useDataGroups](https://hooklink.github.io/useDataGroups/)
 
 # DonutChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DonutChart/)
+[Hooklink 1.2.0](https://hooklink.github.io/DonutChart/)
 
 How a whole divides: rows by status, revenue by channel.
 
@@ -1326,12 +1326,12 @@ export function DonutChartDemo({ data }: { data: UseDataSource }) {
 - A donut is best for up to five slices. Past the limit the rest fold into “Other”, which keeps small slices from becoming unreadable.
 - The centre shows the total. Choosing a slice (click, or Enter on the focused one; Shift or Ctrl adds more) filters a shared `state`.
 
-- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
-- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
+- [BarChart](https://hooklink.github.io/BarChart/)
+- [StatCard](https://hooklink.github.io/StatCard/)
 
 # LineChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/LineChart/)
+[Hooklink 1.2.0](https://hooklink.github.io/LineChart/)
 
 A measure over time. Rows are grouped into buckets, so the chart never draws more points than it has pixels.
 
@@ -1360,13 +1360,13 @@ export function LineChartDemo({ data }: { data: UseDataSource }) {
 - Two lines on one axis only work if they are the same kind of number. For different scales use two charts.
 - The x column must be typed `date` or a number type: say so in the options of `useDataSource`.
 
-- [AreaChart](https://wuuster.github.io/koiwu/AreaChart/)
-- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
-- [CandlestickChart](https://wuuster.github.io/koiwu/CandlestickChart/)
+- [AreaChart](https://hooklink.github.io/AreaChart/)
+- [Sparkline](https://hooklink.github.io/Sparkline/)
+- [CandlestickChart](https://hooklink.github.io/CandlestickChart/)
 
 # AreaChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/AreaChart/)
+[Hooklink 1.2.0](https://hooklink.github.io/AreaChart/)
 
 The same as `LineChart` with the area filled, which suits totals and volumes.
 
@@ -1389,12 +1389,12 @@ export function AreaChartDemo({ data }: { data: UseDataSource }) {
 
 - Use an area when the amount under the line means something (items sold, load), and a line when only the shape matters.
 
-- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
-- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+- [LineChart](https://hooklink.github.io/LineChart/)
+- [Sparkline](https://hooklink.github.io/Sparkline/)
 
 # Histogram
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Histogram/)
+[Hooklink 1.2.0](https://hooklink.github.io/Histogram/)
 
 How values spread: many small orders and a few large ones, or an even spread.
 
@@ -1420,13 +1420,13 @@ export function HistogramDemo({ data }: { data: UseDataSource }) {
 - Missing and invalid values are counted and reported beneath the chart, not silently dropped.
 - Choose a bin, or a range of values, to filter everything else to it.
 
-- [ScatterChart](https://wuuster.github.io/koiwu/ScatterChart/)
-- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
-- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
+- [ScatterChart](https://hooklink.github.io/ScatterChart/)
+- [BarChart](https://hooklink.github.io/BarChart/)
+- [useChartData](https://hooklink.github.io/useChartData/)
 
 # ScatterChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/ScatterChart/)
+[Hooklink 1.2.0](https://hooklink.github.io/ScatterChart/)
 
 Two columns plotted against each other, to see whether they move together.
 
@@ -1452,12 +1452,12 @@ export function ScatterChartDemo({ data }: { data: UseDataSource }) {
 - The sample is stated beneath the chart (“3,000 of 500,000 points”), so nobody reads a sample as the whole.
 - Points can be reached from the keyboard, and the table view lists them.
 
-- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
-- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [Histogram](https://hooklink.github.io/Histogram/)
+- [LineChart](https://hooklink.github.io/LineChart/)
 
 # CandlestickChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/CandlestickChart/)
+[Hooklink 1.2.0](https://hooklink.github.io/CandlestickChart/)
 
 Open, high, low, close and volume, one candle for each day, week or month.
 
@@ -1488,12 +1488,12 @@ export function CandlestickChartDemo() {
 - A candle's open is the earliest row's open and its close the latest row's close in the period, so rows must be in time order.
 - A falling candle is hollow, so up and down differ by shape as well as colour.
 
-- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
-- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
+- [LineChart](https://hooklink.github.io/LineChart/)
+- [useChartData](https://hooklink.github.io/useChartData/)
 
 # Sparkline
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Sparkline/)
+[Hooklink 1.2.0](https://hooklink.github.io/Sparkline/)
 
 A one-line chart with no axes, small enough for a card, a list item or a table cell.
 
@@ -1523,12 +1523,12 @@ export function SparklineDemo({ data }: { data: UseDataSource }) {
 - Give each sparkline its own `useDataViewState` with a filter to draw one line per category.
 - It has no visible text, so its label says what it shows and its range: “Books revenue over time”.
 
-- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
-- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
+- [StatCard](https://hooklink.github.io/StatCard/)
+- [LineChart](https://hooklink.github.io/LineChart/)
 
 # StatCard
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/StatCard/)
+[Hooklink 1.2.0](https://hooklink.github.io/StatCard/)
 
 One number that matters, with an optional trend beneath it.
 
@@ -1561,5 +1561,5 @@ export function StatCardDemo({ data }: { data: UseDataSource }) {
 - The number is computed from the matching rows, so with a shared `state` it changes as filters change.
 - Missing values are not drawn as zeroes. A note says how many rows had no value.
 
-- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
-- [useDataSummary](https://wuuster.github.io/koiwu/useDataSummary/)
+- [Sparkline](https://hooklink.github.io/Sparkline/)
+- [useDataSummary](https://hooklink.github.io/useDataSummary/)

@@ -1,6 +1,6 @@
 # useAsyncReducer
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAsyncReducer/)
+[Hooklink 1.2.0](https://hooklink.github.io/useAsyncReducer/)
 
 State that follows actions, some of them async, such as a cart that saves on the server.
 
@@ -77,5 +77,5 @@ export default function AsyncReducerDemo() {
 - `dispatch` also takes an async function that can dispatch more actions and read the latest state.
 - The third value is `true` while any async action is running.
 
-- [createReducerHook](https://wuuster.github.io/koiwu/createReducerHook/)
-- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+- [createReducerHook](https://hooklink.github.io/createReducerHook/)
+- [useAsync](https://hooklink.github.io/useAsync/)

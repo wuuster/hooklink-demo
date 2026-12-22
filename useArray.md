@@ -1,6 +1,6 @@
 # useArray
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useArray/)
+[Hooklink 1.2.0](https://hooklink.github.io/useArray/)
 
 A list the user adds to and removes from, such as tags or a to-do list.
 
@@ -76,5 +76,5 @@ export default function ArrayDemo() {
 - `updateAt` and `removeAt` take an index, so keep your own ids if rows can be reordered.
 - For a list of form fields with messages that follow their rows, use `useFieldArray`.
 
-- [useFieldArray](https://wuuster.github.io/koiwu/useFieldArray/)
-- [useObjectState](https://wuuster.github.io/koiwu/useObjectState/)
+- [useFieldArray](https://hooklink.github.io/useFieldArray/)
+- [useObjectState](https://hooklink.github.io/useObjectState/)

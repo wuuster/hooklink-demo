@@ -1,6 +1,6 @@
 # useChartDataSet
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useChartDataSet/)
+[Hooklink 1.2.0](https://hooklink.github.io/useChartDataSet/)
 
 Like `useChartData`, but for a list of charts, read together in one pass.
 
@@ -32,5 +32,5 @@ export function UseChartDataSetDemo({ data }: { data: UseDataSource }) {
 
 - A dashboard of eight charts over a large file reads it once, not eight times.
 
-- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
-- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
+- [useChartData](https://hooklink.github.io/useChartData/)
+- [useDataGroups](https://hooklink.github.io/useDataGroups/)

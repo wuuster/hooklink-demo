@@ -1,6 +1,6 @@
 # useClipboard
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useClipboard/)
+[Hooklink 1.2.0](https://hooklink.github.io/useClipboard/)
 
 A "Copy" button for a code sample, a link or an invite code.
 
@@ -41,5 +41,5 @@ export default function ClipboardDemo() {
 - Browsers allow this only on secure pages, usually in response to a click.
 - `copied` turns back to `false` after two seconds by default; announce it for screen readers with `useAnnouncer`.
 
-- [useAnnouncer](https://wuuster.github.io/koiwu/useAnnouncer/)
-- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+- [useAnnouncer](https://hooklink.github.io/useAnnouncer/)
+- [useTimeout](https://hooklink.github.io/useTimeout/)

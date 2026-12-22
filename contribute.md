@@ -1,6 +1,6 @@
 # Contribute to Hooklink
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/contribute/)
+[Hooklink 1.2.0](https://hooklink.github.io/contribute/)
 
 Bug reports, docs fixes and ideas are welcome.
 

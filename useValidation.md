@@ -1,6 +1,6 @@
 # useValidation
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useValidation/)
+[Hooklink 1.2.0](https://hooklink.github.io/useValidation/)
 
 Checking a single value with no form, such as a username that must be free.
 
@@ -79,5 +79,5 @@ export default function ValidationDemo() {
 - `valid` is never `true` while a check is running.
 - An answer for an older value is never shown for a newer one.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useDebounce](https://hooklink.github.io/useDebounce/)

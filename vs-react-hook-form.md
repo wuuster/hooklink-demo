@@ -1,6 +1,6 @@
 # Hooklink forms or React Hook Form?
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/vs-react-hook-form/)
+[Hooklink 1.2.0](https://hooklink.github.io/vs-react-hook-form/)
 
 React Hook Form is mature, widely used and has a large ecosystem. If it already serves your app, keep it.
 
@@ -16,5 +16,5 @@ React Hook Form is mature, widely used and has a large ecosystem. If it already 
 - You want to pass a Standard Schema, such as Zod, straight to the hook.
 - You want error messages tied to inputs and focus on the first invalid field without wiring it yourself.
 
-- [Validate a React form with Zod](https://wuuster.github.io/koiwu/validate-form-zod/)
-- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+- [Validate a React form with Zod](https://hooklink.github.io/validate-form-zod/)
+- [Choosing a hook](https://hooklink.github.io/compare/)

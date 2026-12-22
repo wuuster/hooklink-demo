@@ -1,6 +1,6 @@
 # useResettableState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useResettableState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useResettableState/)
 
 A value with a way back to where it started, such as a filter with a "Clear" button.
 
@@ -43,5 +43,5 @@ export default function ResettableStateDemo() {
 - `reset` returns to the initial value the hook was first given.
 - For a whole form, `form.reset()` clears values, messages and touched state together.
 
-- [useObjectState](https://wuuster.github.io/koiwu/useObjectState/)
-- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
+- [useObjectState](https://hooklink.github.io/useObjectState/)
+- [useDirtyState](https://hooklink.github.io/useDirtyState/)

@@ -1,6 +1,6 @@
 # useFormState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFormState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useFormState/)
 
 A submit button, a list of problems or a status line that must show form-wide state without rendering the whole form.
 
@@ -158,5 +158,5 @@ export default function FormStateDemo() {
 
 - It renders again when a message or the submit state changes, not when a value does.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useWatch](https://wuuster.github.io/koiwu/useWatch/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useWatch](https://hooklink.github.io/useWatch/)

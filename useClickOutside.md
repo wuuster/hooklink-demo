@@ -1,6 +1,6 @@
 # useClickOutside
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useClickOutside/)
+[Hooklink 1.2.0](https://hooklink.github.io/useClickOutside/)
 
 Closing a menu, popover or dropdown when the user presses elsewhere.
 
@@ -42,5 +42,5 @@ export default function ClickOutsideDemo() {
 - Include the button that opens it inside the same element, or the opening press closes it again.
 - Content rendered through a portal counts as outside.
 
-- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
-- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useKeyStroke](https://hooklink.github.io/useKeyStroke/)
+- [useFocusTrap](https://hooklink.github.io/useFocusTrap/)

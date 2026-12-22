@@ -1,6 +1,6 @@
 # Data table
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/data-table/)
+[Hooklink 1.2.0](https://hooklink.github.io/data-table/)
 
 Explore large files in a React table. Sort, filter, search and edit rows in a Web Worker, then export the result without changing the original file.
 

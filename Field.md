@@ -1,6 +1,6 @@
 # Field
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Field/)
+[Hooklink 1.2.0](https://hooklink.github.io/Field/)
 
 The part under every other component. Use it to give a control you drew yourself the same label, hint and error wiring.
 
@@ -34,5 +34,5 @@ export function FieldDemo() {
 - Spread what you receive onto your control: `<input {...control} />`. That one line connects the label, the hint and the error.
 - Everything is plain markup with `data-hl-part` attributes, so you can style any part from your own CSS.
 
-- [TextField](https://wuuster.github.io/koiwu/TextField/)
-- [ErrorSummary](https://wuuster.github.io/koiwu/ErrorSummary/)
+- [TextField](https://hooklink.github.io/TextField/)
+- [ErrorSummary](https://hooklink.github.io/ErrorSummary/)

@@ -1,6 +1,6 @@
 # Getting started
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/getting-started/)
+[Hooklink 1.2.0](https://hooklink.github.io/getting-started/)
 
 Start with one toggle in a React 18 or 19 app. Try the example here before adding it to your project.
 
@@ -36,16 +36,16 @@ export default function Details() {
 
 Use Core for your own markup. Add UI to use ready-made controls. Add Data to query files locally, with or without UI.
 
-- [Recipes](https://wuuster.github.io/koiwu/recipes/)
-- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
-- [Form components](https://wuuster.github.io/koiwu/components/)
-- [Data table](https://wuuster.github.io/koiwu/data-table/)
-- [Charts](https://wuuster.github.io/koiwu/charts/)
-- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
+- [Recipes](https://hooklink.github.io/recipes/)
+- [Choosing a hook](https://hooklink.github.io/compare/)
+- [Form components](https://hooklink.github.io/components/)
+- [Data table](https://hooklink.github.io/data-table/)
+- [Charts](https://hooklink.github.io/charts/)
+- [Data engine](https://hooklink.github.io/data-engine/)
 
 # Recipes
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/recipes/)
+[Hooklink 1.2.0](https://hooklink.github.io/recipes/)
 
 Three editable examples for common interactions. Each one uses the core package alone.
 
@@ -125,7 +125,7 @@ export default function Filters() {
 
 # Choosing a hook
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/compare/)
+[Hooklink 1.2.0](https://hooklink.github.io/compare/)
 
 Start with the behavior you need. Follow a hook name to test it with a live example.
 
@@ -144,12 +144,12 @@ Start with the behavior you need. Follow a hook name to test it with a live exam
 | Keep Tab inside a custom modal | useFocusTrap | Contain keyboard focus. Prefer a native modal dialog when practical. |
 | Return focus to the opener | useRestoreFocus | Restore focus when the panel closes. Pair with containment for custom modals. |
 
-- [Recipes](https://wuuster.github.io/koiwu/recipes/)
-- [Benchmarks](https://wuuster.github.io/koiwu/benchmarks/)
+- [Recipes](https://hooklink.github.io/recipes/)
+- [Benchmarks](https://hooklink.github.io/benchmarks/)
 
 # Benchmarks
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/benchmarks/)
+[Hooklink 1.2.0](https://hooklink.github.io/benchmarks/)
 
 Measure rendering and file processing on this device. Compare those results with build-time bundle sizes.
 
@@ -169,14 +169,14 @@ Each row is a separate production Vite build with React external, minification e
 
 # Versions & migration
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/versions/)
+[Hooklink 1.2.0](https://hooklink.github.io/versions/)
 
 The live examples use core 1.2.0. Download a tagged README to check the API your project uses.
 
-- [1.2.0](https://wuuster.github.io/koiwu/versions/1.2.0.md)
-- [1.1.0](https://wuuster.github.io/koiwu/versions/1.1.0.md)
-- [1.0.1](https://wuuster.github.io/koiwu/versions/1.0.1.md)
-- [1.0.0](https://wuuster.github.io/koiwu/versions/1.0.0.md)
+- [1.2.0](https://hooklink.github.io/versions/1.2.0.md)
+- [1.1.0](https://hooklink.github.io/versions/1.1.0.md)
+- [1.0.1](https://hooklink.github.io/versions/1.0.1.md)
+- [1.0.0](https://hooklink.github.io/versions/1.0.0.md)
 
 ## Upgrade from 1.0 or 1.1
 
@@ -188,13 +188,13 @@ npm install @koiwu/react-hooklink@1.2.0
 - If you tested an early form preview, remove the `draft` option. Released `useForm` holds values in memory. Choose the fields and storage destination yourself if using `useAutoSave`.
 - UI and Data are optional packages at 0.1.0. Pin those versions if you need the APIs shown here. Recheck imports, styles and bundler support for the worker before upgrading.
 
-- [What's new in 1.2](https://wuuster.github.io/koiwu/whats-new/)
-- [Changelog](https://wuuster.github.io/koiwu/changelog/)
-- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [What's new in 1.2](https://hooklink.github.io/whats-new/)
+- [Changelog](https://hooklink.github.io/changelog/)
+- [Recipes](https://hooklink.github.io/recipes/)
 
 # What's new in 1.2
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/whats-new/)
+[Hooklink 1.2.0](https://hooklink.github.io/whats-new/)
 
 Start with the core hooks for your own forms. Add UI for ready-made controls, or combine UI and data for interactive tables and charts.
 
@@ -245,22 +245,22 @@ The components are checked with axe (including colour contrast and target size) 
 
 ## Where to go next
 
-- [Form components](https://wuuster.github.io/koiwu/components/)
-- [Data table](https://wuuster.github.io/koiwu/data-table/)
-- [Charts](https://wuuster.github.io/koiwu/charts/)
-- [Dashboard](https://wuuster.github.io/koiwu/dashboard/)
-- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
-- [Changelog](https://wuuster.github.io/koiwu/changelog/)
+- [Form components](https://hooklink.github.io/components/)
+- [Data table](https://hooklink.github.io/data-table/)
+- [Charts](https://hooklink.github.io/charts/)
+- [Dashboard](https://hooklink.github.io/dashboard/)
+- [Data engine](https://hooklink.github.io/data-engine/)
+- [Changelog](https://hooklink.github.io/changelog/)
 
 # Changelog
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/changelog/)
+[Hooklink 1.2.0](https://hooklink.github.io/changelog/)
 
 Every release of the core package since the first, newest first, with the packages that joined it in 1.2.
 
 # Debounce a search input in React
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/debounce-search-input/)
+[Hooklink 1.2.0](https://hooklink.github.io/debounce-search-input/)
 
 Keep the input immediate and delay only the work that follows it.
 
@@ -297,12 +297,12 @@ The input holds `text`, so it never lags. The list reads `query`, which changes 
 
 To check what is typed against a server, use useValidation instead: it also aborts the old request and never shows an old answer.
 
-- [Recipes](https://wuuster.github.io/koiwu/recipes/)
-- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+- [Recipes](https://hooklink.github.io/recipes/)
+- [Choosing a hook](https://hooklink.github.io/compare/)
 
 # Validate a React form with Zod
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/validate-form-zod/)
+[Hooklink 1.2.0](https://hooklink.github.io/validate-form-zod/)
 
 Give useForm a schema. It accepts anything that follows Standard Schema, so Zod needs no adapter.
 
@@ -346,12 +346,12 @@ export function SignUp() {
 
 Spread `form.formProps` on the form. `form.field` ties each input to its message with `aria-describedby`, and a submit that fails focuses the first invalid field. `onSubmit` receives the schema output type.
 
-- [Hooklink forms or React Hook Form?](https://wuuster.github.io/koiwu/vs-react-hook-form/)
-- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Hooklink forms or React Hook Form?](https://hooklink.github.io/vs-react-hook-form/)
+- [Recipes](https://hooklink.github.io/recipes/)
 
 # Developer tools: the inspector
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/inspector/)
+[Hooklink 1.2.0](https://hooklink.github.io/inspector/)
 
 Hooks that hold a value can report it. Nothing is collected until something calls `inspector.enable()`.
 
@@ -373,7 +373,7 @@ export function Menu() {
 
 # Contribute to Hooklink
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/contribute/)
+[Hooklink 1.2.0](https://hooklink.github.io/contribute/)
 
 Bug reports, docs fixes and ideas are welcome.
 
@@ -388,7 +388,7 @@ Bug reports, docs fixes and ideas are welcome.
 
 # Hooklink forms or React Hook Form?
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/vs-react-hook-form/)
+[Hooklink 1.2.0](https://hooklink.github.io/vs-react-hook-form/)
 
 React Hook Form is mature, widely used and has a large ecosystem. If it already serves your app, keep it.
 
@@ -404,12 +404,12 @@ React Hook Form is mature, widely used and has a large ecosystem. If it already 
 - You want to pass a Standard Schema, such as Zod, straight to the hook.
 - You want error messages tied to inputs and focus on the first invalid field without wiring it yourself.
 
-- [Validate a React form with Zod](https://wuuster.github.io/koiwu/validate-form-zod/)
-- [Choosing a hook](https://wuuster.github.io/koiwu/compare/)
+- [Validate a React form with Zod](https://hooklink.github.io/validate-form-zod/)
+- [Choosing a hook](https://hooklink.github.io/compare/)
 
 # Hooklink DataTable or TanStack Table?
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/vs-tanstack-table/)
+[Hooklink 1.2.0](https://hooklink.github.io/vs-tanstack-table/)
 
 TanStack Table is a mature headless table library: it manages the logic and you write every element.
 
@@ -425,12 +425,12 @@ TanStack Table is a mature headless table library: it manages the logic and you 
 - The data is a large local file that should be read and sorted in a Web Worker.
 - Totals must be exact decimals.
 
-- [Data table](https://wuuster.github.io/koiwu/data-table/)
-- [Open a large CSV in the browser](https://wuuster.github.io/koiwu/open-large-csv/)
+- [Data table](https://hooklink.github.io/data-table/)
+- [Open a large CSV in the browser](https://hooklink.github.io/open-large-csv/)
 
 # useBoolean
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useBoolean/)
+[Hooklink 1.2.0](https://hooklink.github.io/useBoolean/)
 
 Open and closed, on and off, shown and hidden: any two-state value, such as a menu, a dialog or a checkbox.
 
@@ -480,12 +480,12 @@ export default function BooleanDemo() {
 - The start can be `true`, `false` or a function that returns one.
 - For more than two states, `useStateMachine` keeps impossible moves out.
 
-- [useResettableState](https://wuuster.github.io/koiwu/useResettableState/)
-- [useStateMachine](https://wuuster.github.io/koiwu/useStateMachine/)
+- [useResettableState](https://hooklink.github.io/useResettableState/)
+- [useStateMachine](https://hooklink.github.io/useStateMachine/)
 
 # useObjectState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useObjectState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useObjectState/)
 
 A group of related fields that change on their own, such as a filter panel or a settings form that does not need validation.
 
@@ -535,12 +535,12 @@ export default function ObjectStateDemo() {
 - Updates merge one level deep. A nested object is replaced, not merged, so spread it yourself.
 - For validation, touched state and submit handling, use `useForm` instead.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useResettableState](https://wuuster.github.io/koiwu/useResettableState/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useResettableState](https://hooklink.github.io/useResettableState/)
 
 # useArray
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useArray/)
+[Hooklink 1.2.0](https://hooklink.github.io/useArray/)
 
 A list the user adds to and removes from, such as tags or a to-do list.
 
@@ -616,12 +616,12 @@ export default function ArrayDemo() {
 - `updateAt` and `removeAt` take an index, so keep your own ids if rows can be reordered.
 - For a list of form fields with messages that follow their rows, use `useFieldArray`.
 
-- [useFieldArray](https://wuuster.github.io/koiwu/useFieldArray/)
-- [useObjectState](https://wuuster.github.io/koiwu/useObjectState/)
+- [useFieldArray](https://hooklink.github.io/useFieldArray/)
+- [useObjectState](https://hooklink.github.io/useObjectState/)
 
 # useStateRef
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useStateRef/)
+[Hooklink 1.2.0](https://hooklink.github.io/useStateRef/)
 
 A handler or timer that must read the value you just set, before React has rendered again.
 
@@ -676,12 +676,12 @@ export default function StateRefDemo() {
 - `ref.current` is read-only: set the value through `setState`.
 - Reading the ref during render is not what it is for; read the state there.
 
-- [useEventCallback](https://wuuster.github.io/koiwu/useEventCallback/)
-- [usePrevious](https://wuuster.github.io/koiwu/usePrevious/)
+- [useEventCallback](https://hooklink.github.io/useEventCallback/)
+- [usePrevious](https://hooklink.github.io/usePrevious/)
 
 # useResettableState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useResettableState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useResettableState/)
 
 A value with a way back to where it started, such as a filter with a "Clear" button.
 
@@ -724,12 +724,12 @@ export default function ResettableStateDemo() {
 - `reset` returns to the initial value the hook was first given.
 - For a whole form, `form.reset()` clears values, messages and touched state together.
 
-- [useObjectState](https://wuuster.github.io/koiwu/useObjectState/)
-- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
+- [useObjectState](https://hooklink.github.io/useObjectState/)
+- [useDirtyState](https://hooklink.github.io/useDirtyState/)
 
 # usePrevious
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePrevious/)
+[Hooklink 1.2.0](https://hooklink.github.io/usePrevious/)
 
 Comparing a value with the one before it: a number that went up or down, a tab that changed.
 
@@ -766,12 +766,12 @@ export default function PreviousDemo() {
 - It is `undefined` until the value has changed once.
 - Pass a primitive or a memoized value, or every render looks like a change.
 
-- [useStateRef](https://wuuster.github.io/koiwu/useStateRef/)
-- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
+- [useStateRef](https://hooklink.github.io/useStateRef/)
+- [useDirtyState](https://hooklink.github.io/useDirtyState/)
 
 # useGlobalState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useGlobalState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useGlobalState/)
 
 A small value several distant components share, with no provider to set up: a theme, a signed-in name, a cart count.
 
@@ -813,13 +813,13 @@ export default function GlobalStateDemo() {
 - The first initial value to reach the screen wins, so give each key one initial value and one type.
 - It lasts until the page reloads. To keep it, use `useLocalStorage`.
 
-- [useDerivedState](https://wuuster.github.io/koiwu/useDerivedState/)
-- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
-- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
+- [useDerivedState](https://hooklink.github.io/useDerivedState/)
+- [useLocalStorage](https://hooklink.github.io/useLocalStorage/)
+- [createSelectableContext](https://hooklink.github.io/createSelectableContext/)
 
 # useDerivedState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDerivedState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDerivedState/)
 
 A component that needs only part of a global value, such as a count of the items in a cart, and should render only when that part changes.
 
@@ -899,12 +899,12 @@ export default function DerivedStateDemo() {
 
 - If the selector builds a new object or array, pass the fourth argument that says when two results are equal.
 
-- [useGlobalState](https://wuuster.github.io/koiwu/useGlobalState/)
-- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
+- [useGlobalState](https://hooklink.github.io/useGlobalState/)
+- [createSelectableContext](https://hooklink.github.io/createSelectableContext/)
 
 # useStateMachine
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useStateMachine/)
+[Hooklink 1.2.0](https://hooklink.github.io/useStateMachine/)
 
 A flow with a few named states, such as idle, loading, success and failed, where some moves must be impossible.
 
@@ -975,12 +975,12 @@ export default function StateMachineDemo() {
 - An event the current state does not handle is ignored, which is the point.
 - The definition is read once. Declare it outside the component, with `as const`.
 
-- [useBoolean](https://wuuster.github.io/koiwu/useBoolean/)
-- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+- [useBoolean](https://hooklink.github.io/useBoolean/)
+- [useAsync](https://hooklink.github.io/useAsync/)
 
 # useLocalStorage
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useLocalStorage/)
+[Hooklink 1.2.0](https://hooklink.github.io/useLocalStorage/)
 
 A choice that should survive a reload and show up in every open tab: a theme, a sidebar width, a dismissed banner.
 
@@ -1021,13 +1021,13 @@ export default function LocalStorageDemo() {
 - If the browser refuses to save, the change stays in memory until the page closes.
 - Never keep secrets here: any script on the page can read `localStorage`.
 
-- [useSessionStorage](https://wuuster.github.io/koiwu/useSessionStorage/)
-- [usePersistedState](https://wuuster.github.io/koiwu/usePersistedState/)
-- [useCookie](https://wuuster.github.io/koiwu/useCookie/)
+- [useSessionStorage](https://hooklink.github.io/useSessionStorage/)
+- [usePersistedState](https://hooklink.github.io/usePersistedState/)
+- [useCookie](https://hooklink.github.io/useCookie/)
 
 # useSessionStorage
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useSessionStorage/)
+[Hooklink 1.2.0](https://hooklink.github.io/useSessionStorage/)
 
 The same as `useLocalStorage`, for a value that should be forgotten when the tab closes.
 
@@ -1065,12 +1065,12 @@ export default function SessionStorageDemo() {
 
 - Each tab has its own copy, so tabs do not stay in step.
 
-- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
-- [usePersistedState](https://wuuster.github.io/koiwu/usePersistedState/)
+- [useLocalStorage](https://hooklink.github.io/useLocalStorage/)
+- [usePersistedState](https://hooklink.github.io/usePersistedState/)
 
 # usePersistedState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePersistedState/)
+[Hooklink 1.2.0](https://hooklink.github.io/usePersistedState/)
 
 Saved state in a place of your choice, such as a test double, an in-memory store or a storage you wrap.
 
@@ -1137,12 +1137,12 @@ export default function PersistedStateDemo() {
 - The storage needs `getItem`, `setItem` and `removeItem`, and must work without waiting.
 - Declare the storage outside the component, or memoize it.
 
-- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
-- [useSessionStorage](https://wuuster.github.io/koiwu/useSessionStorage/)
+- [useLocalStorage](https://hooklink.github.io/useLocalStorage/)
+- [useSessionStorage](https://hooklink.github.io/useSessionStorage/)
 
 # useURLState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useURLState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useURLState/)
 
 A view the user may want to share or bookmark: a selected tab, a search term, a page number.
 
@@ -1189,12 +1189,12 @@ export default function URLStateDemo() {
 - Values are strings, so parse numbers and lists yourself.
 - Pass `{ push: true }` so each change is a history entry and Back undoes it.
 
-- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
-- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useLocalStorage](https://hooklink.github.io/useLocalStorage/)
+- [useDebounce](https://hooklink.github.io/useDebounce/)
 
 # useCookie
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useCookie/)
+[Hooklink 1.2.0](https://hooklink.github.io/useCookie/)
 
 A small value the server also needs to read, such as a language choice.
 
@@ -1269,12 +1269,12 @@ export default function CookieDemo() {
 - To remove a cookie, pass the same `path` and `domain` it was set with.
 - It refuses a name, path or domain that would add attributes of its own.
 
-- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
-- [useURLState](https://wuuster.github.io/koiwu/useURLState/)
+- [useLocalStorage](https://hooklink.github.io/useLocalStorage/)
+- [useURLState](https://hooklink.github.io/useURLState/)
 
 # useDebounce
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDebounce/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDebounce/)
 
 Waiting for typing to stop before searching or saving.
 
@@ -1315,13 +1315,13 @@ export default function DebounceDemo() {
 - Pass a primitive or memoized value: a new object on every render never settles.
 - To limit how often something changes instead of waiting for quiet, use `useThrottle`.
 
-- [useThrottle](https://wuuster.github.io/koiwu/useThrottle/)
-- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
-- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
+- [useThrottle](https://hooklink.github.io/useThrottle/)
+- [useAsync](https://hooklink.github.io/useAsync/)
+- [useAutoSave](https://hooklink.github.io/useAutoSave/)
 
 # useThrottle
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useThrottle/)
+[Hooklink 1.2.0](https://hooklink.github.io/useThrottle/)
 
 A value that changes very fast, such as a scroll position or a slider, where you want updates now and then, not only at the end.
 
@@ -1362,12 +1362,12 @@ export default function ThrottleDemo() {
 
 - The latest value always arrives, even if it falls between two intervals.
 
-- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
-- [useScroll](https://wuuster.github.io/koiwu/useScroll/)
+- [useDebounce](https://hooklink.github.io/useDebounce/)
+- [useScroll](https://hooklink.github.io/useScroll/)
 
 # useTimeout
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useTimeout/)
+[Hooklink 1.2.0](https://hooklink.github.io/useTimeout/)
 
 Doing something once after a delay, such as hiding a message.
 
@@ -1402,12 +1402,12 @@ export default function TimeoutDemo() {
 - Pass `null` as the delay to cancel.
 - A new function does not restart the timer; only a new delay does.
 
-- [useInterval](https://wuuster.github.io/koiwu/useInterval/)
-- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useInterval](https://hooklink.github.io/useInterval/)
+- [useDebounce](https://hooklink.github.io/useDebounce/)
 
 # useInterval
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useInterval/)
+[Hooklink 1.2.0](https://hooklink.github.io/useInterval/)
 
 Doing something again and again, such as a clock or polling.
 
@@ -1445,12 +1445,12 @@ export default function IntervalDemo() {
 - Pass `null` as the delay to pause.
 - Pause it while the tab is hidden with `usePageVisibility` if the work is not needed there.
 
-- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
-- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
+- [useTimeout](https://hooklink.github.io/useTimeout/)
+- [usePageVisibility](https://hooklink.github.io/usePageVisibility/)
 
 # useEventCallback
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useEventCallback/)
+[Hooklink 1.2.0](https://hooklink.github.io/useEventCallback/)
 
 A handler you pass to an effect or a child that must keep its identity yet read the latest props and state.
 
@@ -1512,12 +1512,12 @@ export default function EventCallbackDemo() {
 
 - Call it from event handlers and effects, not during render.
 
-- [useStateRef](https://wuuster.github.io/koiwu/useStateRef/)
-- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
+- [useStateRef](https://hooklink.github.io/useStateRef/)
+- [useEventListener](https://hooklink.github.io/useEventListener/)
 
 # useElement
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useElement/)
+[Hooklink 1.2.0](https://hooklink.github.io/useElement/)
 
 You need the DOM node itself in state, so a hook or an effect runs when it appears.
 
@@ -1564,13 +1564,13 @@ export default function ElementDemo() {
 - It is a callback ref: pass it as the `ref` of an element.
 - A `null` node means "not there yet", and hooks that take an element wait for it.
 
-- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
-- [useElementSize](https://wuuster.github.io/koiwu/useElementSize/)
-- [useClickOutside](https://wuuster.github.io/koiwu/useClickOutside/)
+- [useEventListener](https://hooklink.github.io/useEventListener/)
+- [useElementSize](https://hooklink.github.io/useElementSize/)
+- [useClickOutside](https://hooklink.github.io/useClickOutside/)
 
 # useElementSize
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useElementSize/)
+[Hooklink 1.2.0](https://hooklink.github.io/useElementSize/)
 
 A chart or canvas that must fit the box it sits in.
 
@@ -1614,12 +1614,12 @@ export default function ElementSizeDemo() {
 - The size includes the border.
 - Put the returned `ref` on the element you want to measure.
 
-- [useWindowSize](https://wuuster.github.io/koiwu/useWindowSize/)
-- [useElement](https://wuuster.github.io/koiwu/useElement/)
+- [useWindowSize](https://hooklink.github.io/useWindowSize/)
+- [useElement](https://hooklink.github.io/useElement/)
 
 # useWindowSize
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useWindowSize/)
+[Hooklink 1.2.0](https://hooklink.github.io/useWindowSize/)
 
 Choosing between layouts in code, or sizing something to the whole window.
 
@@ -1659,12 +1659,12 @@ export default function WindowSizeDemo() {
 
 - Prefer CSS media queries for layout; use this when the size itself changes what you render.
 
-- [useElementSize](https://wuuster.github.io/koiwu/useElementSize/)
-- [useMediaQuery](https://wuuster.github.io/koiwu/useMediaQuery/)
+- [useElementSize](https://hooklink.github.io/useElementSize/)
+- [useMediaQuery](https://hooklink.github.io/useMediaQuery/)
 
 # useEventListener
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useEventListener/)
+[Hooklink 1.2.0](https://hooklink.github.io/useEventListener/)
 
 Listening to `window`, `document` or an element without writing the add and remove yourself.
 
@@ -1714,12 +1714,12 @@ export default function EventListenerDemo() {
 - Leave the target out to listen on `window`.
 - The `signal` option of `addEventListener` is supported.
 
-- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
-- [useElement](https://wuuster.github.io/koiwu/useElement/)
+- [useKeyStroke](https://hooklink.github.io/useKeyStroke/)
+- [useElement](https://hooklink.github.io/useElement/)
 
 # useClickOutside
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useClickOutside/)
+[Hooklink 1.2.0](https://hooklink.github.io/useClickOutside/)
 
 Closing a menu, popover or dropdown when the user presses elsewhere.
 
@@ -1761,12 +1761,12 @@ export default function ClickOutsideDemo() {
 - Include the button that opens it inside the same element, or the opening press closes it again.
 - Content rendered through a portal counts as outside.
 
-- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
-- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
+- [useKeyStroke](https://hooklink.github.io/useKeyStroke/)
+- [useFocusTrap](https://hooklink.github.io/useFocusTrap/)
 
 # useKeyStroke
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useKeyStroke/)
+[Hooklink 1.2.0](https://hooklink.github.io/useKeyStroke/)
 
 Keyboard shortcuts such as `Esc` to close, `/` to search or `mod+s` to save.
 
@@ -1815,12 +1815,12 @@ export default function KeyStrokeDemo() {
 - `mod` is Ctrl on Windows and Linux and Cmd on a Mac.
 - Use `ignoreInputs` so typing a letter in a field does not trigger a shortcut.
 
-- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
-- [useClickOutside](https://wuuster.github.io/koiwu/useClickOutside/)
+- [useEventListener](https://hooklink.github.io/useEventListener/)
+- [useClickOutside](https://hooklink.github.io/useClickOutside/)
 
 # useScroll
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useScroll/)
+[Hooklink 1.2.0](https://hooklink.github.io/useScroll/)
 
 Showing a "back to top" button, a progress bar or a sticky header that reacts to scrolling.
 
@@ -1868,12 +1868,12 @@ export default function ScrollDemo() {
 
 - It updates at most every 100 ms by default; change that with the second argument.
 
-- [useThrottle](https://wuuster.github.io/koiwu/useThrottle/)
-- [useIntersectionObserver](https://wuuster.github.io/koiwu/useIntersectionObserver/)
+- [useThrottle](https://hooklink.github.io/useThrottle/)
+- [useIntersectionObserver](https://hooklink.github.io/useIntersectionObserver/)
 
 # useIntersectionObserver
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useIntersectionObserver/)
+[Hooklink 1.2.0](https://hooklink.github.io/useIntersectionObserver/)
 
 Lazy loading, "load more" at the end of a list, or knowing which section is on screen.
 
@@ -1928,12 +1928,12 @@ export default function IntersectionObserverDemo() {
 
 - Set `rootMargin` to start a moment before the element is really visible.
 
-- [useScroll](https://wuuster.github.io/koiwu/useScroll/)
-- [useElement](https://wuuster.github.io/koiwu/useElement/)
+- [useScroll](https://hooklink.github.io/useScroll/)
+- [useElement](https://hooklink.github.io/useElement/)
 
 # useMediaQuery
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useMediaQuery/)
+[Hooklink 1.2.0](https://hooklink.github.io/useMediaQuery/)
 
 Reading any CSS media query in JavaScript, such as a dark preference or a narrow screen.
 
@@ -1968,12 +1968,12 @@ export default function MediaQueryDemo() {
 - The second argument is the answer used during server rendering.
 - For layout, plain CSS media queries are better; use this when the answer changes what you render.
 
-- [useReducedMotion](https://wuuster.github.io/koiwu/useReducedMotion/)
-- [useWindowSize](https://wuuster.github.io/koiwu/useWindowSize/)
+- [useReducedMotion](https://hooklink.github.io/useReducedMotion/)
+- [useWindowSize](https://hooklink.github.io/useWindowSize/)
 
 # useClipboard
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useClipboard/)
+[Hooklink 1.2.0](https://hooklink.github.io/useClipboard/)
 
 A "Copy" button for a code sample, a link or an invite code.
 
@@ -2014,12 +2014,12 @@ export default function ClipboardDemo() {
 - Browsers allow this only on secure pages, usually in response to a click.
 - `copied` turns back to `false` after two seconds by default; announce it for screen readers with `useAnnouncer`.
 
-- [useAnnouncer](https://wuuster.github.io/koiwu/useAnnouncer/)
-- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+- [useAnnouncer](https://hooklink.github.io/useAnnouncer/)
+- [useTimeout](https://hooklink.github.io/useTimeout/)
 
 # useIdle
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useIdle/)
+[Hooklink 1.2.0](https://hooklink.github.io/useIdle/)
 
 Signing someone out after inactivity, or pausing a slideshow.
 
@@ -2051,12 +2051,12 @@ export default function IdleDemo() {
 
 - The default is one minute; pass another time to change it.
 
-- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
-- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+- [usePageVisibility](https://hooklink.github.io/usePageVisibility/)
+- [useTimeout](https://hooklink.github.io/useTimeout/)
 
 # useOnlineStatus
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useOnlineStatus/)
+[Hooklink 1.2.0](https://hooklink.github.io/useOnlineStatus/)
 
 Showing an "offline" notice, or holding back requests until the browser is back online.
 
@@ -2088,12 +2088,12 @@ export default function OnlineStatusDemo() {
 
 - `true` can still mean the network leads nowhere; treat it as a hint, not proof.
 
-- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
-- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+- [usePageVisibility](https://hooklink.github.io/usePageVisibility/)
+- [useAsync](https://hooklink.github.io/useAsync/)
 
 # usePageVisibility
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/usePageVisibility/)
+[Hooklink 1.2.0](https://hooklink.github.io/usePageVisibility/)
 
 Pausing animation, polling or video while the tab is hidden.
 
@@ -2128,12 +2128,12 @@ export default function PageVisibilityDemo() {
 
 - It is `false` while the tab is hidden, for example to pause work.
 
-- [useInterval](https://wuuster.github.io/koiwu/useInterval/)
-- [useIdle](https://wuuster.github.io/koiwu/useIdle/)
+- [useInterval](https://hooklink.github.io/useInterval/)
+- [useIdle](https://hooklink.github.io/useIdle/)
 
 # useReducedMotion
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useReducedMotion/)
+[Hooklink 1.2.0](https://hooklink.github.io/useReducedMotion/)
 
 Turning off or shortening animation for people who asked their system for less motion.
 
@@ -2178,12 +2178,12 @@ export default function ReducedMotionDemo() {
 - It is `true` on the server, so a page starts calm and a visitor with no preference sees motion begin once it loads.
 - CSS can do the same with `@media (prefers-reduced-motion)`; use the hook when JavaScript runs the motion.
 
-- [useMediaQuery](https://wuuster.github.io/koiwu/useMediaQuery/)
-- [useScrollLock](https://wuuster.github.io/koiwu/useScrollLock/)
+- [useMediaQuery](https://hooklink.github.io/useMediaQuery/)
+- [useScrollLock](https://hooklink.github.io/useScrollLock/)
 
 # useScrollLock
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useScrollLock/)
+[Hooklink 1.2.0](https://hooklink.github.io/useScrollLock/)
 
 Stopping the page scrolling behind a modal or a full-screen menu.
 
@@ -2225,13 +2225,13 @@ export default function ScrollLockDemo() {
 - Locks can overlap, and the page unlocks when the last one lets go.
 - It has not been checked on iOS Safari, which handles page scrolling differently, and it does not support vertical writing modes.
 
-- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
-- [useInert](https://wuuster.github.io/koiwu/useInert/)
-- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+- [useFocusTrap](https://hooklink.github.io/useFocusTrap/)
+- [useInert](https://hooklink.github.io/useInert/)
+- [useRestoreFocus](https://hooklink.github.io/useRestoreFocus/)
 
 # useRestoreFocus
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useRestoreFocus/)
+[Hooklink 1.2.0](https://hooklink.github.io/useRestoreFocus/)
 
 Putting focus back on the button that opened a dialog, menu or drawer when it closes.
 
@@ -2293,12 +2293,12 @@ export default function RestoreFocusDemo() {
 - A press counts first, because Safari does not focus a button when it is clicked, so the hook must already be mounted when the press happens.
 - Pass `returnTo` when neither the pressed nor the focused element is the right place.
 
-- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
-- [useInert](https://wuuster.github.io/koiwu/useInert/)
+- [useFocusTrap](https://hooklink.github.io/useFocusTrap/)
+- [useInert](https://hooklink.github.io/useInert/)
 
 # useFocusTrap
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFocusTrap/)
+[Hooklink 1.2.0](https://hooklink.github.io/useFocusTrap/)
 
 A custom modal or drawer where Tab must not leave. Prefer a native `<dialog>` when you can: it does this for you.
 
@@ -2382,13 +2382,13 @@ export default function FocusTrapDemo() {
 - It adds no ARIA of its own: label the dialog and set `aria-modal` yourself.
 - Content portaled out of the container counts as outside.
 
-- [useInert](https://wuuster.github.io/koiwu/useInert/)
-- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
-- [useScrollLock](https://wuuster.github.io/koiwu/useScrollLock/)
+- [useInert](https://hooklink.github.io/useInert/)
+- [useRestoreFocus](https://hooklink.github.io/useRestoreFocus/)
+- [useScrollLock](https://hooklink.github.io/useScrollLock/)
 
 # useInert
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useInert/)
+[Hooklink 1.2.0](https://hooklink.github.io/useInert/)
 
 Making the page behind a modal unreachable by pointer, keyboard and screen reader.
 
@@ -2458,13 +2458,13 @@ export default function InertDemo() {
 - A pop-up that the modal opens elsewhere on the page needs `data-hooklink-keep`, or the `keep` option.
 - It uses the browser's `inert` attribute; in a browser without it, pair it with `useFocusTrap`.
 
-- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
-- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
-- [useAnnouncer](https://wuuster.github.io/koiwu/useAnnouncer/)
+- [useFocusTrap](https://hooklink.github.io/useFocusTrap/)
+- [useRestoreFocus](https://hooklink.github.io/useRestoreFocus/)
+- [useAnnouncer](https://hooklink.github.io/useAnnouncer/)
 
 # useAnnouncer
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAnnouncer/)
+[Hooklink 1.2.0](https://hooklink.github.io/useAnnouncer/)
 
 Telling screen reader users about a change that moves no focus: "3 results", "Saved", "Item removed".
 
@@ -2526,12 +2526,12 @@ export default function AnnouncerDemo() {
 - Messages that arrive close together are all kept, in order; what is spoken is up to the screen reader.
 - Call it from an event handler or effect, not during render.
 
-- [useClipboard](https://wuuster.github.io/koiwu/useClipboard/)
-- [useInert](https://wuuster.github.io/koiwu/useInert/)
+- [useClipboard](https://hooklink.github.io/useClipboard/)
+- [useInert](https://hooklink.github.io/useInert/)
 
 # useRovingTabIndex
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useRovingTabIndex/)
+[Hooklink 1.2.0](https://hooklink.github.io/useRovingTabIndex/)
 
 A toolbar, tab list or menu: one Tab stop, with the arrow keys moving between the items.
 
@@ -2629,12 +2629,12 @@ export default function RovingTabIndexDemo() {
 - In a right-to-left page the horizontal arrows swap.
 - It returns prop getters, a new shape for this library: spread `getContainerProps()` and `getItemProps(index)`.
 
-- [useFocusVisible](https://wuuster.github.io/koiwu/useFocusVisible/)
-- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
+- [useFocusVisible](https://hooklink.github.io/useFocusVisible/)
+- [useKeyStroke](https://hooklink.github.io/useKeyStroke/)
 
 # useFocusVisible
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFocusVisible/)
+[Hooklink 1.2.0](https://hooklink.github.io/useFocusVisible/)
 
 Showing a hint or drawing your own ring only when the browser would show a focus indicator.
 
@@ -2675,12 +2675,12 @@ export default function FocusVisibleDemo() {
 - It reads the browser's own answer, so a click on a button gives `false` and a text field gives `true`.
 - When the browser cannot tell, it answers `true`: in doubt, show the ring.
 
-- [useRovingTabIndex](https://wuuster.github.io/koiwu/useRovingTabIndex/)
-- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+- [useRovingTabIndex](https://hooklink.github.io/useRovingTabIndex/)
+- [useRestoreFocus](https://hooklink.github.io/useRestoreFocus/)
 
 # useForm
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useForm/)
+[Hooklink 1.2.0](https://hooklink.github.io/useForm/)
 
 A form with validation and a submit, where you keep your own markup. It keeps state outside React, so typing in one field renders only the component that reads it.
 
@@ -2915,15 +2915,15 @@ export default function FormDemo() {
 - Nothing about a value or a message is sent to the inspector.
 - For ready-made inputs bound to a form, see the components in `@koiwu/react-hooklink-ui`.
 
-- [useField](https://wuuster.github.io/koiwu/useField/)
-- [useFieldArray](https://wuuster.github.io/koiwu/useFieldArray/)
-- [useFormState](https://wuuster.github.io/koiwu/useFormState/)
-- [useMultiStepForm](https://wuuster.github.io/koiwu/useMultiStepForm/)
-- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
+- [useField](https://hooklink.github.io/useField/)
+- [useFieldArray](https://hooklink.github.io/useFieldArray/)
+- [useFormState](https://hooklink.github.io/useFormState/)
+- [useMultiStepForm](https://hooklink.github.io/useMultiStepForm/)
+- [useAutoSave](https://hooklink.github.io/useAutoSave/)
 
 # useField
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useField/)
+[Hooklink 1.2.0](https://hooklink.github.io/useField/)
 
 One input of a large form, in a small component of its own, so the rest of the form does not render when it changes.
 
@@ -3092,12 +3092,12 @@ export default function FieldDemo() {
 
 - `props` goes on a native input and `errorProps` on the element that shows the message.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useWatch](https://wuuster.github.io/koiwu/useWatch/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useWatch](https://hooklink.github.io/useWatch/)
 
 # useFieldArray
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFieldArray/)
+[Hooklink 1.2.0](https://hooklink.github.io/useFieldArray/)
 
 A list of items inside a form, such as payments or addresses, that can be added, removed and reordered.
 
@@ -3265,12 +3265,12 @@ export default function FieldArrayDemo() {
 - Use `item.key` as the React `key`: it stays with the item when the list is reordered.
 - Replacing the whole list gives its items new keys and new messages.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useArray](https://wuuster.github.io/koiwu/useArray/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useArray](https://hooklink.github.io/useArray/)
 
 # useWatch
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useWatch/)
+[Hooklink 1.2.0](https://hooklink.github.io/useWatch/)
 
 Showing something that depends on a form value, such as a live preview or a total.
 
@@ -3402,12 +3402,12 @@ export default function WatchDemo() {
 
 - Give it a path to render again for that field alone; leave the path out to follow every value.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useField](https://wuuster.github.io/koiwu/useField/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useField](https://hooklink.github.io/useField/)
 
 # useFormState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useFormState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useFormState/)
 
 A submit button, a list of problems or a status line that must show form-wide state without rendering the whole form.
 
@@ -3565,12 +3565,12 @@ export default function FormStateDemo() {
 
 - It renders again when a message or the submit state changes, not when a value does.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useWatch](https://wuuster.github.io/koiwu/useWatch/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useWatch](https://hooklink.github.io/useWatch/)
 
 # useValidation
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useValidation/)
+[Hooklink 1.2.0](https://hooklink.github.io/useValidation/)
 
 Checking a single value with no form, such as a username that must be free.
 
@@ -3649,12 +3649,12 @@ export default function ValidationDemo() {
 - `valid` is never `true` while a check is running.
 - An answer for an older value is never shown for a newer one.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useDebounce](https://hooklink.github.io/useDebounce/)
 
 # useDirtyState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDirtyState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDirtyState/)
 
 Enabling a Save button, or warning before the page closes, while there are unsaved changes.
 
@@ -3733,12 +3733,12 @@ export default function DirtyStateDemo() {
 - Pass the value you actually sent to `markClean`, so anything typed while it saved stays dirty.
 - Call `markClean()` yourself rather than passing it straight to `onClick`, which would hand it the event.
 
-- [useAutoSave](https://wuuster.github.io/koiwu/useAutoSave/)
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
+- [useAutoSave](https://hooklink.github.io/useAutoSave/)
+- [useForm](https://hooklink.github.io/useForm/)
 
 # useAutoSave
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAutoSave/)
+[Hooklink 1.2.0](https://hooklink.github.io/useAutoSave/)
 
 Saving a draft or a setting a moment after the user stops typing, without a Save button.
 
@@ -3816,12 +3816,12 @@ export default function AutoSaveDemo() {
 - A failed save is not retried by itself; the next change, or `flush()`, tries again.
 - Nothing is saved on the first render, and a save on unmount is opt-in with `saveOnUnmount`.
 
-- [useDirtyState](https://wuuster.github.io/koiwu/useDirtyState/)
-- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useDirtyState](https://hooklink.github.io/useDirtyState/)
+- [useDebounce](https://hooklink.github.io/useDebounce/)
 
 # useMultiStepForm
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useMultiStepForm/)
+[Hooklink 1.2.0](https://hooklink.github.io/useMultiStepForm/)
 
 A wizard, checkout or onboarding with steps, where each step is checked before the next.
 
@@ -3935,12 +3935,12 @@ export default function MultiStepDemo() {
 - The values stay in `useForm`, so going back keeps what was typed.
 - Going back while a check runs ends that check, so a late "yes" cannot move you forward again.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useValidation](https://wuuster.github.io/koiwu/useValidation/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useValidation](https://hooklink.github.io/useValidation/)
 
 # FormPathError
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/FormPathError/)
+[Hooklink 1.2.0](https://hooklink.github.io/FormPathError/)
 
 Catching the error a form throws for an unsafe path, such as one built from user input.
 
@@ -3985,12 +3985,12 @@ export default function PathErrorDemo() {
 
 - A path that is empty, too long or too deep, or that names `__proto__`, `constructor` or `prototype`, throws instead of writing anywhere.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useField](https://wuuster.github.io/koiwu/useField/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useField](https://hooklink.github.io/useField/)
 
 # useAsync
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAsync/)
+[Hooklink 1.2.0](https://hooklink.github.io/useAsync/)
 
 Loading data when a component appears or an input changes, with loading and error states.
 
@@ -4081,13 +4081,13 @@ export default function AsyncDemo() {
 - Dependencies must be primitives or memoized values.
 - `data` is cleared when the dependencies change and kept during `reload`.
 
-- [useAsyncReducer](https://wuuster.github.io/koiwu/useAsyncReducer/)
-- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
-- [useValidation](https://wuuster.github.io/koiwu/useValidation/)
+- [useAsyncReducer](https://hooklink.github.io/useAsyncReducer/)
+- [useDebounce](https://hooklink.github.io/useDebounce/)
+- [useValidation](https://hooklink.github.io/useValidation/)
 
 # useAsyncReducer
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAsyncReducer/)
+[Hooklink 1.2.0](https://hooklink.github.io/useAsyncReducer/)
 
 State that follows actions, some of them async, such as a cart that saves on the server.
 
@@ -4164,12 +4164,12 @@ export default function AsyncReducerDemo() {
 - `dispatch` also takes an async function that can dispatch more actions and read the latest state.
 - The third value is `true` while any async action is running.
 
-- [createReducerHook](https://wuuster.github.io/koiwu/createReducerHook/)
-- [useAsync](https://wuuster.github.io/koiwu/useAsync/)
+- [createReducerHook](https://hooklink.github.io/createReducerHook/)
+- [useAsync](https://hooklink.github.io/useAsync/)
 
 # createReducerHook
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createReducerHook/)
+[Hooklink 1.2.0](https://hooklink.github.io/createReducerHook/)
 
 A reducer written as plain functions, with typed actions, instead of a switch statement.
 
@@ -4224,12 +4224,12 @@ export default function ReducerHookDemo() {
 - Call it outside your components.
 - Each function takes the state first; anything after it becomes the action's arguments.
 
-- [useAsyncReducer](https://wuuster.github.io/koiwu/useAsyncReducer/)
-- [useStateMachine](https://wuuster.github.io/koiwu/useStateMachine/)
+- [useAsyncReducer](https://hooklink.github.io/useAsyncReducer/)
+- [useStateMachine](https://hooklink.github.io/useStateMachine/)
 
 # createStrictContext
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createStrictContext/)
+[Hooklink 1.2.0](https://hooklink.github.io/createStrictContext/)
 
 A context that must always have a provider, so forgetting it fails loudly in development instead of giving `undefined`.
 
@@ -4296,11 +4296,11 @@ export default function StrictContextDemo() {
 
 - It returns `[Provider, useValue]`, fully typed.
 
-- [createSelectableContext](https://wuuster.github.io/koiwu/createSelectableContext/)
+- [createSelectableContext](https://hooklink.github.io/createSelectableContext/)
 
 # createSelectableContext
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createSelectableContext/)
+[Hooklink 1.2.0](https://hooklink.github.io/createSelectableContext/)
 
 A context with a lot of state, where each consumer should render only when the part it uses changes.
 
@@ -4398,5 +4398,5 @@ export default function SelectableContextDemo() {
 - Give the provider a new value instead of mutating the old one.
 - A consumer still renders when its parent does: wrap it in `memo`, or pass it as `children`.
 
-- [createStrictContext](https://wuuster.github.io/koiwu/createStrictContext/)
-- [useGlobalState](https://wuuster.github.io/koiwu/useGlobalState/)
+- [createStrictContext](https://hooklink.github.io/createStrictContext/)
+- [useGlobalState](https://hooklink.github.io/useGlobalState/)

@@ -1,6 +1,6 @@
 # Histogram
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Histogram/)
+[Hooklink 1.2.0](https://hooklink.github.io/Histogram/)
 
 How values spread: many small orders and a few large ones, or an even spread.
 
@@ -26,6 +26,6 @@ export function HistogramDemo({ data }: { data: UseDataSource }) {
 - Missing and invalid values are counted and reported beneath the chart, not silently dropped.
 - Choose a bin, or a range of values, to filter everything else to it.
 
-- [ScatterChart](https://wuuster.github.io/koiwu/ScatterChart/)
-- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
-- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
+- [ScatterChart](https://hooklink.github.io/ScatterChart/)
+- [BarChart](https://hooklink.github.io/BarChart/)
+- [useChartData](https://hooklink.github.io/useChartData/)

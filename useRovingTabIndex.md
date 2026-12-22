@@ -1,6 +1,6 @@
 # useRovingTabIndex
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useRovingTabIndex/)
+[Hooklink 1.2.0](https://hooklink.github.io/useRovingTabIndex/)
 
 A toolbar, tab list or menu: one Tab stop, with the arrow keys moving between the items.
 
@@ -98,5 +98,5 @@ export default function RovingTabIndexDemo() {
 - In a right-to-left page the horizontal arrows swap.
 - It returns prop getters, a new shape for this library: spread `getContainerProps()` and `getItemProps(index)`.
 
-- [useFocusVisible](https://wuuster.github.io/koiwu/useFocusVisible/)
-- [useKeyStroke](https://wuuster.github.io/koiwu/useKeyStroke/)
+- [useFocusVisible](https://hooklink.github.io/useFocusVisible/)
+- [useKeyStroke](https://hooklink.github.io/useKeyStroke/)

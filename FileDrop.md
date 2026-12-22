@@ -1,6 +1,6 @@
 # FileDrop
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/FileDrop/)
+[Hooklink 1.2.0](https://hooklink.github.io/FileDrop/)
 
 A file picker that also takes drops. It checks type, size and count, and tells the person what was refused and why.
 
@@ -34,6 +34,6 @@ export function FileDropDemo() {
 - `accept`, `maxSize` and `maxFiles` are checked for dropped files as well as chosen ones, and each refusal is reported through `onReject`.
 - The data engine takes `File[]` directly: pass the chosen files to `useDataSource`.
 
-- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
-- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [useDataSource](https://hooklink.github.io/useDataSource/)
+- [DataTable](https://hooklink.github.io/DataTable/)
+- [ProgressBar](https://hooklink.github.io/ProgressBar/)

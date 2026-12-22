@@ -1,6 +1,6 @@
 # Slider
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Slider/)
+[Hooklink 1.2.0](https://hooklink.github.io/Slider/)
 
 A range input with the current value shown beside it. Use it where a rough value is fine, not where an exact number must be typed.
 
@@ -31,5 +31,5 @@ export function SliderDemo() {
 - `formatValue` sets `aria-valuetext` too, so a screen reader says “40 percent” rather than “40”.
 - If people need an exact number, pair it with a `NumberField`.
 
-- [NumberField](https://wuuster.github.io/koiwu/NumberField/)
-- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [NumberField](https://hooklink.github.io/NumberField/)
+- [ProgressBar](https://hooklink.github.io/ProgressBar/)

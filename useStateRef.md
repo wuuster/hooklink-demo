@@ -1,6 +1,6 @@
 # useStateRef
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useStateRef/)
+[Hooklink 1.2.0](https://hooklink.github.io/useStateRef/)
 
 A handler or timer that must read the value you just set, before React has rendered again.
 
@@ -55,5 +55,5 @@ export default function StateRefDemo() {
 - `ref.current` is read-only: set the value through `setState`.
 - Reading the ref during render is not what it is for; read the state there.
 
-- [useEventCallback](https://wuuster.github.io/koiwu/useEventCallback/)
-- [usePrevious](https://wuuster.github.io/koiwu/usePrevious/)
+- [useEventCallback](https://hooklink.github.io/useEventCallback/)
+- [usePrevious](https://hooklink.github.io/usePrevious/)

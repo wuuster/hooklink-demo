@@ -1,6 +1,6 @@
 # Tooltip
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Tooltip/)
+[Hooklink 1.2.0](https://hooklink.github.io/Tooltip/)
 
 A short hint on a control. It opens on hover and on focus, and Escape closes it.
 
@@ -30,5 +30,5 @@ export function TooltipDemo() {
 - It stays open while the pointer is over it (WCAG 1.4.13), and Escape dismisses it without moving focus.
 - A tooltip is for supplementary text. A control's name must not live only in a tooltip, and touch users cannot hover.
 
-- [Field](https://wuuster.github.io/koiwu/Field/)
-- [ProgressBar](https://wuuster.github.io/koiwu/ProgressBar/)
+- [Field](https://hooklink.github.io/Field/)
+- [ProgressBar](https://hooklink.github.io/ProgressBar/)

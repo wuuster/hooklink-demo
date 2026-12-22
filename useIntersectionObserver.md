@@ -1,6 +1,6 @@
 # useIntersectionObserver
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useIntersectionObserver/)
+[Hooklink 1.2.0](https://hooklink.github.io/useIntersectionObserver/)
 
 Lazy loading, "load more" at the end of a list, or knowing which section is on screen.
 
@@ -55,5 +55,5 @@ export default function IntersectionObserverDemo() {
 
 - Set `rootMargin` to start a moment before the element is really visible.
 
-- [useScroll](https://wuuster.github.io/koiwu/useScroll/)
-- [useElement](https://wuuster.github.io/koiwu/useElement/)
+- [useScroll](https://hooklink.github.io/useScroll/)
+- [useElement](https://hooklink.github.io/useElement/)

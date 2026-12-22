@@ -1,6 +1,6 @@
 # createSelectableContext
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/createSelectableContext/)
+[Hooklink 1.2.0](https://hooklink.github.io/createSelectableContext/)
 
 A context with a lot of state, where each consumer should render only when the part it uses changes.
 
@@ -98,5 +98,5 @@ export default function SelectableContextDemo() {
 - Give the provider a new value instead of mutating the old one.
 - A consumer still renders when its parent does: wrap it in `memo`, or pass it as `children`.
 
-- [createStrictContext](https://wuuster.github.io/koiwu/createStrictContext/)
-- [useGlobalState](https://wuuster.github.io/koiwu/useGlobalState/)
+- [createStrictContext](https://hooklink.github.io/createStrictContext/)
+- [useGlobalState](https://hooklink.github.io/useGlobalState/)

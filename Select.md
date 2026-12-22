@@ -1,6 +1,6 @@
 # Select
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/Select/)
+[Hooklink 1.2.0](https://hooklink.github.io/Select/)
 
 The browser's own `<select>`, which is the best dropdown for short lists on every device.
 
@@ -39,6 +39,6 @@ export function SelectDemo() {
 - For a long list the person searches, use `Combobox`.
 - With a `placeholder` and `required`, the empty option fails validation until something is chosen.
 
-- [Combobox](https://wuuster.github.io/koiwu/Combobox/)
-- [RadioGroup](https://wuuster.github.io/koiwu/RadioGroup/)
-- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
+- [Combobox](https://hooklink.github.io/Combobox/)
+- [RadioGroup](https://hooklink.github.io/RadioGroup/)
+- [StateSwitch](https://hooklink.github.io/StateSwitch/)

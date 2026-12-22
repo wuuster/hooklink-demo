@@ -1,6 +1,6 @@
 # useScrollLock
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useScrollLock/)
+[Hooklink 1.2.0](https://hooklink.github.io/useScrollLock/)
 
 Stopping the page scrolling behind a modal or a full-screen menu.
 
@@ -42,6 +42,6 @@ export default function ScrollLockDemo() {
 - Locks can overlap, and the page unlocks when the last one lets go.
 - It has not been checked on iOS Safari, which handles page scrolling differently, and it does not support vertical writing modes.
 
-- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
-- [useInert](https://wuuster.github.io/koiwu/useInert/)
-- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
+- [useFocusTrap](https://hooklink.github.io/useFocusTrap/)
+- [useInert](https://hooklink.github.io/useInert/)
+- [useRestoreFocus](https://hooklink.github.io/useRestoreFocus/)

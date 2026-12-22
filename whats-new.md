@@ -1,6 +1,6 @@
 # What's new in 1.2
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/whats-new/)
+[Hooklink 1.2.0](https://hooklink.github.io/whats-new/)
 
 Start with the core hooks for your own forms. Add UI for ready-made controls, or combine UI and data for interactive tables and charts.
 
@@ -51,9 +51,9 @@ The components are checked with axe (including colour contrast and target size) 
 
 ## Where to go next
 
-- [Form components](https://wuuster.github.io/koiwu/components/)
-- [Data table](https://wuuster.github.io/koiwu/data-table/)
-- [Charts](https://wuuster.github.io/koiwu/charts/)
-- [Dashboard](https://wuuster.github.io/koiwu/dashboard/)
-- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
-- [Changelog](https://wuuster.github.io/koiwu/changelog/)
+- [Form components](https://hooklink.github.io/components/)
+- [Data table](https://hooklink.github.io/data-table/)
+- [Charts](https://hooklink.github.io/charts/)
+- [Dashboard](https://hooklink.github.io/dashboard/)
+- [Data engine](https://hooklink.github.io/data-engine/)
+- [Changelog](https://hooklink.github.io/changelog/)

@@ -1,6 +1,6 @@
 # DataTable
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DataTable/)
+[Hooklink 1.2.0](https://hooklink.github.io/DataTable/)
 
 Explore large files in a React table. Sort, filter, search and edit rows in a Web Worker, then export the result without changing the original file.
 
@@ -34,7 +34,7 @@ export function DataTableDemo({ data }: { data: UseDataSource }) {
 - `editable` turns it into a grid with one tab stop: arrow keys move between cells, Enter or F2 edits, Escape cancels, Home and End jump along a row. A table that is not editable is read with the usual table commands.
 - One polite message is announced half a second after changes stop: “Sorted by amount, ascending. 1,240,000 rows”.
 
-- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
-- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
-- [Pagination](https://wuuster.github.io/koiwu/Pagination/)
-- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [useDataSource](https://hooklink.github.io/useDataSource/)
+- [DataFilters](https://hooklink.github.io/DataFilters/)
+- [Pagination](https://hooklink.github.io/Pagination/)
+- [useDataViewState](https://hooklink.github.io/useDataViewState/)

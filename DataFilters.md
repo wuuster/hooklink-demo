@@ -1,6 +1,6 @@
 # DataFilters
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/DataFilters/)
+[Hooklink 1.2.0](https://hooklink.github.io/DataFilters/)
 
 The table's filter controls as a separate part, so you can place them in a sidebar or above a chart.
 
@@ -34,6 +34,6 @@ export function DataFiltersDemo({ data }: { data: UseDataSource }) {
 - Operators follow the column's type: a number is “at least” or “between”, a boolean is “is true”, and so on. Set the types in `useDataSource` so they fit.
 - It is a `<fieldset>` with a `<legend>`, and every operator and value has its own label.
 
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
-- [ColumnFilter](https://wuuster.github.io/koiwu/ColumnFilter/)
-- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
+- [DataTable](https://hooklink.github.io/DataTable/)
+- [ColumnFilter](https://hooklink.github.io/ColumnFilter/)
+- [useDataViewState](https://hooklink.github.io/useDataViewState/)

@@ -1,6 +1,6 @@
 # Choosing a hook
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/compare/)
+[Hooklink 1.2.0](https://hooklink.github.io/compare/)
 
 Start with the behavior you need. Follow a hook name to test it with a live example.
 
@@ -19,5 +19,5 @@ Start with the behavior you need. Follow a hook name to test it with a live exam
 | Keep Tab inside a custom modal | useFocusTrap | Contain keyboard focus. Prefer a native modal dialog when practical. |
 | Return focus to the opener | useRestoreFocus | Restore focus when the panel closes. Pair with containment for custom modals. |
 
-- [Recipes](https://wuuster.github.io/koiwu/recipes/)
-- [Benchmarks](https://wuuster.github.io/koiwu/benchmarks/)
+- [Recipes](https://hooklink.github.io/recipes/)
+- [Benchmarks](https://hooklink.github.io/benchmarks/)

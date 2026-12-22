@@ -1,6 +1,6 @@
 # useDataSummaries
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSummaries/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDataSummaries/)
 
 Statistics for many columns at once, from a single pass over the file.
 
@@ -30,5 +30,5 @@ export function UseDataSummariesDemo({ data }: { data: UseDataSource }) {
 - Use it for a profile of a file: show a row of numbers for each column the moment a file opens.
 - Narrowing the `query` recomputes the numbers for just those rows.
 
-- [useDataSummary](https://wuuster.github.io/koiwu/useDataSummary/)
-- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
+- [useDataSummary](https://hooklink.github.io/useDataSummary/)
+- [useDataGroups](https://hooklink.github.io/useDataGroups/)

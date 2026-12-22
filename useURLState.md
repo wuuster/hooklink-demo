@@ -1,6 +1,6 @@
 # useURLState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useURLState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useURLState/)
 
 A view the user may want to share or bookmark: a selected tab, a search term, a page number.
 
@@ -47,5 +47,5 @@ export default function URLStateDemo() {
 - Values are strings, so parse numbers and lists yourself.
 - Pass `{ push: true }` so each change is a history entry and Back undoes it.
 
-- [useLocalStorage](https://wuuster.github.io/koiwu/useLocalStorage/)
-- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
+- [useLocalStorage](https://hooklink.github.io/useLocalStorage/)
+- [useDebounce](https://hooklink.github.io/useDebounce/)

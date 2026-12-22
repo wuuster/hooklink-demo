@@ -1,6 +1,6 @@
 # useScroll
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useScroll/)
+[Hooklink 1.2.0](https://hooklink.github.io/useScroll/)
 
 Showing a "back to top" button, a progress bar or a sticky header that reacts to scrolling.
 
@@ -48,5 +48,5 @@ export default function ScrollDemo() {
 
 - It updates at most every 100 ms by default; change that with the second argument.
 
-- [useThrottle](https://wuuster.github.io/koiwu/useThrottle/)
-- [useIntersectionObserver](https://wuuster.github.io/koiwu/useIntersectionObserver/)
+- [useThrottle](https://hooklink.github.io/useThrottle/)
+- [useIntersectionObserver](https://hooklink.github.io/useIntersectionObserver/)

@@ -1,6 +1,6 @@
 # useElement
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useElement/)
+[Hooklink 1.2.0](https://hooklink.github.io/useElement/)
 
 You need the DOM node itself in state, so a hook or an effect runs when it appears.
 
@@ -47,6 +47,6 @@ export default function ElementDemo() {
 - It is a callback ref: pass it as the `ref` of an element.
 - A `null` node means "not there yet", and hooks that take an element wait for it.
 
-- [useEventListener](https://wuuster.github.io/koiwu/useEventListener/)
-- [useElementSize](https://wuuster.github.io/koiwu/useElementSize/)
-- [useClickOutside](https://wuuster.github.io/koiwu/useClickOutside/)
+- [useEventListener](https://hooklink.github.io/useEventListener/)
+- [useElementSize](https://hooklink.github.io/useElementSize/)
+- [useClickOutside](https://hooklink.github.io/useClickOutside/)

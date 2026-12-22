@@ -1,6 +1,6 @@
 # Data engine
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/data-engine/)
+[Hooklink 1.2.0](https://hooklink.github.io/data-engine/)
 
 It reads a file in pieces in a Web Worker, and React hooks give you one page of rows at a time. It sits under the table and charts, and is useful without them.
 
@@ -66,7 +66,7 @@ Not measured yet: real desktop Safari (WebKit here is Playwright's build), phone
 
 # Open a large CSV in the browser
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/open-large-csv/)
+[Hooklink 1.2.0](https://hooklink.github.io/open-large-csv/)
 
 The data package reads the file in a Web Worker, so the page stays responsive and the data stays on the device.
 
@@ -78,13 +78,13 @@ npm install @koiwu/react-hooklink-data @koiwu/react-hooklink
 - Decimal columns are summed exactly, not as floating point.
 - Try it with your own file on the data engine page, which also has the code.
 
-- [Data engine](https://wuuster.github.io/koiwu/data-engine/)
-- [Data table](https://wuuster.github.io/koiwu/data-table/)
-- [Benchmarks](https://wuuster.github.io/koiwu/benchmarks/)
+- [Data engine](https://hooklink.github.io/data-engine/)
+- [Data table](https://hooklink.github.io/data-table/)
+- [Benchmarks](https://hooklink.github.io/benchmarks/)
 
 # useDataSource
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSource/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDataSource/)
 
 The hook everything else starts from. Give it `File` objects and it reads them in a worker, so the page stays responsive on a file of 100 MB or more.
 
@@ -121,13 +121,13 @@ export function UseDataSourceDemo({ data }: { data: UseDataSource }) {
 - Pass `null` or an empty list and nothing starts. Pass new files and the old source is disposed, with the new one reported as `switching`.
 - The file never leaves the browser: nothing is uploaded.
 
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
-- [useDataView](https://wuuster.github.io/koiwu/useDataView/)
-- [FileDrop](https://wuuster.github.io/koiwu/FileDrop/)
+- [DataTable](https://hooklink.github.io/DataTable/)
+- [useDataView](https://hooklink.github.io/useDataView/)
+- [FileDrop](https://hooklink.github.io/FileDrop/)
 
 # useDataViewState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataViewState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDataViewState/)
 
 The state of a view: what is sorted, filtered and searched, which page, and which rows are picked. Pass it to every part that should agree.
 
@@ -165,13 +165,13 @@ export function UseDataViewStateDemo() {
 - It is plain state with no data in it. Charts, the table and `DataFilters` read `state.query` and write filters, so one hook lets them all narrow together.
 - `selection.all` means every row that matches is selected, even those never loaded: the engine counts them.
 
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
-- [DataFilters](https://wuuster.github.io/koiwu/DataFilters/)
-- [useSavedView](https://wuuster.github.io/koiwu/useSavedView/)
+- [DataTable](https://hooklink.github.io/DataTable/)
+- [DataFilters](https://hooklink.github.io/DataFilters/)
+- [useSavedView](https://hooklink.github.io/useSavedView/)
 
 # useDataView
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataView/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDataView/)
 
 Rows on demand. Ask for a window (offset and limit) and a query, and get those rows and the total.
 
@@ -204,13 +204,13 @@ export function UseDataViewDemo({ data }: { data: UseDataSource }) {
 - `loading` and `stale` tell you a new answer is on its way, so you can dim the old rows instead of flashing empty.
 - `partial` is true while the file is still being read: the rows come from its beginning only.
 
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
-- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
-- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
+- [DataTable](https://hooklink.github.io/DataTable/)
+- [useDataViewState](https://hooklink.github.io/useDataViewState/)
+- [useDataSource](https://hooklink.github.io/useDataSource/)
 
 # useDataSummary
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSummary/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDataSummary/)
 
 The numbers for one column: how many values, how many are missing, the smallest, the largest, the mean and the sum.
 
@@ -238,12 +238,12 @@ export function UseDataSummaryDemo({ data }: { data: UseDataSource }) {
 - Values come back as text (`"1090236.91"`), so large and precise numbers are not damaged on the way.
 - For several columns at once use `useDataSummaries`: one pass over the file instead of many.
 
-- [useDataSummaries](https://wuuster.github.io/koiwu/useDataSummaries/)
-- [StatCard](https://wuuster.github.io/koiwu/StatCard/)
+- [useDataSummaries](https://hooklink.github.io/useDataSummaries/)
+- [StatCard](https://hooklink.github.io/StatCard/)
 
 # useDataSummaries
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataSummaries/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDataSummaries/)
 
 Statistics for many columns at once, from a single pass over the file.
 
@@ -273,12 +273,12 @@ export function UseDataSummariesDemo({ data }: { data: UseDataSource }) {
 - Use it for a profile of a file: show a row of numbers for each column the moment a file opens.
 - Narrowing the `query` recomputes the numbers for just those rows.
 
-- [useDataSummary](https://wuuster.github.io/koiwu/useDataSummary/)
-- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
+- [useDataSummary](https://hooklink.github.io/useDataSummary/)
+- [useDataGroups](https://hooklink.github.io/useDataGroups/)
 
 # useDataGroups
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataGroups/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDataGroups/)
 
 A group-by: one result per distinct value of a column, with totals of other columns.
 
@@ -309,12 +309,12 @@ export function UseDataGroupsDemo({ data }: { data: UseDataSource }) {
 - `BarChart` and `DonutChart` are built on this. Use it directly for a leaderboard, a pivot or a list of top customers.
 - `truncated` says there were more groups than `limit`.
 
-- [BarChart](https://wuuster.github.io/koiwu/BarChart/)
-- [useDataSummaries](https://wuuster.github.io/koiwu/useDataSummaries/)
+- [BarChart](https://hooklink.github.io/BarChart/)
+- [useDataSummaries](https://hooklink.github.io/useDataSummaries/)
 
 # useChartData
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useChartData/)
+[Hooklink 1.2.0](https://hooklink.github.io/useChartData/)
 
 The numbers behind a chart, without drawing one. Feed them to any chart library.
 
@@ -346,13 +346,13 @@ export function UseChartDataDemo({ data }: { data: UseDataSource }) {
 - The chart components of the UI package are built on this hook, so what they draw is exactly what you get.
 - A series has `points` (`x`, `y`, `bucket`) and the `buckets` with their ranges.
 
-- [useChartDataSet](https://wuuster.github.io/koiwu/useChartDataSet/)
-- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
-- [Histogram](https://wuuster.github.io/koiwu/Histogram/)
+- [useChartDataSet](https://hooklink.github.io/useChartDataSet/)
+- [LineChart](https://hooklink.github.io/LineChart/)
+- [Histogram](https://hooklink.github.io/Histogram/)
 
 # useChartDataSet
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useChartDataSet/)
+[Hooklink 1.2.0](https://hooklink.github.io/useChartDataSet/)
 
 Like `useChartData`, but for a list of charts, read together in one pass.
 
@@ -384,12 +384,12 @@ export function UseChartDataSetDemo({ data }: { data: UseDataSource }) {
 
 - A dashboard of eight charts over a large file reads it once, not eight times.
 
-- [useChartData](https://wuuster.github.io/koiwu/useChartData/)
-- [useDataGroups](https://wuuster.github.io/koiwu/useDataGroups/)
+- [useChartData](https://hooklink.github.io/useChartData/)
+- [useDataGroups](https://hooklink.github.io/useDataGroups/)
 
 # useSavedView
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useSavedView/)
+[Hooklink 1.2.0](https://hooklink.github.io/useSavedView/)
 
 Remembers how someone had the table set up, so it is the same when they come back.
 
@@ -430,12 +430,12 @@ export function UseSavedViewDemo({ data }: { data: UseDataSource }) {
 - Restore only after the file has been opened, so the filters refer to columns that exist.
 - Do not save a search or filter that holds private data unless the storage is private to the person.
 
-- [useDataViewState](https://wuuster.github.io/koiwu/useDataViewState/)
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
+- [useDataViewState](https://hooklink.github.io/useDataViewState/)
+- [DataTable](https://hooklink.github.io/DataTable/)
 
 # useDataHistory
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useDataHistory/)
+[Hooklink 1.2.0](https://hooklink.github.io/useDataHistory/)
 
 Edit cells and undo them. The edits are kept by the engine as patches; the file on disk is never changed.
 
@@ -468,5 +468,5 @@ export function UseDataHistoryDemo({ data }: { data: UseDataSource }) {
 - Export the edited data with the table's Export button, or from `data.source.export`.
 - `DataTable` with `editable` uses this hook for its undo and redo.
 
-- [DataTable](https://wuuster.github.io/koiwu/DataTable/)
-- [useDataSource](https://wuuster.github.io/koiwu/useDataSource/)
+- [DataTable](https://hooklink.github.io/DataTable/)
+- [useDataSource](https://hooklink.github.io/useDataSource/)

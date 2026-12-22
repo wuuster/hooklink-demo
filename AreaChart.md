@@ -1,6 +1,6 @@
 # AreaChart
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/AreaChart/)
+[Hooklink 1.2.0](https://hooklink.github.io/AreaChart/)
 
 The same as `LineChart` with the area filled, which suits totals and volumes.
 
@@ -23,5 +23,5 @@ export function AreaChartDemo({ data }: { data: UseDataSource }) {
 
 - Use an area when the amount under the line means something (items sold, load), and a line when only the shape matters.
 
-- [LineChart](https://wuuster.github.io/koiwu/LineChart/)
-- [Sparkline](https://wuuster.github.io/koiwu/Sparkline/)
+- [LineChart](https://hooklink.github.io/LineChart/)
+- [Sparkline](https://hooklink.github.io/Sparkline/)

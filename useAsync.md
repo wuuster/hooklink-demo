@@ -1,6 +1,6 @@
 # useAsync
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useAsync/)
+[Hooklink 1.2.0](https://hooklink.github.io/useAsync/)
 
 Loading data when a component appears or an input changes, with loading and error states.
 
@@ -91,6 +91,6 @@ export default function AsyncDemo() {
 - Dependencies must be primitives or memoized values.
 - `data` is cleared when the dependencies change and kept during `reload`.
 
-- [useAsyncReducer](https://wuuster.github.io/koiwu/useAsyncReducer/)
-- [useDebounce](https://wuuster.github.io/koiwu/useDebounce/)
-- [useValidation](https://wuuster.github.io/koiwu/useValidation/)
+- [useAsyncReducer](https://hooklink.github.io/useAsyncReducer/)
+- [useDebounce](https://hooklink.github.io/useDebounce/)
+- [useValidation](https://hooklink.github.io/useValidation/)

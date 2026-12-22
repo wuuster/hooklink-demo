@@ -1,6 +1,6 @@
 # Developer tools: the inspector
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/inspector/)
+[Hooklink 1.2.0](https://hooklink.github.io/inspector/)
 
 Hooks that hold a value can report it. Nothing is collected until something calls `inspector.enable()`.
 

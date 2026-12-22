@@ -1,6 +1,6 @@
 # Validate a React form with Zod
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/validate-form-zod/)
+[Hooklink 1.2.0](https://hooklink.github.io/validate-form-zod/)
 
 Give useForm a schema. It accepts anything that follows Standard Schema, so Zod needs no adapter.
 
@@ -44,5 +44,5 @@ export function SignUp() {
 
 Spread `form.formProps` on the form. `form.field` ties each input to its message with `aria-describedby`, and a submit that fails focuses the first invalid field. `onSubmit` receives the schema output type.
 
-- [Hooklink forms or React Hook Form?](https://wuuster.github.io/koiwu/vs-react-hook-form/)
-- [Recipes](https://wuuster.github.io/koiwu/recipes/)
+- [Hooklink forms or React Hook Form?](https://hooklink.github.io/vs-react-hook-form/)
+- [Recipes](https://hooklink.github.io/recipes/)

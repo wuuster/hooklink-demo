@@ -1,6 +1,6 @@
 # RadioGroup
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/RadioGroup/)
+[Hooklink 1.2.0](https://hooklink.github.io/RadioGroup/)
 
 One choice from a short list, with every option visible.
 
@@ -37,6 +37,6 @@ export function RadioGroupDemo() {
 - Tab enters the group at the chosen option, and the arrow keys move between options. This is the browser's behaviour, not a script.
 - Up to about five options. For more, use a `Select`.
 
-- [Select](https://wuuster.github.io/koiwu/Select/)
-- [StateSwitch](https://wuuster.github.io/koiwu/StateSwitch/)
-- [CheckboxGroup](https://wuuster.github.io/koiwu/CheckboxGroup/)
+- [Select](https://hooklink.github.io/Select/)
+- [StateSwitch](https://hooklink.github.io/StateSwitch/)
+- [CheckboxGroup](https://hooklink.github.io/CheckboxGroup/)

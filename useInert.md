@@ -1,6 +1,6 @@
 # useInert
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useInert/)
+[Hooklink 1.2.0](https://hooklink.github.io/useInert/)
 
 Making the page behind a modal unreachable by pointer, keyboard and screen reader.
 
@@ -70,6 +70,6 @@ export default function InertDemo() {
 - A pop-up that the modal opens elsewhere on the page needs `data-hooklink-keep`, or the `keep` option.
 - It uses the browser's `inert` attribute; in a browser without it, pair it with `useFocusTrap`.
 
-- [useFocusTrap](https://wuuster.github.io/koiwu/useFocusTrap/)
-- [useRestoreFocus](https://wuuster.github.io/koiwu/useRestoreFocus/)
-- [useAnnouncer](https://wuuster.github.io/koiwu/useAnnouncer/)
+- [useFocusTrap](https://hooklink.github.io/useFocusTrap/)
+- [useRestoreFocus](https://hooklink.github.io/useRestoreFocus/)
+- [useAnnouncer](https://hooklink.github.io/useAnnouncer/)

@@ -1,6 +1,6 @@
 # useObjectState
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useObjectState/)
+[Hooklink 1.2.0](https://hooklink.github.io/useObjectState/)
 
 A group of related fields that change on their own, such as a filter panel or a settings form that does not need validation.
 
@@ -50,5 +50,5 @@ export default function ObjectStateDemo() {
 - Updates merge one level deep. A nested object is replaced, not merged, so spread it yourself.
 - For validation, touched state and submit handling, use `useForm` instead.
 
-- [useForm](https://wuuster.github.io/koiwu/useForm/)
-- [useResettableState](https://wuuster.github.io/koiwu/useResettableState/)
+- [useForm](https://hooklink.github.io/useForm/)
+- [useResettableState](https://hooklink.github.io/useResettableState/)

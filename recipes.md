@@ -1,6 +1,6 @@
 # Recipes
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/recipes/)
+[Hooklink 1.2.0](https://hooklink.github.io/recipes/)
 
 Three editable examples for common interactions. Each one uses the core package alone.
 

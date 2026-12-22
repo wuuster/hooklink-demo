@@ -1,6 +1,6 @@
 # useIdle
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useIdle/)
+[Hooklink 1.2.0](https://hooklink.github.io/useIdle/)
 
 Signing someone out after inactivity, or pausing a slideshow.
 
@@ -32,5 +32,5 @@ export default function IdleDemo() {
 
 - The default is one minute; pass another time to change it.
 
-- [usePageVisibility](https://wuuster.github.io/koiwu/usePageVisibility/)
-- [useTimeout](https://wuuster.github.io/koiwu/useTimeout/)
+- [usePageVisibility](https://hooklink.github.io/usePageVisibility/)
+- [useTimeout](https://hooklink.github.io/useTimeout/)

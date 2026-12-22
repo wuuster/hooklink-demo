@@ -1,6 +1,6 @@
 # useReducedMotion
 
-[Hooklink 1.2.0](https://wuuster.github.io/koiwu/useReducedMotion/)
+[Hooklink 1.2.0](https://hooklink.github.io/useReducedMotion/)
 
 Turning off or shortening animation for people who asked their system for less motion.
 
@@ -45,5 +45,5 @@ export default function ReducedMotionDemo() {
 - It is `true` on the server, so a page starts calm and a visitor with no preference sees motion begin once it loads.
 - CSS can do the same with `@media (prefers-reduced-motion)`; use the hook when JavaScript runs the motion.
 
-- [useMediaQuery](https://wuuster.github.io/koiwu/useMediaQuery/)
-- [useScrollLock](https://wuuster.github.io/koiwu/useScrollLock/)
+- [useMediaQuery](https://hooklink.github.io/useMediaQuery/)
+- [useScrollLock](https://hooklink.github.io/useScrollLock/)
